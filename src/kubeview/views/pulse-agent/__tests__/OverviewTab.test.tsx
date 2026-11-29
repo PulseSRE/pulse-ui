@@ -221,6 +221,7 @@ describe('OverviewTab with both fix-history summary shapes (pulse-agent#258)', (
     await renderTab();
     expect((await screen.findByTestId('fixes-applied')).textContent).toBe('216 applied');
     expect(screen.getByTestId('fixes-verified').textContent).toBe(' (44 verified as held)');
+    expect(screen.getByRole('link', { name: '44 verified as held' }).getAttribute('href')).toBe('/inbox?tab=activity&fixVerification=held');
     expect(screen.getByTestId('fixes-failed').textContent).toBe('223 failed');
     expect(document.body.textContent).not.toMatch(/need attention|auto-fixed/);
   });

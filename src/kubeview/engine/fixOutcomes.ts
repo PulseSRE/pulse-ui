@@ -77,5 +77,13 @@ export function categoryOutcome(
 export const fixActivityLink = (status?: 'failed' | 'rolled_back' | 'completed') =>
   status ? `/inbox?tab=activity&fixStatus=${status}` : '/inbox?tab=activity';
 
+/**
+ * Inbox › Activity filtered to fixes that held (verified) or did not hold
+ * (still failing, or verified then recurred), as the summary counts them.
+ * Needs the `verification` filter of agents after v2.39.0; an older agent ignores it.
+ */
+export const fixVerificationLink = (verification: 'held' | 'not_held') =>
+  `/inbox?tab=activity&fixVerification=${verification}`;
+
 /** Who raises the "auto-fix stopped" items (pulse-agent fix breaker / fix escalation). */
 export const FIX_ESCALATION_CREATOR = 'system:fix-breaker';

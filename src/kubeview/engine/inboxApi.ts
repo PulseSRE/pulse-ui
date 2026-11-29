@@ -51,6 +51,8 @@ export interface InboxResponse {
   total: number;
   /** How many items an open episode already explains, and so were left out. */
   collapsedIntoEpisodes?: number;
+  /** Findings left out because their "Auto-fix stopped" item is open (agents after v2.39.0). */
+  collapsedIntoEscalations?: number;
   current_user?: string;
 }
 
@@ -171,6 +173,19 @@ export interface InboxResetResult {
   containers_baselined: number;
   rescanned: boolean;
   rescan_error?: string;
+}
+
+/** What a reset would archive right now (agents after v2.39.0). */
+export interface InboxResetPreview {
+  items: number;
+  pinned: number;
+  claimed: number;
+  /** Open episodes a reset closes; null when the agent could not read them. */
+  episodes: number | null;
+}
+
+export async function fetchResetPreview(): Promise<InboxResetPreview> {
+  return _fetch(`${AGENT_BASE}/inbox/reset/preview`);
 }
 
 export async function resetInbox(): Promise<InboxResetResult> {

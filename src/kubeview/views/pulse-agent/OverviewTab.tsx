@@ -14,7 +14,7 @@ import {
   type FixHistorySummary,
 } from '../../engine/analyticsApi';
 import { fetchFixHistory, actionCategoryLabel, type ActionRecord } from '../../engine/fixHistory';
-import { fixActivityLink } from '../../engine/fixOutcomes';
+import { fixActivityLink, fixVerificationLink } from '../../engine/fixOutcomes';
 import { TrustPolicy } from '../mission-control/TrustPolicy';
 import { classifyAgentLink } from '../../engine/agentLinks';
 import { ScannerDrawer } from '../mission-control/ScannerDrawer';
@@ -180,7 +180,13 @@ function StatusSentence({
       parts.push(
         <React.Fragment key="ok">
           <Link to={fixActivityLink('completed')} className="text-emerald-400 hover:underline" data-testid="fixes-applied">{fixedCount} applied</Link>
-          {verifiedHeld !== null && <span data-testid="fixes-verified"> ({verifiedHeld} verified as held)</span>}
+          {verifiedHeld !== null && (
+            <span data-testid="fixes-verified">
+              {' ('}
+              <Link to={fixVerificationLink('held')} className="text-emerald-300 hover:underline">{verifiedHeld} verified as held</Link>
+              {')'}
+            </span>
+          )}
         </React.Fragment>,
       );
     }

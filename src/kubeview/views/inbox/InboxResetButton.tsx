@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AlertTriangle, Loader2, RotateCcw } from 'lucide-react';
 import { Button } from '../../components/primitives/Button';
-import { resetInbox, type InboxResetResult } from '../../engine/inboxApi';
+import { fetchResetPreview, resetInbox, type InboxResetPreview, type InboxResetResult } from '../../engine/inboxApi';
 import { useInboxStore } from '../../store/inboxStore';
 
 /**
@@ -12,15 +12,46 @@ import { useInboxStore } from '../../store/inboxStore';
  * means — but taking somebody's marked work silently is not the same as taking
  * it with their agreement.
  */
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/**
+ * The sentence the confirmation leads with. It counts what the reset archives
+ * (every open item, snoozed and informational ones included), not the
+ * needs-attention figure, which leaves those out. Without a preview (an older
+ * agent, or the read failed) it gives no number rather than a wrong one.
+ */
+export function resetSentence(preview: InboxResetPreview | null): string {
+  if (!preview) return 'Archive every open item, snoozed and informational ones included, and count from now.';
+  const marked = [
+    preview.pinned > 0 ? `${preview.pinned} pinned` : '',
+    preview.claimed > 0 ? `${preview.claimed} claimed` : '',
+  ].filter(Boolean);
+  const items = `${plural(preview.items, 'open item')}${marked.length ? ` (${marked.join(', ')})` : ''}`;
+  const episodes = preview.episodes ? ` and close ${plural(preview.episodes, 'episode')}` : '';
+  return `Archive ${items}${episodes}, and count from now.`;
+}
+
 export function InboxResetButton() {
-  const stats = useInboxStore((s) => s.stats);
   const refresh = useInboxStore((s) => s.refresh);
   const [confirming, setConfirming] = useState(false);
+  const [preview, setPreview] = useState<InboxResetPreview | null>(null);
+  const [previewing, setPreviewing] = useState(false);
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<InboxResetResult | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const openCount = stats.needs_attention ?? 0;
+  async function confirm() {
+    setConfirming(true);
+    setPreview(null);
+    setPreviewing(true);
+    try {
+      setPreview(await fetchResetPreview());
+    } catch {
+      setPreview(null);
+    } finally {
+      setPreviewing(false);
+    }
+  }
 
   async function run() {
     setRunning(true);
@@ -57,8 +88,8 @@ export function InboxResetButton() {
       <div className="flex items-center gap-3 px-3 py-2 rounded-md bg-slate-800 border border-slate-700">
         <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
         <div className="text-xs text-slate-300">
-          <div>
-            Archive {openCount} open item{openCount === 1 ? '' : 's'} and count from now.
+          <div data-testid="reset-sentence">
+            {previewing ? 'Counting what a reset would archive…' : resetSentence(preview)}
           </div>
           <div className="text-faint">
             Nothing is deleted — archived items keep their history. Anything still wrong comes straight back
@@ -67,7 +98,7 @@ export function InboxResetButton() {
           {error && <div className="text-red-400 mt-1">{error}</div>}
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <Button size="sm" onClick={run} disabled={running}>
+          <Button size="sm" onClick={run} disabled={running || previewing}>
             {running ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Reset'}
           </Button>
           <button
@@ -88,7 +119,7 @@ export function InboxResetButton() {
       <Button
         size="sm"
         variant="ghost"
-        onClick={() => setConfirming(true)}
+        onClick={confirm}
         title="Archive everything open and count from now"
       >
         <RotateCcw className="w-4 h-4 mr-1" />

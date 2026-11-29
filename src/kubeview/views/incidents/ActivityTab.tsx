@@ -26,7 +26,7 @@ import { formatRelative, getDateKey } from '../../engine/format';
 import { fetchLearningFeed } from '../../engine/analyticsApi';
 import { actionCategoryLabel } from '../../engine/fixHistory';
 import { agentFetch } from '../../engine/safeQuery';
-import type { ActionRecord } from '../../engine/fixHistory';
+import type { ActionRecord, FixHistoryFilters } from '../../engine/fixHistory';
 import { RollbackFixDialog } from './RollbackFixDialog';
 import type { TimelineEntry, TimelineCategory } from '../../engine/types/timeline';
 import { HistoryEntryCard } from './shared/HistoryEntryCard';
@@ -35,6 +35,7 @@ import { PostmortemCard, type Postmortem } from './shared/PostmortemCard';
 import { IncidentLifecycleDrawer } from './IncidentLifecycleDrawer';
 
 const FIX_STATUS_LABELS: Record<string, string> = { failed: 'failed', rolled_back: 'rolled back', completed: 'completed' };
+const FIX_VERIFICATION_LABELS: Record<'held' | 'not_held', string> = { held: 'that held', not_held: 'that did not hold' };
 
 async function fetchPostmortems(): Promise<{ postmortems: Postmortem[]; total: number }> {
   const res = await agentFetch('/api/agent/postmortems');
@@ -64,14 +65,24 @@ export function ActivityTab() {
   const [searchParams, setSearchParams] = useSearchParams();
   const rawFixStatus = searchParams.get('fixStatus');
   const fixStatus = rawFixStatus && FIX_STATUS_LABELS[rawFixStatus] ? rawFixStatus : null;
+  // `?fixVerification=held|not_held` (linked from the held / did-not-hold counts).
+  const rawVerification = searchParams.get('fixVerification');
+  const fixVerification: 'held' | 'not_held' | null =
+    rawVerification === 'held' || rawVerification === 'not_held' ? rawVerification : null;
   useEffect(() => {
-    loadFixHistory(1, fixStatus ? { status: fixStatus } : undefined);
+    const filters: FixHistoryFilters = {
+      ...(fixStatus ? { status: fixStatus } : {}),
+      ...(fixVerification ? { verification: fixVerification } : {}),
+    };
+    const filtered = Object.keys(filters).length > 0;
+    loadFixHistory(1, filtered ? filters : undefined);
     // Leave the shared store unfiltered for other views.
-    return () => { if (fixStatus) loadFixHistory(); };
-  }, [loadFixHistory, fixStatus]);
+    return () => { if (filtered) loadFixHistory(); };
+  }, [loadFixHistory, fixStatus, fixVerification]);
   const clearFixStatus = () => {
     const next = new URLSearchParams(searchParams);
     next.delete('fixStatus');
+    next.delete('fixVerification');
     setSearchParams(next, { replace: true });
   };
 
@@ -293,9 +304,11 @@ export function ActivityTab() {
         {fixHistoryError
           ? <span data-unknown>— agent actions</span>
           : <span>{mergedEntries.length} agent action{mergedEntries.length !== 1 ? 's' : ''}</span>}
-        {fixStatus && (
+        {(fixStatus || fixVerification) && (
           <span className="inline-flex items-center gap-2 px-2 py-0.5 rounded-sm bg-slate-800 text-slate-300" data-testid="fix-status-filter">
-            Showing {FIX_STATUS_LABELS[fixStatus]} fixes only
+            {fixVerification
+              ? `Showing fixes ${FIX_VERIFICATION_LABELS[fixVerification]} only`
+              : `Showing ${FIX_STATUS_LABELS[fixStatus as string]} fixes only`}
             <button onClick={clearFixStatus} className="text-blue-400 hover:text-blue-300">Show all</button>
           </span>
         )}
@@ -310,7 +323,7 @@ export function ActivityTab() {
         fixHistoryError ? null : <EmptyState
           icon={<Info className="w-8 h-8" />}
           title="No agent actions"
-          description={searchQuery ? 'No agent actions match your search.' : fixStatus ? `No ${FIX_STATUS_LABELS[fixStatus]} fixes.` : 'Fixes the agent applies, or you approve in chat, appear here.'}
+          description={searchQuery ? 'No agent actions match your search.' : fixVerification ? `No fixes ${FIX_VERIFICATION_LABELS[fixVerification]}.` : fixStatus ? `No ${FIX_STATUS_LABELS[fixStatus]} fixes.` : 'Fixes the agent applies, or you approve in chat, appear here.'}
         />
       ) : (
         <div className="space-y-6">

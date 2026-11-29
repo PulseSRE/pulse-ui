@@ -338,6 +338,25 @@ function stringList(v: unknown): string[] {
   return Array.isArray(v) ? v.filter((n): n is string => typeof n === 'string' && n.trim() !== '') : [];
 }
 
+/**
+ * The fix steps a finding carries as `metadata.checklist` (pulse-agent's
+ * cloud_credentials scanner, one step per entry, in order). The summary has the
+ * same steps as one paragraph; this is the version a person can work down.
+ */
+export function FixChecklist({ steps }: { steps: string[] }) {
+  if (steps.length === 0) return null;
+  return (
+    <div data-testid="fix-checklist">
+      <h3 className="text-xs font-medium text-slate-300 mb-1.5">How to fix it</h3>
+      <ol className="space-y-1.5 text-sm text-slate-300 list-decimal ml-5 marker:text-faint">
+        {steps.map((step, i) => (
+          <li key={i} className="pl-1 leading-relaxed whitespace-pre-wrap break-words">{step}</li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 /** A fix the agent proposed for this item's finding, answerable here. */
 function PendingFixPanel({ item }: { item: InboxItem }) {
   const proposal = useApprovalsStore((s) => proposalForItem(s.proposals, item));
@@ -695,6 +714,8 @@ export function TaskDetailDrawer({
         {item.summary && !triageAssessment && (
           <p className="text-sm text-slate-400 leading-relaxed">{item.summary}</p>
         )}
+
+        <FixChecklist steps={stringList(item.metadata?.checklist)} />
 
         <div className="space-y-2 text-sm text-faint">
           <div className="flex items-center gap-2">

@@ -41,6 +41,7 @@ export function InboxPage() {
   const filters = useInboxStore((s) => s.filters);
   const activePreset = useInboxStore((s) => s.activePreset);
   const collapsedIntoEpisodes = useInboxStore((s) => s.collapsedIntoEpisodes);
+  const collapsedIntoEscalations = useInboxStore((s) => s.collapsedIntoEscalations);
 
   useEffect(() => {
     refresh();
@@ -168,6 +169,12 @@ export function InboxPage() {
             <p className="px-4 pt-2 text-xs text-faint">
               {collapsedIntoEpisodes} {collapsedIntoEpisodes === 1 ? 'item is' : 'items are'} explained by an
               open episode above and left out of the list below.
+            </p>
+          )}
+          {collapsedIntoEscalations > 0 && (
+            <p className="px-4 pt-2 text-xs text-faint" data-testid="collapsed-escalations">
+              {collapsedIntoEscalations} {collapsedIntoEscalations === 1 ? 'finding is' : 'findings are'} shown
+              only as their &ldquo;Auto-fix stopped&rdquo; item, which says what was tried and what to do next.
             </p>
           )}
           <InboxFilterBar />

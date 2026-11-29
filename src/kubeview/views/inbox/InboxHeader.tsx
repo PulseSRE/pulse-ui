@@ -7,10 +7,16 @@ import { useInboxStore } from '../../store/inboxStore';
 import { InboxResetButton } from './InboxResetButton';
 import { AI_ACCENT } from '../../components/agent/aiTokens';
 
+/**
+ * The severities of the items counted as needing attention, so the badges add
+ * up to that count. `low` (agents after v2.39.0) is every other item in it:
+ * low or no severity. Informational items are not in the count, and the old
+ * "Info" badge read a key the stats never had.
+ */
 const SEVERITY_BADGES: Array<{ key: string; label: string; color: string }> = [
   { key: 'critical', label: 'Critical', color: 'bg-red-500/15 text-red-400' },
   { key: 'warning', label: 'Warning', color: 'bg-amber-500/15 text-amber-400' },
-  { key: 'info', label: 'Info', color: 'bg-blue-500/15 text-blue-400' },
+  { key: 'low', label: 'Low', color: 'bg-slate-500/15 text-slate-300' },
 ];
 
 export function InboxHeader({

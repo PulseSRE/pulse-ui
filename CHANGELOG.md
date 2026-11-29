@@ -4,6 +4,14 @@ Release entries are historical records. Counts, timings, security scans, and fea
 
 ## Unreleased
 
+Needs the pulse-agent release after v2.39.0 for the new counts and filters; with an older agent each falls back as noted.
+
+- **Inbox Reset says how many items it will archive.** The confirmation showed the needs-attention count, which leaves out snoozed, informational and agent-cleared items that a reset archives too. It now reads the agent's reset preview, including how many are pinned or claimed and how many episodes close, and can't be confirmed until it has counted. With an older agent it says "every open item" and gives no number.
+- **A "Low" badge in the Inbox header.** Low-severity items were counted as needing attention but had no badge, so the badges added up to less than the count. The "Info" badge, which read a count the agent never sent, is gone.
+- **Fix steps show as a numbered list in the item drawer.** Items that carry `metadata.checklist` (cloud-credential problems) show "How to fix it" with one step per line.
+- **One row per condition when auto-fix stops.** The finding's own row is folded under its "Auto-fix stopped" item, and the Inbox says how many were folded.
+- **Held and did-not-hold counts link to Activity.** Mission Control's "N held" / "N did not hold", the Fix Outcomes drawer's held % and "did not hold", and the agent Overview's "verified as held" open Activity filtered to those fixes (`?fixVerification=held|not_held`).
+
 ## v2.39.0 (2026-11-14)
 
 Pairs with pulse-agent v2.39.0 and pulse-operator v2.39.0; the three repositories now share one version number. Operators › Needs approval reads InstallPlans with your own token and works on any install. The Inbox's "operator update awaiting approval" items come from an agent generator that reads with the agent's service account, which needs pulse-operator#135; that change is not in operator v2.39.0, so on an operator install those Inbox items do not appear until it ships.

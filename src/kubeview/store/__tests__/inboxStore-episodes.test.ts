@@ -64,3 +64,23 @@ describe('inboxStore — episode collapse count', () => {
     expect(useInboxStore.getState().collapsedIntoEpisodes).toBe(0);
   });
 });
+
+describe('inboxStore — findings folded under "Auto-fix stopped"', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    useInboxStore.setState({ collapsedIntoEscalations: 0 });
+  });
+
+  it('carries the count from the agent', async () => {
+    fetchInbox.mockResolvedValue(response({ collapsedIntoEscalations: 2 }));
+    await useInboxStore.getState().refresh();
+    expect(useInboxStore.getState().collapsedIntoEscalations).toBe(2);
+  });
+
+  it('treats an older agent as nothing folded', async () => {
+    useInboxStore.setState({ collapsedIntoEscalations: 3 });
+    fetchInbox.mockResolvedValue(response());
+    await useInboxStore.getState().refresh();
+    expect(useInboxStore.getState().collapsedIntoEscalations).toBe(0);
+  });
+});
