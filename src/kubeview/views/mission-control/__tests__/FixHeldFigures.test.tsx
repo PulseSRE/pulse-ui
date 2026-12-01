@@ -106,6 +106,14 @@ describe('AgentHealth fix figures', () => {
     expect(go).toHaveBeenLastCalledWith('/inbox?tab=activity&fixStatus=failed', 'Activity');
   });
 
+  it('links held and did-not-hold to Inbox › Activity filtered by verification', () => {
+    renderHealth(NEW_AGENT);
+    fireEvent.click(screen.getByTestId('fix-held-link'));
+    expect(go).toHaveBeenLastCalledWith('/inbox?tab=activity&fixVerification=held', 'Activity');
+    fireEvent.click(screen.getByTestId('fix-not-held-link'));
+    expect(go).toHaveBeenLastCalledWith('/inbox?tab=activity&fixVerification=not_held', 'Activity');
+  });
+
   it('labels an older agent\'s figure "applied" and claims nothing about holding', () => {
     renderHealth(OLD_AGENT);
     const fig = screen.getByTestId('fix-held-figure');
@@ -126,12 +134,18 @@ describe('OutcomesDrawer fix figures and escalations', () => {
     expect(go).toHaveBeenLastCalledWith('/inbox?tab=activity&fixStatus=failed', 'Activity');
     fireEvent.click(screen.getByTestId('outcomes-applied'));
     expect(go).toHaveBeenLastCalledWith('/inbox?tab=activity&fixStatus=completed', 'Activity');
+    fireEvent.click(screen.getByTestId('outcomes-held-pct'));
+    expect(go).toHaveBeenLastCalledWith('/inbox?tab=activity&fixVerification=held', 'Activity');
+    fireEvent.click(screen.getByTestId('outcomes-not-held'));
+    expect(go).toHaveBeenLastCalledWith('/inbox?tab=activity&fixVerification=not_held', 'Activity');
   });
 
   it('labels an older agent\'s percentage "Applied"', () => {
     queryData['fix-history-summary'] = OLD_AGENT;
     render(<OutcomesDrawer onClose={() => {}} />);
     expect(screen.getByTestId('outcomes-held-pct').textContent).toBe('71%');
+    // Not a link: an older agent's figure is "applied", and it has no verification filter.
+    expect(screen.getByTestId('outcomes-held-pct').tagName).toBe('DIV');
     expect(screen.queryByText('Held')).toBeNull();
     expect(screen.getByText('5/8 applied')).toBeDefined();
   });

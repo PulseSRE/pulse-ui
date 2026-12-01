@@ -53,6 +53,14 @@ describe('InboxHeader', () => {
     expect(onNewTask).toHaveBeenCalled();
   });
 
+  it('badges low-severity items, so the badges add up to the count', () => {
+    stateOverride = { stats: { needs_attention: 7, critical: 2, warning: 4, low: 1 } };
+    render(<InboxHeader onNewTask={onNewTask} />);
+    expect(screen.getByText('1 Low')).toBeDefined();
+    expect(screen.queryByText(/Info/)).toBeNull();
+    stateOverride = {};
+  });
+
   it('renders severity badges when data exists', () => {
     render(<InboxHeader onNewTask={onNewTask} />);
     expect(screen.getAllByText(/Critical/).length).toBeGreaterThanOrEqual(1);

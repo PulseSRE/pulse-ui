@@ -97,6 +97,24 @@ describe('ActivityTab ?fixStatus= (linked from the Overview\'s "N failed")', () 
     await waitFor(() => expect(String(fn.mock.calls.filter((c) => String(c[0]).includes('/fix-history')).at(-1)![0])).not.toContain('status='));
   });
 
+  it('asks the agent for fixes that did not hold, and says so', async () => {
+    const fn = route({ fixHistory: EMPTY_HISTORY });
+    renderAt('/inbox?tab=activity&fixVerification=not_held');
+    expect((await screen.findByTestId('fix-status-filter')).textContent).toMatch(/Showing fixes that did not hold only/);
+    await waitFor(() => expect(fn.mock.calls.some((c) => String(c[0]).includes('verification=not_held'))).toBe(true));
+    expect(await screen.findByText('No fixes that did not hold.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Show all' }));
+    await waitFor(() => expect(String(fn.mock.calls.filter((c) => String(c[0]).includes('/fix-history')).at(-1)![0])).not.toContain('verification='));
+  });
+
+  it('ignores an unknown verification value instead of sending it', async () => {
+    const fn = route({ fixHistory: EMPTY_HISTORY });
+    renderAt('/inbox?tab=activity&fixVerification=verified');
+    await screen.findByText('No agent actions');
+    expect(screen.queryByTestId('fix-status-filter')).toBeNull();
+    expect(fn.mock.calls.some((c) => String(c[0]).includes('verification='))).toBe(false);
+  });
+
   it('ignores an unknown status instead of sending it', async () => {
     const fn = route({ fixHistory: EMPTY_HISTORY });
     renderAt('/inbox?tab=activity&fixStatus=bogus');

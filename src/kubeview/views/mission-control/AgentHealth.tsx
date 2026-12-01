@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { Card } from '../../components/primitives/Card';
 import type { FixHistorySummary, ScannerCoverage, ConfidenceCalibration, CostStats, ReadinessSummary } from '../../engine/analyticsApi';
 import type { AgentEvalStatus } from '../../engine/evalStatus';
-import { fixActivityLink, fixOutcomeFigures } from '../../engine/fixOutcomes';
+import { fixActivityLink, fixOutcomeFigures, fixVerificationLink } from '../../engine/fixOutcomes';
 import { useNavigateTab } from '../../hooks/useNavigateTab';
 
 function gateColor(passed: boolean | undefined): string {
@@ -245,6 +245,10 @@ function HeldFigure({ summary }: { summary: FixHistorySummary }) {
     e.stopPropagation();
     go(fixActivityLink(status), 'Activity');
   };
+  const openVerified = (verification: 'held' | 'not_held') => (e: React.MouseEvent) => {
+    e.stopPropagation();
+    go(fixVerificationLink(verification), 'Activity');
+  };
   return (
     <div className="space-y-1" data-testid="fix-held-figure">
       <div className="text-xs text-slate-400">
@@ -259,13 +263,13 @@ function HeldFigure({ summary }: { summary: FixHistorySummary }) {
         {f.held !== null && (
           <>
             <span className="text-slate-600">&middot;</span>
-            <span className="text-emerald-300" title="Applied fixes that verification saw hold">{f.held} held</span>
+            <button type="button" onClick={openVerified('held')} className="text-emerald-300 hover:underline" title="Applied fixes that verification saw hold" data-testid="fix-held-link">{f.held} held</button>
           </>
         )}
         {f.notHeld !== null && f.notHeld > 0 && (
           <>
             <span className="text-slate-600">&middot;</span>
-            <span className="text-amber-400" title="Applied, but the condition was still there or came back">{f.notHeld} did not hold</span>
+            <button type="button" onClick={openVerified('not_held')} className="text-amber-400 hover:underline" title="Applied, but the condition was still there or came back" data-testid="fix-not-held-link">{f.notHeld} did not hold</button>
           </>
         )}
         {f.failed > 0 && (

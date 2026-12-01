@@ -7,7 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { cn } from '@/lib/utils';
 import { fetchResolutions, fetchFixHistorySummary } from '../../engine/analyticsApi';
 import { actionCategoryLabel } from '../../engine/fixHistory';
-import { categoryOutcome, fixActivityLink, fixOutcomeFigures, FIX_ESCALATION_CREATOR } from '../../engine/fixOutcomes';
+import { categoryOutcome, fixActivityLink, fixOutcomeFigures, fixVerificationLink, FIX_ESCALATION_CREATOR } from '../../engine/fixOutcomes';
 import { fetchInbox } from '../../engine/inboxApi';
 import { useNavigateTab } from '../../hooks/useNavigateTab';
 import { formatRelative } from '../../engine/format';
@@ -105,9 +105,16 @@ export function OutcomesDrawer({ onClose }: { onClose: () => void }) {
                   <div className="text-[10px] text-faint uppercase">Applied</div>
                 </div>
                 <div className="text-center" title={figures.basis}>
-                  <div className="text-lg font-bold text-slate-200" data-testid="outcomes-held-pct">
-                    {figures.pct !== null ? `${figures.pct}%` : '--'}
-                  </div>
+                  {figures.reportsHeld && figures.held !== null ? (
+                    <button type="button" onClick={() => go(fixVerificationLink('held'), 'Activity')}
+                      className="text-lg font-bold text-slate-200 hover:underline" data-testid="outcomes-held-pct">
+                      {figures.pct !== null ? `${figures.pct}%` : '--'}
+                    </button>
+                  ) : (
+                    <div className="text-lg font-bold text-slate-200" data-testid="outcomes-held-pct">
+                      {figures.pct !== null ? `${figures.pct}%` : '--'}
+                    </div>
+                  )}
                   <div className="text-[10px] text-faint uppercase">{figures.reportsHeld ? 'Held' : 'Applied'}</div>
                 </div>
                 <div className="text-center">
@@ -124,7 +131,10 @@ export function OutcomesDrawer({ onClose }: { onClose: () => void }) {
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs mb-2" data-testid="outcomes-held-line">
                 <span className="text-slate-300">{figures.label}: {figures.basis}</span>
                 {figures.notHeld !== null && figures.notHeld > 0 && (
-                  <span className="text-amber-400">{figures.notHeld} did not hold</span>
+                  <button type="button" onClick={() => go(fixVerificationLink('not_held'), 'Activity')}
+                    className="text-amber-400 hover:underline" data-testid="outcomes-not-held">
+                    {figures.notHeld} did not hold
+                  </button>
                 )}
                 {figures.failed > 0 && (
                   <button type="button" onClick={() => go(fixActivityLink('failed'), 'Activity')}

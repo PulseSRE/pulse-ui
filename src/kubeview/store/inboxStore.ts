@@ -46,6 +46,7 @@ interface InboxState {
   stats: Record<string, number>;
   total: number;
   collapsedIntoEpisodes: number;
+  collapsedIntoEscalations: number;
   filters: InboxFilters;
   activePreset: Preset;
   groupBy: string | null;
@@ -82,6 +83,7 @@ export const useInboxStore = create<InboxState>((set, get) => ({
   stats: {},
   total: 0,
   collapsedIntoEpisodes: 0,
+  collapsedIntoEscalations: 0,
   filters: { status: '__needs_attention__' },
   activePreset: 'needs_attention',
   groupBy: null,
@@ -127,6 +129,7 @@ export const useInboxStore = create<InboxState>((set, get) => ({
         stats: globalStats,
         total: data.total,
         collapsedIntoEpisodes: data.collapsedIntoEpisodes ?? 0,
+        collapsedIntoEscalations: data.collapsedIntoEscalations ?? 0,
         currentUser: data.current_user ?? null,
         loading: false,
       });

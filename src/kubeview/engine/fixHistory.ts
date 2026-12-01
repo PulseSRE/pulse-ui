@@ -80,6 +80,8 @@ export interface FixHistoryFilters {
   category?: string;
   status?: string;
   search?: string;
+  /** 'held' or 'not_held' (agents after v2.39.0). */
+  verification?: 'held' | 'not_held';
 }
 
 export interface FixHistoryResponse {
@@ -106,6 +108,7 @@ export async function fetchFixHistory(params?: {
   if (params?.filters?.category) query.set('category', params.filters.category);
   if (params?.filters?.status) query.set('status', params.filters.status);
   if (params?.filters?.search) query.set('search', params.filters.search);
+  if (params?.filters?.verification) query.set('verification', params.filters.verification);
 
   const qs = query.toString();
   const url = `${AGENT_BASE}/fix-history${qs ? `?${qs}` : ''}`;
