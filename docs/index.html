@@ -14,7 +14,7 @@
 <body>
 <header class="wrap"><nav class="sites" aria-label="Pulse projects">
 <a class="mark" href="https://github.com/PulseSRE"><svg viewBox="0 0 68 36" aria-hidden="true"><path d="M0 20 H18 L22 24 L28 3 L34 32 L38 20 H50 L54 15 L58 20 H68" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Pulse</span></a>
-<a class="site" href="https://pulsesre.github.io/pulse-agent/">Agent</a><a class="site" href="https://pulsesre.github.io/pulse-ui/" aria-current="page">UI</a><a class="site" href="https://pulsesre.github.io/pulse-operator/">Operator</a><a class="site" href="https://pulsesre.github.io/sre-bench/">SRE-Bench</a><span class="ver">UI v2.39.0</span>
+<a class="site" href="https://pulsesre.github.io/pulse-agent/">Agent</a><a class="site" href="https://pulsesre.github.io/pulse-ui/" aria-current="page">UI</a><a class="site" href="https://pulsesre.github.io/pulse-operator/">Operator</a><a class="site" href="https://pulsesre.github.io/sre-bench/">SRE-Bench</a><span class="ver">UI v2.40.0</span>
 </nav></header>
 <main>
 <section class="hero wrap" aria-labelledby="title">
@@ -127,6 +127,15 @@
 <div class="wrap">
 <h2 id="new">What's new</h2>
 <div class="release">
+<p class="when"><strong>v2.40.0</strong>4 December 2026<br>Pairs with agent and operator v2.40.0</p>
+<ul>
+<li style="--c:var(--ask)"><b>Inbox counts that add up.</b> <span>Reset says exactly how many items it will archive, and a Low badge joins Critical and Warning so the header badges sum to the needs-attention count.</span></li>
+<li style="--c:var(--ok)"><b>One row per problem when auto-fix stops.</b> <span>A finding folds under its "Auto-fix stopped" item instead of showing twice, and the Inbox says how many were folded.</span></li>
+<li style="--c:var(--trace)"><b>Fix steps you can follow.</b> <span>Items that carry a checklist, such as a Degraded cloud-credential, show "How to fix it" as numbered steps.</span></li>
+<li style="--c:var(--ink)"><b>Held means held.</b> <span>Mission Control's held and did-not-hold counts open Activity filtered to exactly those fixes.</span></li>
+</ul>
+</div>
+<div class="release">
 <p class="when"><strong>v2.39.0</strong>14 November 2026<br>Pairs with agent and operator v2.39.0: all three now share one version</p>
 <ul>
 <li style="--c:var(--trace)"><b>Ask Pulse from any resource page, starting from what Pulse already found.</b> <span>Every resource page attaches the resource and its open finding to chat, and the agent starts from that finding's investigation instead of rediscovering it.</span></li>
@@ -197,7 +206,7 @@ pnpm verify     <span class="c"># type-check, lint, tests and build</span></code
 </section>
 </main>
 <footer><div class="wrap">
-<span>Pulse UI v2.39.0. MIT licensed.</span>
+<span>Pulse UI v2.40.0. MIT licensed.</span>
 <span><a href="https://github.com/PulseSRE/pulse-ui">Source</a> &nbsp; <a href="https://github.com/PulseSRE/pulse-ui/releases">Releases</a> &nbsp; <a href="https://github.com/PulseSRE/pulse-ui/blob/main/CHANGELOG.md">Changelog</a></span>
 </div></footer>
 </body>

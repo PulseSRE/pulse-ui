@@ -18,8 +18,8 @@ Browser paths are `/api/agent/...`; production nginx and the development proxy s
 | `GET` | `/version` | public | Protocol version, agent version (dynamic from package), tool count, feature flags |
 | `GET` | `/health` | token | Circuit breaker state, error summary, investigation stats, autofix_paused status |
 | `GET` | `/tools` | token | All tools grouped by mode (sre, security) with `requires_confirmation` flags |
-| `GET` | `/fix-history` | token | Paginated fix history with filters (`status`, `category`, `since`, `search`, and `verification` `held`/`not_held` from agents after v2.39.0; Activity's `?fixVerification=` sends it) |
-| `GET` | `/inbox/reset/preview` | admin | What a reset would archive (`items`, `pinned`, `claimed`, `episodes`), for the Reset confirmation (agents after v2.39.0; without it the confirmation gives no number) |
+| `GET` | `/fix-history` | token | Paginated fix history with filters (`status`, `category`, `since`, `search`, and `verification` `held`/`not_held` from agent v2.40.0; Activity's `?fixVerification=` sends it) |
+| `GET` | `/inbox/reset/preview` | admin | What a reset would archive (`items`, `pinned`, `claimed`, `episodes`), for the Reset confirmation (agent v2.40.0 and later; without it the confirmation gives no number) |
 | `GET` | `/fix-history/{id}` | token | Single action detail with before/after state |
 | `POST` | `/fix-history/{id}/rollback` | admin + caller access token | Roll back supported snapshot/revision actions under the caller's Kubernetes authority; refusal/error is surfaced |
 | `POST` | `/fix-history/{id}/approve` | admin | Re-plan and approve a proposal; 409 if no longer applicable |
