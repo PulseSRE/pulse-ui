@@ -4,7 +4,9 @@ Release entries are historical records. Counts, timings, security scans, and fea
 
 ## Unreleased
 
-Needs the pulse-agent release after v2.39.0 for the new counts and filters; with an older agent each falls back as noted.
+## v2.40.0 (2026-12-04)
+
+Pairs with pulse-agent v2.40.0 and pulse-operator v2.40.0, which provide the new Inbox counts and the held/did-not-hold filter; with an older agent each falls back as noted.
 
 - **Inbox Reset says how many items it will archive.** The confirmation showed the needs-attention count, which leaves out snoozed, informational and agent-cleared items that a reset archives too. It now reads the agent's reset preview, including how many are pinned or claimed and how many episodes close, and can't be confirmed until it has counted. With an older agent it says "every open item" and gives no number.
 - **A "Low" badge in the Inbox header.** Low-severity items were counted as needing attention but had no badge, so the badges added up to less than the count. The "Info" badge, which read a count the agent never sent, is gone.
