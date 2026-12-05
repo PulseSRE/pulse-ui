@@ -5,6 +5,8 @@ Release entries are historical records. Counts, timings, security scans, and fea
 ## Unreleased
 
 - **Merging a release PR tags it.** `tag-release.yml` pushes `vX.Y.Z` when a `release: vX.Y.Z` commit lands on main and `package.json` matches, using the `RELEASE_TAG_TOKEN` secret so the tag starts the release workflows as a hand-pushed tag does.
+- **The Route page shows where a request stops** (JTBD H2, design "Route page — reachability chain"). A Reachability card walks DNS → router → admitted → Service → endpoints → pods, each Pass, Fail or Could not check with the reason; a read your user cannot make is never shown as Pass, and public DNS is always "Could not check". When the Service's targetPort matches no port the pods declare and the pods agree on one, it offers the one-field Service fix (by port name when the pods name it) as a dry run, then the same resourceVersion- and value-guarded JSON Patch, with Recheck. The page also shows the route's traffic and 5xx rate for the last 3h from the router's HAProxy metrics, its TLS termination, certificate source and expiry, and what changed before.
+
 ## v2.40.0 (2026-12-04)
 
 Pairs with pulse-agent v2.40.0 and pulse-operator v2.40.0, which provide the new Inbox counts and the held/did-not-hold filter; with an older agent each falls back as noted.

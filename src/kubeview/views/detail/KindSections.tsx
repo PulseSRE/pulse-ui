@@ -20,6 +20,7 @@ import type { K8sResource } from '../../engine/renderers';
 import type { Pod } from '../../engine/types';
 import { DetailSection } from './MetadataSections';
 import { ConfigConsumersSection } from './ConfigConsumers';
+import { RouteSections } from './RouteReachability';
 
 type Go = (path: string, title: string) => void;
 
@@ -31,6 +32,7 @@ export function KindSections({ resource, go, savedAt, onRestarted }: { resource:
     case 'HorizontalPodAutoscaler': return <HpaSection hpa={resource} />;
     case 'Service': return <ServiceEndpointsSection svc={resource} go={go} />;
     case 'StorageClass': return <StorageClassSection sc={resource} />;
+    case 'Route': return resource.metadata.namespace ? <RouteSections route={resource} go={go} /> : null;
     default: return null;
   }
 }
