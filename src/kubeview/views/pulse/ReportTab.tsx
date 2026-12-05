@@ -737,7 +737,13 @@ export function ReportTab({ nodes, allPods, deployments, pvcs, operators, unavai
                 </div>
                 <div className="space-y-1">
                   {pvOverloaded.slice(0, 5).map((pv, i) => (
-                    <button key={i} onClick={() => go('/storage', 'Storage')} className="w-full flex items-center justify-between text-xs px-2 py-1 hover:bg-slate-800/50 rounded-sm transition-colors text-left">
+                    <button
+                      key={i}
+                      onClick={() => (pv.metric.namespace && pv.metric.persistentvolumeclaim
+                        ? go(`/r/v1~persistentvolumeclaims/${pv.metric.namespace}/${pv.metric.persistentvolumeclaim}`, pv.metric.persistentvolumeclaim)
+                        : go('/storage', 'Storage'))}
+                      className="w-full flex items-center justify-between text-xs px-2 py-1 hover:bg-slate-800/50 rounded-sm transition-colors text-left"
+                    >
                       <span className="text-slate-300 truncate">{pv.metric.persistentvolumeclaim || pv.metric.namespace || 'unknown'}</span>
                       <span className="text-amber-400 font-mono">{pv.value.toFixed(1)}%</span>
                     </button>

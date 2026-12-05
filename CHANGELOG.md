@@ -8,6 +8,10 @@ Release entries are historical records. Counts, timings, security scans, and fea
 
 - **Merging a release PR tags it.** `tag-release.yml` pushes `vX.Y.Z` when a `release: vX.Y.Z` commit lands on main and `package.json` matches, using the `RELEASE_TAG_TOKEN` secret so the tag starts the release workflows as a hand-pushed tag does.
 - **The Route page shows where a request stops** (JTBD H2, design "Route page — reachability chain"). A Reachability card walks DNS → router → admitted → Service → endpoints → pods, each Pass, Fail or Could not check with the reason; a read your user cannot make is never shown as Pass, and public DNS is always "Could not check". When the Service's targetPort matches no port the pods declare and the pods agree on one, it offers the one-field Service fix (by port name when the pods name it) as a dry run, then the same resourceVersion- and value-guarded JSON Patch, with Recheck. The page also shows the route's traffic and 5xx rate for the last 3h from the router's HAProxy metrics, its TLS termination, certificate source and expiry, and what changed before.
+- **The PVC page says when the volume fills and what to do about it.** Used vs capacity, growth per day from a 7-day fit of kubelet volume stats, inodes, and a 14-day chart with the projection to full. Above 70% it suggests a size that lasts about 30 days and opens Expand prefilled with it. Without samples (no pod mounts it, or the driver does not report) it says so rather than showing numbers.
+- **Snapshots on the PVC page.** Lists this claim's VolumeSnapshots. "Snapshot now" uses the default VolumeSnapshotClass for the volume's CSI driver, and "Restore to new PVC" creates a claim beside the original. Both do a dry run first and never touch the original claim or its pod. The page says when the snapshot API is not installed, or when no class matches the driver.
+- **Where the volume is attached.** The node, attach state and errors from its VolumeAttachment.
+- **Home "PVs over 85%" rows open the PVC** instead of the Storage overview.
 
 ## v2.40.0 (2026-12-04)
 
