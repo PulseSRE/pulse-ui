@@ -4,6 +4,7 @@ Release entries are historical records. Counts, timings, security scans, and fea
 
 ## Unreleased
 
+- **Merging a release PR tags it.** `tag-release.yml` pushes `vX.Y.Z` when a `release: vX.Y.Z` commit lands on main and `package.json` matches, using the `RELEASE_TAG_TOKEN` secret so the tag starts the release workflows as a hand-pushed tag does.
 ## v2.40.0 (2026-12-04)
 
 Pairs with pulse-agent v2.40.0 and pulse-operator v2.40.0, which provide the new Inbox counts and the held/did-not-hold filter; with an older agent each falls back as noted.
