@@ -82,6 +82,8 @@ export interface FixHistoryFilters {
   search?: string;
   /** 'held' or 'not_held' (agents after v2.39.0). */
   verification?: 'held' | 'not_held';
+  /** One finding's fixes (agents with the incident log, pulse-agent #292). Older agents ignore it. */
+  findingId?: string;
 }
 
 export interface FixHistoryResponse {
@@ -109,6 +111,7 @@ export async function fetchFixHistory(params?: {
   if (params?.filters?.status) query.set('status', params.filters.status);
   if (params?.filters?.search) query.set('search', params.filters.search);
   if (params?.filters?.verification) query.set('verification', params.filters.verification);
+  if (params?.filters?.findingId) query.set('finding_id', params.filters.findingId);
 
   const qs = query.toString();
   const url = `${AGENT_BASE}/fix-history${qs ? `?${qs}` : ''}`;
