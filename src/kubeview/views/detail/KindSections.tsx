@@ -21,6 +21,7 @@ import type { Pod } from '../../engine/types';
 import { DetailSection } from './MetadataSections';
 import { ConfigConsumersSection } from './ConfigConsumers';
 import { RouteSections } from './RouteReachability';
+import { NodeSections } from './NodeHealth';
 
 type Go = (path: string, title: string) => void;
 
@@ -33,6 +34,7 @@ export function KindSections({ resource, go, savedAt, onRestarted }: { resource:
     case 'Service': return <ServiceEndpointsSection svc={resource} go={go} />;
     case 'StorageClass': return <StorageClassSection sc={resource} />;
     case 'Route': return resource.metadata.namespace ? <RouteSections route={resource} go={go} /> : null;
+    case 'Node': return <NodeSections node={resource} go={go} />;
     default: return null;
   }
 }
