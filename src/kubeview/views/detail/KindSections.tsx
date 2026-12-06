@@ -22,6 +22,7 @@ import { DetailSection } from './MetadataSections';
 import { ConfigConsumersSection } from './ConfigConsumers';
 import { RouteSections } from './RouteReachability';
 import { NodeSections } from './NodeHealth';
+import { PvcUsageSections } from './PvcUsage';
 
 type Go = (path: string, title: string) => void;
 
@@ -29,7 +30,7 @@ export function KindSections({ resource, go, savedAt, onRestarted }: { resource:
   switch (resource.kind) {
     case 'ConfigMap':
     case 'Secret': return resource.metadata.namespace ? <ConfigConsumersSection resource={resource} go={go} savedAt={savedAt} onRestarted={onRestarted} /> : null;
-    case 'PersistentVolumeClaim': return <PvcSection pvc={resource} go={go} />;
+    case 'PersistentVolumeClaim': return (<><PvcSection pvc={resource} go={go} />{resource.metadata.namespace && <PvcUsageSections pvc={resource} />}</>);
     case 'HorizontalPodAutoscaler': return <HpaSection hpa={resource} />;
     case 'Service': return <ServiceEndpointsSection svc={resource} go={go} />;
     case 'StorageClass': return <StorageClassSection sc={resource} />;
@@ -56,7 +57,8 @@ export function pvcExpandBlocker(pvc: K8sResource, sc: K8sResource | null | unde
   return null;
 }
 
-function PvcSection({ pvc, go }: { pvc: K8sResource; go: Go }) {
+/** The Expand dialog for a PVC, shared by the Storage section and the usage card. */
+export function usePvcExpand(pvc: K8sResource) {
   const clusterId = useFleetStore((s) => s.activeClusterId);
   const ns = pvc.metadata.namespace || '';
   const name = pvc.metadata.name;
@@ -72,23 +74,15 @@ function PvcSection({ pvc, go }: { pvc: K8sResource; go: Go }) {
     enabled: !!scName,
     retry: false,
   });
-  const pods = useQuery({
-    queryKey: ['detail', 'pvc-pods', ns, name, clusterId],
-    queryFn: () => k8sList<Pod>(`/api/v1/namespaces/${ns}/pods`, undefined, clusterId),
-    select: (list) => list.filter((p) => ((p.spec as { volumes?: Array<{ persistentVolumeClaim?: { claimName?: string } }> } | undefined)?.volumes ?? [])
-      .some((v) => v.persistentVolumeClaim?.claimName === name)),
-    enabled: !!ns,
-  });
-
   const blocker = pvcExpandBlocker(pvc, sc.data, sc.error);
   const reason = !canPatch ? 'You do not have permission to change this claim' : blocker;
 
-  const expand = () => open({
+  const expand = (initial?: string, note?: string) => open({
     title: `Expand PVC "${name}"`,
-    description: `Request more storage for ${name} in ${ns} (now ${current}). Volumes can only grow: the new size must be larger, and it cannot be shrunk back. Some drivers finish the resize only when a pod next mounts the volume.`,
+    description: `Request more storage for ${name} in ${ns} (now ${current}). Volumes can only grow: the new size must be larger, and it cannot be shrunk back. Some drivers finish the resize only when a pod next mounts the volume.${note ? ` ${note}` : ''}`,
     confirmLabel: 'Expand',
     inputs: [{
-      id: 'size', label: 'New size', initial: current, placeholder: 'e.g. 20Gi',
+      id: 'size', label: 'New size', initial: initial ?? current, placeholder: 'e.g. 20Gi',
       validate: (v) => {
         const next = quantityToBytes(v.trim());
         if (Number.isNaN(next)) return 'Use a Kubernetes quantity such as 20Gi or 500Mi';
@@ -98,6 +92,23 @@ function PvcSection({ pvc, go }: { pvc: K8sResource; go: Go }) {
     }],
     run: (cid, v) => sendWrite(expandPvc(pvc, v.size.trim()), cid),
     success: (v) => `PVC "${name}" expansion to ${v.size.trim()} requested`,
+  });
+  return { expand, reason, blocker, canPatch, dialog, current, scName };
+}
+
+function PvcSection({ pvc, go }: { pvc: K8sResource; go: Go }) {
+  const clusterId = useFleetStore((s) => s.activeClusterId);
+  const ns = pvc.metadata.namespace || '';
+  const name = pvc.metadata.name;
+  const spec = pvc.spec as PvcSpec | undefined;
+  const { expand: openExpand, reason, blocker, canPatch, dialog, current, scName } = usePvcExpand(pvc);
+  const expand = () => openExpand();
+  const pods = useQuery({
+    queryKey: ['detail', 'pvc-pods', ns, name, clusterId],
+    queryFn: () => k8sList<Pod>(`/api/v1/namespaces/${ns}/pods`, undefined, clusterId),
+    select: (list) => list.filter((p) => ((p.spec as { volumes?: Array<{ persistentVolumeClaim?: { claimName?: string } }> } | undefined)?.volumes ?? [])
+      .some((v) => v.persistentVolumeClaim?.claimName === name)),
+    enabled: !!ns,
   });
 
   return (
