@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  NotebookPen,
   Clock, User, Calendar, Tag, Bot, Loader2,
   ArrowRight, RotateCcw, Archive, Search, CheckCircle2, ShieldCheck,
   ChevronDown, ChevronRight, Play, SkipForward, XCircle, AlertTriangle,
@@ -389,7 +390,7 @@ function PendingFixPanel({ item }: { item: InboxItem }) {
   );
 }
 
-function InvestigationCard({ report, securityNotes = [] }: { report: InvestigationReport; securityNotes?: string[] }) {
+export function InvestigationCard({ report, securityNotes = [] }: { report: InvestigationReport; securityNotes?: string[] }) {
   const [evidenceOpen, setEvidenceOpen] = useState(false);
   const confidencePct = Math.round(report.confidence * 100);
 
@@ -546,6 +547,16 @@ export function TaskDetailDrawer({
             <ArrowRight className="w-4 h-4 ml-auto" />
           </Link>
         )}
+
+        <Link
+          to={`/inbox/${encodeURIComponent(item.id)}`}
+          onClick={onClose}
+          className="flex items-center gap-2 w-full rounded-lg border border-slate-700 bg-slate-800/40 px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800 transition-colors"
+        >
+          <NotebookPen className="w-4 h-4" />
+          Work it as an incident: owner, log, fix and postmortem
+          <ArrowRight className="w-4 h-4 ml-auto" />
+        </Link>
 
         {item.view_id && (
           <Link

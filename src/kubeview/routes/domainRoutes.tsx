@@ -19,6 +19,7 @@ const ComplianceView = lazy(() => import('../views/fleet/ComplianceView'));
 const FleetResourceView = lazy(() => import('../views/fleet/FleetResourceView'));
 const FleetWorkloadsView = lazy(() => import('../views/fleet/FleetWorkloadsView'));
 const FleetAlertsView = lazy(() => import('../views/fleet/FleetAlertsView'));
+const IncidentPage = lazy(() => import('../views/inbox/IncidentPage'));
 const InboxPage = lazy(() => import('../views/InboxPage').then(m => ({ default: m.InboxPage })));
 const OnboardingView = lazy(() => import('../views/OnboardingView'));
 const AboutView = lazy(() => import('../views/AboutView'));
@@ -86,6 +87,7 @@ export function domainRoutes() {
       {/* Drift Detector is the "One resource" mode of Compare & Drift. */}
       <Route path={DOMAIN_ROUTES.fleetDrift} element={<Navigate to="/fleet/compare?mode=resource" replace />} />
       <Route path={DOMAIN_ROUTES.inbox} element={<Lazy fallbackTitle="Inbox"><InboxPage /></Lazy>} />
+      <Route path={DOMAIN_ROUTES.inboxItem} element={<Lazy fallbackTitle="Incident"><IncidentPage /></Lazy>} />
       <Route path={DOMAIN_ROUTES.readiness} element={<Lazy fallbackTitle="Readiness"><OnboardingView /></Lazy>} />
       <Route path={DOMAIN_ROUTES.about} element={<Lazy fallbackTitle="About"><AboutView /></Lazy>} />
       <Route path={DOMAIN_ROUTES.views} element={<Lazy fallbackTitle="Views"><ViewsManagement /></Lazy>} />
