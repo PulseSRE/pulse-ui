@@ -68,6 +68,7 @@ export const PALETTE_SHORTCUTS: NavItem[] = [
   { id: 'crds', label: 'Custom Resource Definitions', icon: 'Blocks', path: '/admin?tab=crds', group: 'administration', subtitle: 'CRDs installed on the cluster', keywords: ['crds', 'crd', 'custom resources', 'apiextensions'] },
   { id: 'stuck-deleting', label: 'Stuck deleting', icon: 'Trash2', path: '/stuck-deleting', group: 'cluster', subtitle: 'Objects whose deletion has not finished, and what is holding them', keywords: ['stuck', 'terminating', 'finalizer', 'finalizers', 'deleting', 'deletion'] },
   { id: 'new-project', label: 'New project', icon: 'FolderPlus', path: '/new-project', group: 'administration', subtitle: 'A namespace for a team with quota, container defaults, isolation and access', keywords: ['new project', 'create project', 'namespace', 'onboard', 'team', 'quota', 'tenant'] },
+  { id: 'backups', label: 'Backups', icon: 'ArchiveRestore', path: '/backups', group: 'administration', subtitle: 'Back up and restore applications with OADP', keywords: ['backup', 'backups', 'restore', 'oadp', 'velero', 'disaster recovery', 'dr'] },
   { id: 'certificates', label: 'Certificates', icon: 'Lock', path: '/admin?tab=certificates', group: 'administration', subtitle: 'TLS certificates and expiry', keywords: ['certificates', 'certs', 'tls', 'expiry', 'ssl'] },
 ];
 

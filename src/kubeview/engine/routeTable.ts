@@ -62,6 +62,7 @@ export const DOMAIN_ROUTES = {
   fleetDrift: 'fleet/drift',
   inbox: 'inbox',
   newProject: 'new-project',
+  backups: 'backups',
   inboxItem: 'inbox/:itemId',
   stuckDeleting: 'stuck-deleting',
   readiness: 'readiness',
