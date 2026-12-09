@@ -12,9 +12,11 @@ import type { K8sResource } from '../../../engine/renderers';
 const GI = 1024 ** 3;
 let usedSeries: Array<[number, string]> = [];
 let capacity: number | null = 50 * GI;
+let metricsLocal = true;
+let classDriver = 'ebs.csi.aws.com';
 vi.mock('../../../components/metrics/prometheus', async (orig) => ({
   ...(await orig<object>()),
-  metricsAvailableFor: () => true,
+  metricsAvailableFor: () => metricsLocal,
   queryRange: async () => (usedSeries.length ? [{ metric: {}, values: usedSeries }] : []),
   queryInstant: async (q: string) => (q.includes('capacity') ? (capacity === null ? [] : [{ metric: {}, value: capacity }]) : [{ metric: {}, value: 0.04 }]),
 }));
@@ -39,6 +41,8 @@ beforeEach(() => {
   // 7 days at 2.3 Gi/day, ending at 43.1 Gi.
   usedSeries = Array.from({ length: 7 * 24 + 1 }, (_, i) => [now - 7 * 86_400 + i * 3600, String((27 + 2.3 * (i / 24)) * GI)] as [number, string]);
   capacity = 50 * GI;
+  metricsLocal = true;
+  classDriver = 'ebs.csi.aws.com';
   setAllow({ 'patch/persistentvolumeclaims': true, 'create/volumesnapshots': true, 'create/persistentvolumeclaims': true });
   respond((c) => {
     if (c.method === 'GET' && c.path === '/apis/storage.k8s.io/v1/storageclasses/gp3') return json({ metadata: { name: 'gp3' }, allowVolumeExpansion: true });
@@ -51,7 +55,7 @@ beforeEach(() => {
       ] });
     }
     if (c.method === 'GET' && c.path === '/apis/snapshot.storage.k8s.io/v1/volumesnapshotclasses') {
-      return json({ kind: 'VolumeSnapshotClassList', apiVersion: 'snapshot.storage.k8s.io/v1', items: [{ metadata: { name: 'csi-aws-vsc', annotations: { 'snapshot.storage.kubernetes.io/is-default-class': 'true' } }, driver: 'ebs.csi.aws.com' }] });
+      return json({ kind: 'VolumeSnapshotClassList', apiVersion: 'snapshot.storage.k8s.io/v1', items: [{ metadata: { name: 'csi-aws-vsc', annotations: { 'snapshot.storage.kubernetes.io/is-default-class': 'true' } }, driver: classDriver }] });
     }
     if (c.method === 'GET' && c.path === '/apis/storage.k8s.io/v1/volumeattachments') {
       return json({ kind: 'VolumeAttachmentList', apiVersion: 'storage.k8s.io/v1', items: [{ metadata: { name: 'csi-3b9e' }, spec: { attacher: 'ebs.csi.aws.com', nodeName: 'worker-2', source: { persistentVolumeName: 'pv-1' } }, status: { attached: true } }] });
@@ -128,5 +132,42 @@ describe('PVC attachment', () => {
     renderWithProviders(<KindSections resource={pvc} go={vi.fn()} />);
     expect(await screen.findByText('worker-2')).toBeTruthy();
     expect(screen.getByText('attached')).toBeTruthy();
+  });
+});
+
+describe('PVC page failure and quiet paths', () => {
+  it('no snapshot class for the driver disables Snapshot now and says why', async () => {
+    classDriver = 'other.csi.example.com';
+    renderWithProviders(<KindSections resource={pvc} go={vi.fn()} />);
+    expect(await screen.findByText('No VolumeSnapshotClass exists for driver ebs.csi.aws.com.')).toBeTruthy();
+    expect((screen.getByRole('button', { name: /Snapshot now/ }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('a restore smaller than the snapshot is refused before anything is sent', async () => {
+    renderWithProviders(<KindSections resource={pvc} go={vi.fn()} />);
+    const restore = await screen.findByRole('button', { name: 'Restore to new PVC…' });
+    await waitFor(() => expect((restore as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(restore);
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText('Size'), { target: { value: '10Gi' } });
+    expect(await within(dialog).findByText("At least the snapshot's 50Gi")).toBeTruthy();
+    expect((within(dialog).getByRole('button', { name: 'Create PVC' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(writes()).toHaveLength(0);
+  });
+
+  it('a remote cluster without metrics says so', async () => {
+    metricsLocal = false;
+    renderWithProviders(<KindSections resource={pvc} go={vi.fn()} />);
+    expect(await screen.findByText(/Volume metrics/)).toBeTruthy();
+    expect(screen.queryByTestId('chart')).toBeNull();
+  });
+
+  it('a volume under 70% gets no expand suggestion', async () => {
+    const now = Math.floor(Date.now() / 3_600_000) * 3600;
+    usedSeries = Array.from({ length: 169 }, (_, i) => [now - 7 * 86_400 + i * 3600, String(10 * GI)] as [number, string]);
+    renderWithProviders(<KindSections resource={pvc} go={vi.fn()} />);
+    expect(await screen.findByText(/ · 20%$/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Expand to \d+Gi/ })).toBeNull();
+    expect(screen.queryByText(/Full in/)).toBeNull();
   });
 });

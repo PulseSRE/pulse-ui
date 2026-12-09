@@ -217,4 +217,11 @@ describe('fixHistory', () => {
       expect(verificationStatusLabel('unverifiable')).toBe('unverifiable');
     });
   });
+
+  it('sends finding_id when filtering to one finding', async () => {
+    const f = vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve({ actions: [], total: 0, page: 1, pageSize: 20 }) });
+    vi.stubGlobal('fetch', f);
+    await fetchFixHistory({ filters: { findingId: 'f-1' } });
+    expect(String(f.mock.calls[0][0])).toContain('finding_id=f-1');
+  });
 });

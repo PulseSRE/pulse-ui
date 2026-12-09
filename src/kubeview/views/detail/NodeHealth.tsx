@@ -54,6 +54,11 @@ function useNodeStats(name: string) {
         k8sGet<StatsSummary>(`/api/v1/nodes/${encodeURIComponent(name)}/proxy/stats/summary`, clusterId),
         listNodePods(name, clusterId) as unknown as Promise<PodLike[]>,
       ]);
+      // A proxy or kubelet that answers with something else (an empty list, an
+      // error page) is a failed read, not a node with nothing on it.
+      if (!summary || typeof summary !== 'object' || typeof (summary as StatsSummary).node !== 'object' || (summary as StatsSummary).node === null) {
+        throw new Error('The kubelet returned no node statistics');
+      }
       return { summary, pods, at: Date.now() };
     },
     refetchInterval: 30_000,
