@@ -6,7 +6,7 @@ describe('componentRegistry', () => {
     invalidateComponentRegistry();
   });
 
-  it('getKnownKinds returns all 27 built-in kinds', () => {
+  it('getKnownKinds returns all 28 built-in kinds', () => {
     const kinds = getKnownKinds();
     expect(kinds).toContain('data_table');
     expect(kinds).toContain('chart');
@@ -22,7 +22,8 @@ describe('componentRegistry', () => {
     expect(kinds).toContain('status_pipeline');
     expect(kinds).toContain('upgrade_graph');
     expect(kinds).toContain('rollout_history');
-    expect(kinds.length).toBe(27);
+    expect(kinds).toContain('form_prefill');
+    expect(kinds.length).toBe(28);
   });
 
   it('invalidateComponentRegistry clears cache', () => {
