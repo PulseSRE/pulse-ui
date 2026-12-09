@@ -33,12 +33,22 @@ export type ComponentSpec =
   | BlastRadiusSpec
   | StatusPipelineSpec
   | UpgradeGraphSpec
-  | RolloutHistorySpec;
+  | RolloutHistorySpec
+  | FormPrefillSpec;
 
 /** OpenShift update graph — produced by the agent's get_cluster_updates tool. */
 export interface UpgradeGraphSpec extends UpgradeModel {
   kind: 'upgrade_graph';
   title?: string;
+}
+
+/** A console form prepared with values — produced by prepare_deploy_form. Opening it never submits. */
+export interface FormPrefillSpec {
+  kind: 'form_prefill';
+  form: string;
+  title?: string;
+  summary?: string;
+  values: Record<string, unknown>;
 }
 
 /** Revision timeline of a workload — produced by get_rollout_history. */

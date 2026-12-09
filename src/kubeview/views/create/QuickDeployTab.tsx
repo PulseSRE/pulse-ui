@@ -7,6 +7,7 @@
  * passed and the user confirms.
  */
 import React from 'react';
+import { applyDeployPrefill, useFormPrefillStore } from '../../engine/formPrefill';
 import { useQuery } from '@tanstack/react-query';
 import { dump } from 'js-yaml';
 import { Box, FileCode, Plus, Sparkles, Trash2 } from 'lucide-react';
@@ -159,6 +160,17 @@ export function QuickDeployTab() {
   const set = <K extends keyof DeployForm>(k: K, v: DeployForm[K]) => setForm((f) => ({ ...f, [k]: v }));
   const ns = form.namespace;
 
+  // A form Pulse prepared in chat: fill the form with it, once, and say so.
+  // Never submits: the person reviews and runs the dry run.
+  const pendingPrefill = useFormPrefillStore((s) => s.pending);
+  const [prefilledFrom, setPrefilledFrom] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    if (pendingPrefill?.form !== 'deploy_app') return;
+    setForm(applyDeployPrefill(emptyForm(selectedNamespace !== '*' ? selectedNamespace : ''), pendingPrefill.values));
+    setPrefilledFrom(pendingPrefill.title ?? 'a prepared deploy');
+    useFormPrefillStore.getState().take('deploy_app');
+  }, [pendingPrefill, selectedNamespace]);
+
   const { resourceRegistry, isLoading: discovering, error: discoveryError } = useDiscovery();
   const served = (group: string, plural: string) => !!resourceRegistry && [...resourceRegistry.values()].some((t) => t.group === group && t.plural === plural);
   const builds = served('build.openshift.io', 'buildconfigs') && served('image.openshift.io', 'imagestreams');
@@ -203,6 +215,13 @@ export function QuickDeployTab() {
         <h2 className="flex items-center gap-2 text-base font-semibold text-slate-100"><Box className="h-4 w-4 text-blue-400" /> Deploy an app</h2>
         <p className="text-xs text-slate-400">Fill what you need; every section below Source is optional. Nothing is created until you review the dry run.</p>
       </div>
+
+      {prefilledFrom && (
+        <div role="status" className="flex items-start gap-2 rounded-lg border border-blue-800 bg-blue-950/40 px-3 py-2 text-xs text-blue-100">
+          <span>Filled in by Pulse from chat ({prefilledFrom}). Nothing has been created. Check every section, then run the dry run.</span>
+          <button type="button" className="ml-auto text-blue-300 hover:text-blue-100" onClick={() => setPrefilledFrom(null)}>Dismiss</button>
+        </div>
+      )}
 
       <Section n={1} title="Source" hint="required">
         <fieldset className="space-y-1 text-xs text-slate-300">
