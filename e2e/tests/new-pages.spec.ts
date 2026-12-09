@@ -48,7 +48,7 @@ test.describe('PVC page', () => {
 
 test.describe('Node page', () => {
   test('explains the node from the kubelet: health, disk, top pods and log', async ({ page }) => {
-    await page.goto('/r/v1~nodes/worker-1');
+    await page.goto('/r/v1~nodes/_/worker-1');
     await expect(page.getByRole('heading', { name: 'Node health' })).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText('Ready', { exact: true }).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'What fills the disk' })).toBeVisible();
