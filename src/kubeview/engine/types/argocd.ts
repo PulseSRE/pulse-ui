@@ -65,7 +65,7 @@ export interface ArgoApplication {
   };
   operation?: {
     initiatedBy?: { username?: string; automated?: boolean };
-    sync?: { revision?: string; revisions?: string[]; prune?: boolean; syncOptions?: string[] };
+    sync?: { revision?: string; revisions?: string[]; prune?: boolean; syncOptions?: string[]; source?: ArgoSource; sources?: ArgoSource[] };
   };
 }
 
@@ -109,6 +109,8 @@ export interface ArgoManagedResource {
 export interface ArgoSyncHistoryEntry {
   id: number;
   revision: string;
+  /** Multi-source applications record one revision per source. */
+  revisions?: string[];
   deployedAt: string;
   deployStartedAt?: string;
   source?: ArgoSource;

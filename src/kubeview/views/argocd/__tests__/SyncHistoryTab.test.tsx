@@ -1,6 +1,9 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { render as rtlRender, screen, fireEvent, cleanup } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+const render = (ui: React.ReactElement) => rtlRender(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>);
 import React from 'react';
 
 vi.mock('@/lib/utils', () => ({ cn: (...args: any[]) => args.filter(Boolean).join(' ') }));
@@ -17,6 +20,8 @@ vi.mock('../../../engine/format', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../engine/format')>()),
   formatRelative: () => '5m ago',
 }));
+
+vi.mock('../../../hooks/useCanI', () => ({ useCanI: () => ({ allowed: true, isLoading: false }) }));
 
 import { SyncHistoryTab } from '../SyncHistoryTab';
 import type { ArgoApplication } from '../../../engine/types';
