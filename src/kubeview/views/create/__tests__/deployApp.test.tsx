@@ -438,3 +438,34 @@ describe('dry run on a cluster that is no longer active', () => {
     expect(h.writes()).toHaveLength(0);
   });
 });
+
+describe('Deploy an app — prefilled from chat', () => {
+  const values = {
+    name: 'web', namespace: 'team-a', source: { type: 'image', image: 'quay.io/acme/web:1.4' }, port: '8080', replicas: '2',
+    env: [{ name: 'LOG_LEVEL', value: 'info' }], resources: { cpuRequest: '250m', memRequest: '256Mi' }, expose: { service: true, route: true, tls: 'edge' },
+  };
+
+  it('opens filled in, says so, and creates nothing until the person acts', async () => {
+    const { useFormPrefillStore } = await import('../../../engine/formPrefill');
+    useFormPrefillStore.getState().put({ form: 'deploy_app', values, title: 'Deploy web in team-a' });
+    h.renderUi(<QuickDeployTab />);
+    expect((await screen.findByRole('status')).textContent).toMatch(/Filled in by Pulse from chat \(Deploy web in team-a\)\. Nothing has been created/);
+    expect((field('Name') as HTMLInputElement).value).toBe('web');
+    expect((field('Image') as HTMLInputElement).value).toBe('quay.io/acme/web:1.4');
+    expect((field('Container port') as HTMLInputElement).value).toBe('8080');
+    expect((field('Replicas') as HTMLInputElement).value).toBe('2');
+    expect(useFormPrefillStore.getState().pending).toBeNull();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(h.state.requests.filter((c) => c.method !== 'GET')).toHaveLength(0);
+  });
+
+  it('a prefill that arrives while the form is open replaces it', async () => {
+    const { useFormPrefillStore } = await import('../../../engine/formPrefill');
+    h.renderUi(<QuickDeployTab />);
+    type('Name', 'something-else');
+    useFormPrefillStore.getState().put({ form: 'deploy_app', values: { ...values, name: 'web2' } });
+    await waitFor(() => expect((field('Name') as HTMLInputElement).value).toBe('web2'));
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.queryByText(/Filled in by Pulse/)).toBeNull();
+  });
+});

@@ -9,6 +9,7 @@ import { AgentConfidenceBadge } from '../AgentConfidenceBadge';
 import { AgentResolutionTracker } from '../AgentResolutionTracker';
 import { AgentBlastRadius } from '../AgentBlastRadius';
 import { AgentStatusPipeline } from '../AgentStatusPipeline';
+import { AgentFormPrefill } from '../AgentFormPrefill';
 import type {
   ActionButtonSpec,
   ConfidenceBadgeSpec,
@@ -17,6 +18,7 @@ import type {
   StatusPipelineSpec,
   UpgradeGraphSpec,
   RolloutHistorySpec,
+  FormPrefillSpec,
 } from '../../../engine/agentComponents';
 import type { Props } from './types';
 import { MAX_DEPTH } from './types';
@@ -96,6 +98,8 @@ export function AgentComponentRenderer({ spec: rawSpec, depth = 0, onAddToView, 
       return <Suspense fallback={updateFallback}><LazyAgentUpgradeGraph spec={spec as UpgradeGraphSpec} /></Suspense>;
     case 'rollout_history':
       return <Suspense fallback={updateFallback}><LazyAgentRolloutHistory spec={spec as RolloutHistorySpec} /></Suspense>;
+    case 'form_prefill':
+      return <AgentFormPrefill spec={spec as FormPrefillSpec} />;
     default:
       return <DynamicComponentFallback spec={spec} />;
   }
