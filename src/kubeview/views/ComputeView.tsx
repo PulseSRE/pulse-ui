@@ -29,6 +29,7 @@ import { useClusterStore } from '../store/clusterStore';
 import { Card } from '../components/primitives/Card';
 import { Badge } from '../components/primitives/Badge';
 import { CapacityTab } from './compute/CapacityTab';
+import { RightSizeTab } from './compute/RightSizeTab';
 import { StatCard } from '../components/primitives/StatCard';
 import { ClusterTypeSummary } from './compute/ClusterTypeSummary';
 import { NodeAlerts } from './compute/NodeAlerts';
@@ -43,7 +44,7 @@ import { useNamespaceScope } from '../hooks/useNamespaceScope';
 /** Stable empty list, so memos over an unread list do not recompute every render. */
 const NONE: never[] = [];
 
-const COMPUTE_TABS = ['overview', 'capacity'] as const;
+const COMPUTE_TABS = ['overview', 'capacity', 'rightsize'] as const;
 
 export default function ComputeView() {
   // Not scoped by namespace: the picker says "All namespaces on this page".
@@ -291,7 +292,7 @@ export default function ComputeView() {
 
         {/* Tabs */}
         <Card className="flex gap-1 p-1">
-          {([['overview', 'Overview'], ['capacity', 'Capacity Planning']] as const).map(([id, label]) => (
+          {([['overview', 'Overview'], ['capacity', 'Capacity Planning'], ['rightsize', 'Right-size']] as const).map(([id, label]) => (
             <button key={id} role="tab" aria-selected={computeTab === id} aria-label={label} onClick={() => setComputeTab(id)}
               className={cn('px-3 py-1.5 text-xs rounded-md transition-colors whitespace-nowrap focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500', computeTab === id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200')}>
               {label}
@@ -300,6 +301,7 @@ export default function ComputeView() {
         </Card>
 
         {computeTab === 'capacity' && <CapacityTab />}
+        {computeTab === 'rightsize' && <RightSizeTab />}
 
         {computeTab === 'overview' && <>
         {coreFailed.length > 0 && (
