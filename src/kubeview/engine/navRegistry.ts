@@ -66,6 +66,7 @@ export const PALETTE_SHORTCUTS: NavItem[] = [
   { id: 'events', label: 'Events', icon: 'Zap', path: '/r/v1~events', group: 'cluster', subtitle: 'Kubernetes events in the selected namespace', keywords: ['events', 'warnings', 'kubernetes events'] },
   { id: 'helm', label: 'Helm', icon: 'Ship', path: '/software?tab=helm', group: 'administration', subtitle: 'Helm charts and releases', keywords: ['helm', 'charts', 'releases'] },
   { id: 'crds', label: 'Custom Resource Definitions', icon: 'Blocks', path: '/admin?tab=crds', group: 'administration', subtitle: 'CRDs installed on the cluster', keywords: ['crds', 'crd', 'custom resources', 'apiextensions'] },
+  { id: 'stuck-deleting', label: 'Stuck deleting', icon: 'Trash2', path: '/stuck-deleting', group: 'cluster', subtitle: 'Objects whose deletion has not finished, and what is holding them', keywords: ['stuck', 'terminating', 'finalizer', 'finalizers', 'deleting', 'deletion'] },
   { id: 'certificates', label: 'Certificates', icon: 'Lock', path: '/admin?tab=certificates', group: 'administration', subtitle: 'TLS certificates and expiry', keywords: ['certificates', 'certs', 'tls', 'expiry', 'ssl'] },
 ];
 
