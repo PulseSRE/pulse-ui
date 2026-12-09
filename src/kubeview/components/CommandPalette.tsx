@@ -357,6 +357,10 @@ export function CommandPalette() {
   );
 }
 
+/** Browsing with an empty query: pages, favorites and dashboards, then resource types. */
+const BROWSE_PAGE_LIMIT = 30;
+const BROWSE_RESOURCE_LIMIT = 12;
+
 function getCommandItems(
   mode: string,
   query: string,
@@ -444,6 +448,7 @@ function getCommandItems(
     items.push(...matchingCustom);
 
     // Resource types from discovery — sorted by priority
+    const resourceItems: CommandItem[] = [];
     if (resourceRegistry) {
       const seen = new Set<string>();
       const coreResources: CommandItem[] = [];
@@ -486,11 +491,14 @@ function getCommandItems(
       // Sort: core resources first (alphabetically), then CRDs
       coreResources.sort((a, b) => a.title.localeCompare(b.title));
       crdResources.sort((a, b) => a.title.localeCompare(b.title));
-      items.push(...coreResources, ...crdResources);
+      resourceItems.push(...coreResources, ...crdResources);
     }
 
-    // Show more results when searching, fewer when browsing
-    return items.slice(0, cleanQuery ? 50 : 30);
+    // Show more results when searching. When browsing, pages come first and
+    // grow with every new page, so resource types get their own share: with
+    // one cap over both, adding pages pushed Pods and Nodes out of the list.
+    if (cleanQuery) return [...items, ...resourceItems].slice(0, 50);
+    return [...items.slice(0, BROWSE_PAGE_LIMIT), ...resourceItems.slice(0, BROWSE_RESOURCE_LIMIT)];
   }
 
   if (mode === 'action') {
