@@ -22,6 +22,7 @@ import { DetailSection } from './MetadataSections';
 import { ConfigConsumersSection } from './ConfigConsumers';
 import { RouteSections } from './RouteReachability';
 import { NodeSections } from './NodeHealth';
+import { hpaHealth, hpaMetrics, type HpaLike } from '../../engine/hpaStatus';
 import { PvcUsageSections } from './PvcUsage';
 
 type Go = (path: string, title: string) => void;
@@ -179,16 +180,55 @@ function HpaSection({ hpa }: { hpa: K8sResource }) {
 
   return (
     <DetailSection
-      title="Scaling bounds"
+      title="Autoscaling"
       actions={(
         <Button size="sm" variant="secondary" onClick={edit} disabled={!canPatch} title={canPatch ? undefined : 'You do not have permission to change this autoscaler'}>
           <SlidersHorizontal className="w-3.5 h-3.5" /> Edit min/max
         </Button>
       )}
     >
-      <p className="text-sm text-slate-200">{min}–{max} replicas</p>
+      <HpaStatusBody hpa={hpa} />
       {dialog}
     </DetailSection>
+  );
+}
+
+function HpaStatusBody({ hpa }: { hpa: K8sResource }) {
+  const h = hpaHealth(hpa as unknown as HpaLike);
+  const metrics = hpaMetrics(hpa as unknown as HpaLike);
+  return (
+    <div className="flex flex-col gap-2 text-xs">
+      <p className="text-sm text-slate-200">
+        {h.current === null ? 'Replicas not reported yet' : `${h.current} replica${h.current === 1 ? '' : 's'} now`}
+        {h.desired !== null && h.current !== null && h.desired !== h.current ? `, scaling to ${h.desired}` : ''}
+        <span className="text-faint"> · bounds {h.min}–{h.max}</span>
+      </p>
+      {h.atMaxWantingMore && (
+        <p role="status" className="text-amber-300">Held at its maximum of {h.max}: load is above target, so it would add replicas if allowed. Raise the maximum, or find what is driving the load.</p>
+      )}
+      {h.problems.map((p) => (
+        <p key={p.type} className="text-red-300">{p.type} is False{p.reason ? ` (${p.reason})` : ''}{p.message ? `: ${p.message}` : ''}</p>
+      ))}
+      {metrics.length > 0 && (
+        <table className="w-full">
+          <thead><tr className="text-left text-faint"><th className="py-1 font-normal">Metric</th><th className="font-normal">Current</th><th className="font-normal">Target</th></tr></thead>
+          <tbody>
+            {metrics.map((m) => (
+              <tr key={m.label} className="border-t border-slate-800">
+                <td className="py-1 text-slate-300">{m.label}</td>
+                <td className={m.current === null ? 'text-faint' : m.ratio !== null && m.ratio > 1 ? 'text-amber-300' : 'text-slate-200'}>
+                  {m.current ?? 'not reported'}
+                </td>
+                <td className="text-slate-400">{m.target}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {metrics.some((m) => m.current === null) && (
+        <p className="text-faint">A metric that is not reported usually means the pods have no requests for it, or the metrics API is not serving it.</p>
+      )}
+    </div>
   );
 }
 

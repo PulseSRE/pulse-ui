@@ -315,3 +315,79 @@ export function deleteRequest(resource: K8sResource): WriteRequest {
   const uid = resource.metadata?.uid;
   return { method: 'DELETE', path: apiPathOf(resource), body: uid ? { uid } : undefined };
 }
+
+// ── Change image ────────────────────────────────────
+
+interface ContainerLike { name: string; image?: string; resources?: { requests?: Record<string, string> } }
+
+/** The pod template's containers (Deployment, StatefulSet, DaemonSet). */
+export function templateContainers(resource: K8sResource): ContainerLike[] {
+  return ((resource.spec as { template?: { spec?: { containers?: ContainerLike[] } } } | undefined)?.template?.spec?.containers) ?? [];
+}
+
+// registry[:port]/path[:tag][@sha256:digest], lowercase repository path.
+const IMAGE_REF = /^(?:[a-zA-Z0-9.-]+(?::\d+)?\/)?[a-z0-9]+(?:[._-][a-z0-9]+)*(?:\/[a-z0-9]+(?:[._-][a-z0-9]+)*)*(?::[\w][\w.-]{0,127})?(?:@sha256:[a-f0-9]{64})?$/;
+
+/** Why an image reference will not be accepted, or null. */
+export function validateImageRef(ref: string): string | null {
+  const v = ref.trim();
+  if (!v) return 'Enter an image';
+  if (/\s/.test(v)) return 'An image reference has no spaces';
+  if (!IMAGE_REF.test(v)) return 'Not an image reference (registry/repository:tag or @sha256:digest)';
+  return null;
+}
+
+/** A warning for references that do not pin a version, or null. */
+export function imageRefWarning(ref: string): string | null {
+  const v = ref.trim();
+  if (/@sha256:/.test(v)) return null;
+  const tag = v.slice(v.lastIndexOf('/') + 1).split(':')[1];
+  if (!tag) return 'No tag: the cluster pulls :latest, which can change under you. Pin a version or digest.';
+  if (tag === 'latest') return ':latest can change under you, so a restart may run different code. Pin a version or digest.';
+  return null;
+}
+
+/**
+ * Set one container's image. JSON Patch guarded by the resourceVersion, the
+ * container's name at that index and its current image, so a concurrent change
+ * makes it fail instead of overwriting.
+ */
+export function changeImage(resource: K8sResource, container: string, image: string, dryRun = false): WriteRequest {
+  const containers = templateContainers(resource);
+  const i = containers.findIndex((c) => c.name === container);
+  if (i < 0) throw new Error(`Container ${container} is not in ${resource.kind} ${resource.metadata.name}`);
+  const base = `/spec/template/spec/containers/${i}`;
+  const ops: Array<Record<string, unknown>> = [];
+  if (resource.metadata.resourceVersion) ops.push({ op: 'test', path: '/metadata/resourceVersion', value: resource.metadata.resourceVersion });
+  ops.push({ op: 'test', path: `${base}/name`, value: container });
+  if (containers[i].image !== undefined) ops.push({ op: 'test', path: `${base}/image`, value: containers[i].image });
+  ops.push({ op: 'replace', path: `${base}/image`, value: image.trim() });
+  return { method: 'PATCH', path: `${apiPathOf(resource)}${dryRun ? '?dryRun=All' : ''}`, patchType: JSON_PATCH, body: ops };
+}
+
+// ── Autoscale ───────────────────────────────────────
+
+/** Containers with no CPU request: CPU utilization cannot be computed for them. */
+export function containersWithoutCpuRequest(resource: K8sResource): string[] {
+  return templateContainers(resource).filter((c) => !c.resources?.requests?.cpu).map((c) => c.name);
+}
+
+/** A new autoscaling/v2 HPA on CPU utilization for a Deployment or StatefulSet. */
+export function createHpa(target: K8sResource, minReplicas: number, maxReplicas: number, cpuPercent: number, dryRun = false): WriteRequest {
+  const ns = target.metadata.namespace ?? '';
+  return {
+    method: 'POST',
+    path: `/apis/autoscaling/v2/namespaces/${ns}/horizontalpodautoscalers${dryRun ? '?dryRun=All' : ''}`,
+    body: {
+      apiVersion: 'autoscaling/v2',
+      kind: 'HorizontalPodAutoscaler',
+      metadata: { name: target.metadata.name, namespace: ns },
+      spec: {
+        scaleTargetRef: { apiVersion: target.apiVersion ?? 'apps/v1', kind: target.kind, name: target.metadata.name },
+        minReplicas,
+        maxReplicas,
+        metrics: [{ type: 'Resource', resource: { name: 'cpu', target: { type: 'Utilization', averageUtilization: cpuPercent } } }],
+      },
+    },
+  };
+}

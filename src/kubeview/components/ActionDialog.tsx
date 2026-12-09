@@ -26,6 +26,8 @@ export interface ActionInput {
   placeholder?: string;
   readOnly?: boolean;
   min?: number;
+  /** A fixed set of choices, shown as a select. */
+  options?: Array<{ value: string; label: string }>;
   /** Why the value is not acceptable, or null. */
   validate?: (value: string, all: Record<string, string>) => string | null;
 }
@@ -130,6 +132,17 @@ export function useActionDialog(): { open: (spec: ActionSpec) => void; dialog: R
           {pending.spec.inputs!.map((input, idx) => (
             <div key={input.id}>
               <label htmlFor={`action-input-${input.id}`} className="block text-xs text-slate-400 mb-1">{input.label}</label>
+              {input.options ? (
+                <select
+                  id={`action-input-${input.id}`}
+                  value={values[input.id] ?? ''}
+                  autoFocus={idx === 0}
+                  onChange={(e) => setValues((v) => ({ ...v, [input.id]: e.target.value }))}
+                  className="w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-200"
+                >
+                  {input.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                </select>
+              ) : (
               <Input
                 id={`action-input-${input.id}`}
                 type={input.type ?? 'text'}
@@ -143,6 +156,7 @@ export function useActionDialog(): { open: (spec: ActionSpec) => void; dialog: R
                 aria-invalid={!!inputErrors[input.id]}
                 onChange={(e) => setValues((v) => ({ ...v, [input.id]: e.target.value }))}
               />
+              )}
               {inputErrors[input.id] && <p className="mt-1 text-xs text-red-400">{inputErrors[input.id]}</p>}
             </div>
           ))}
