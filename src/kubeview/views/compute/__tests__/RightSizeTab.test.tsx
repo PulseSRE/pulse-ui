@@ -25,6 +25,9 @@ vi.mock('../../../components/metrics/prometheus', async (orig) => ({
   },
 }));
 
+const navigate = vi.fn();
+vi.mock('../../../hooks/useNavigateTab', () => ({ useNavigateTab: () => navigate }));
+
 const { RightSizeTab } = await import('../RightSizeTab');
 
 const OLD = '2026-11-01T00:00:00Z';
@@ -126,5 +129,13 @@ describe('Right-size tab', () => {
     const apply = within(row).getByRole('button', { name: /Apply/ });
     await waitFor(() => expect((apply as HTMLButtonElement).disabled).toBe(true));
     expect(apply.getAttribute('title')).toMatch(/permission to change Deployments in shop/);
+  });
+
+  it('a workload name opens its detail page', async () => {
+    renderWithProviders(<RightSizeTab />);
+    fireEvent.click(await screen.findByRole('button', { name: /shop\/fat/ }));
+    expect(navigate).toHaveBeenCalledWith('/r/apps~v1~deployments/shop/fat', 'fat');
+    fireEvent.click(screen.getByRole('button', { name: /pay\/tight/ }));
+    expect(navigate).toHaveBeenLastCalledWith('/r/apps~v1~statefulsets/pay/tight', 'tight');
   });
 });

@@ -30,6 +30,7 @@ import {
   type RightSizeRow, type UsageSample, type Verdict,
 } from '../../engine/rightSize';
 import type { K8sResource } from '../../engine/renderers';
+import { resourceDetailUrl } from '../../engine/gvr';
 
 export const CPU_P95 = 'max by (namespace, pod, container) (quantile_over_time(0.95, rate(container_cpu_usage_seconds_total{container!="",container!="POD",image!=""}[5m])[7d:30m]))';
 export const MEM_P95 = 'max by (namespace, pod, container) (quantile_over_time(0.95, container_memory_working_set_bytes{container!="",container!="POD",image!=""}[7d]))';
@@ -180,7 +181,7 @@ function Row({ row, workload, onApplied }: { row: RightSizeRow; workload: K8sRes
   return (
     <tr className="border-t border-slate-800">
       <td className="py-1.5">
-        <button type="button" className="text-left text-blue-300 hover:underline" onClick={() => go(`/r/apps~v1~${PLURAL[row.kind]}/${row.namespace}/${row.name}`, row.name)}>
+        <button type="button" className="text-left text-blue-300 hover:underline" onClick={() => go(resourceDetailUrl({ apiVersion: 'apps/v1', kind: row.kind, metadata: { name: row.name, namespace: row.namespace } }), row.name)}>
           <span className="text-faint">{row.namespace}/</span>{row.name}
         </button>
         <span className="ml-1 text-faint">{row.kind}</span>
