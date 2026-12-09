@@ -11,7 +11,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useFleetStore } from '../../store/fleetStore';
 import { k8sList } from '../../engine/query';
 import {
-  Scale, RotateCw, Pause, Play, History, Trash2, Zap, FileText, Terminal, RefreshCcw,
+  Scale, RotateCw, Pause, Play, History, Trash2, Zap, FileText, Terminal, RefreshCcw, Package, Gauge,
 } from 'lucide-react';
 import { ActionMenu, type ActionMenuItem } from '../primitives/ActionMenu';
 import { useActionDialog, type ActionSpec } from '../ActionDialog';
@@ -22,9 +22,10 @@ import { openPodTerminal } from '../../engine/nodeActions';
 import { describePodRestart } from '../../engine/writeGuards';
 import { getActiveClusterId } from '../../engine/clusterConnection';
 import {
-  deleteRequest, jobFromCronJob, rerunJob, rolloutRestart, sendWrite, setCronJobSuspended,
-  setReplicas, setRolloutPaused,
+  changeImage, containersWithoutCpuRequest, createHpa, deleteRequest, imageRefWarning, jobFromCronJob, rerunJob,
+  rolloutRestart, sendWrite, setCronJobSuspended, setReplicas, setRolloutPaused, templateContainers, validateImageRef,
 } from '../../engine/workloadActions';
+import { gitopsOwner } from '../../engine/olm';
 import type { K8sResource } from '../../engine/renderers';
 import { helmOwnerOf } from '../../engine/helmOwnership';
 import { HelmRollbackNote } from '../HelmOwnership';
@@ -97,6 +98,8 @@ export function useWorkloadActions(resource: K8sResource, opts: WorkloadActionOp
   const { allowed: canPatchScale } = useCanI('patch', rbac.group, rbac.plural, ns, 'scale', { enabled: scalable });
   const { allowed: canDelete } = useCanI('delete', rbac.group, rbac.plural, ns, undefined, { enabled: known && kind !== 'CronJob' && kind !== 'ReplicaSet' });
   const { allowed: canCreateJobs } = useCanI('create', 'batch', 'jobs', ns, undefined, { enabled: kind === 'CronJob' || kind === 'Job' });
+  const autoscalable = kind === 'Deployment' || kind === 'StatefulSet';
+  const { allowed: canCreateHpa } = useCanI('create', 'autoscaling', 'horizontalpodautoscalers', ns, undefined, { enabled: autoscalable });
   const clusterId = useFleetStore((st) => st.activeClusterId);
   // An HPA that targets this workload will move the count back within its bounds.
   const { data: hpas = [] } = useQuery({
@@ -193,10 +196,79 @@ export function useWorkloadActions(resource: K8sResource, opts: WorkloadActionOp
     }),
   });
 
+  const argoApp = helmOwner ? null : gitopsOwner(resource);
+  const ownerNote = helmOwner
+    ? ` It belongs to Helm release ${helmOwner.release}: the next helm upgrade puts the chart's image back, so change it in the release values for it to stick.`
+    : argoApp
+      ? ` Argo CD application ${argoApp} tracks it and may change the image back on its next sync; change it in Git for it to stick.`
+      : '';
+
+  const changeImageItem = (): ActionMenuItem => ({
+    icon: icon(Package), label: 'Change image…', ...gate(canPatch),
+    onClick: () => {
+      const containers = templateContainers(resource);
+      if (containers.length === 0) return;
+      const currentOf = (c: string) => containers.find((x) => x.name === c)?.image ?? '';
+      open({
+        title: `Change image of ${kind} "${name}"`,
+        description: `Sets one container's image. ${kind === 'DaemonSet' ? 'Pods are replaced node by node' : 'A rollout replaces the pods'}, following the update strategy. The change is checked with a dry run first, and only applies if nothing else has changed the ${kind} since this page loaded it.${ownerNote}`,
+        confirmLabel: 'Change image',
+        inputs: [
+          containers.length > 1
+            ? { id: 'container', label: 'Container', initial: containers[0].name, options: containers.map((c) => ({ value: c.name, label: `${c.name} (${c.image ?? 'no image'})` })) }
+            : { id: 'container', label: 'Container', initial: containers[0].name, readOnly: true },
+          {
+            id: 'image', label: 'New image', initial: containers[0].image ?? '', placeholder: 'registry/repository:tag',
+            validate: (v, all) => validateImageRef(v) ?? (v.trim() === currentOf(all.container) ? 'This is the image it already runs' : null),
+          },
+        ],
+        warning: (v) => imageRefWarning(v.image ?? ''),
+        run: async (cid, v) => {
+          await sendWrite(changeImage(resource, v.container, v.image, true), cid);
+          return sendWrite(changeImage(resource, v.container, v.image), cid);
+        },
+        success: (v) => `${v.container} in "${name}" now uses ${v.image.trim()}`,
+        successDetail: kind === 'DaemonSet' ? 'Pods are replaced node by node.' : 'The rollout has started; watch it on this page.',
+      });
+    },
+  });
+
+  const autoscaleItem = (): ActionMenuItem => (hpa
+    ? {
+        icon: icon(Gauge), label: `Autoscaling (${hpa.metadata.name})`,
+        onClick: () => go(`/r/autoscaling~v2~horizontalpodautoscalers/${ns}/${hpa.metadata.name}`, hpa.metadata.name),
+      }
+    : {
+        icon: icon(Gauge), label: 'Autoscale…', ...gate(canCreateHpa),
+        onClick: () => {
+          const replicas = Math.max(1, spec.replicas ?? 1);
+          const noCpu = containersWithoutCpuRequest(resource);
+          const whole = (v: string) => (/^\d+$/.test(v.trim()) ? null : 'Enter a whole number');
+          open({
+            title: `Autoscale ${kind} "${name}"`,
+            description: `Creates a HorizontalPodAutoscaler "${name}" that keeps average CPU near the target by changing the replica count between the bounds. From then on it owns the replica count: Set replicas is undone by it. Checked with a dry run first.`,
+            confirmLabel: 'Create autoscaler',
+            inputs: [
+              { id: 'min', label: 'Minimum replicas', initial: String(replicas), type: 'number', min: 1, validate: (v) => whole(v) ?? (Number(v) < 1 ? 'Minimum is at least 1' : null) },
+              { id: 'max', label: 'Maximum replicas', initial: String(Math.max(replicas * 3, 3)), type: 'number', min: 1, validate: (v, all) => whole(v) ?? (Number(v) < Number(all.min) ? 'Maximum must be at least the minimum' : Number(v) > 1000 ? 'At most 1000' : null) },
+              { id: 'cpu', label: 'Target CPU utilization (%)', initial: '70', type: 'number', min: 1, validate: (v) => whole(v) ?? (Number(v) < 1 || Number(v) > 100 ? 'Between 1 and 100' : null) },
+            ],
+            warning: () => (noCpu.length
+              ? `${noCpu.join(', ')} ${noCpu.length === 1 ? 'has' : 'have'} no CPU request, so CPU utilization cannot be computed and the autoscaler will not scale. Set CPU requests first.`
+              : null),
+            run: async (cid, v) => {
+              await sendWrite(createHpa(resource, Number(v.min), Number(v.max), Number(v.cpu), true), cid);
+              return sendWrite(createHpa(resource, Number(v.min), Number(v.max), Number(v.cpu)), cid);
+            },
+            success: (v) => `"${name}" now autoscales between ${v.min} and ${v.max} replicas`,
+          });
+        },
+      });
+
   const items: ActionMenuItem[] = [];
 
   if (kind === 'Deployment') {
-    items.push(scaleItem(), restartItem());
+    items.push(scaleItem(), autoscaleItem(), changeImageItem(), restartItem());
     items.push(spec.paused
       ? {
           icon: icon(Play), label: 'Resume rollout', ...gate(canPatch),
@@ -224,11 +296,11 @@ export function useWorkloadActions(resource: K8sResource, opts: WorkloadActionOp
       onClick: () => (helmOwner ? setHelmRollbackOpen(true) : goToRollback()),
     });
   } else if (kind === 'StatefulSet') {
-    items.push(scaleItem(), restartItem());
+    items.push(scaleItem(), autoscaleItem(), changeImageItem(), restartItem());
   } else if (kind === 'ReplicaSet') {
     items.push(scaleItem());
   } else if (kind === 'DaemonSet') {
-    items.push(restartItem());
+    items.push(changeImageItem(), restartItem());
   } else if (kind === 'CronJob') {
     items.push({
       icon: icon(Zap), label: 'Trigger now', ...gate(canCreateJobs),
