@@ -286,3 +286,11 @@ describe('TaskDetailDrawer — links for cluster update items', () => {
     expect(openLink('Open Updates')).toBeNull();
   });
 });
+
+describe('TaskDetailDrawer — incident page link', () => {
+  it('links to the item\'s incident page', () => {
+    render(<TaskDetailDrawer item={makeItem({ id: 'inb 7' })} onClose={vi.fn()} />);
+    const link = screen.getByRole('link', { name: /Work it as an incident/ });
+    expect(link.getAttribute('href')).toBe('/inbox/inb%207');
+  });
+});

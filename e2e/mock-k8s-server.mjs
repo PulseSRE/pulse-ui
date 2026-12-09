@@ -17,7 +17,7 @@ const NODES = {
 const PODS = {
   kind: 'PodList', apiVersion: 'v1',
   items: [
-    { apiVersion: 'v1', kind: 'Pod', metadata: { name: 'nginx-abc12', namespace: 'default', uid: 'p1', creationTimestamp: '2026-03-01T10:00:00Z', labels: { app: 'nginx' } }, spec: { containers: [{ name: 'nginx', image: 'nginx:1.25' }] }, status: { phase: 'Running', containerStatuses: [{ name: 'nginx', ready: true, restartCount: 0, state: { running: {} } }] } },
+    { apiVersion: 'v1', kind: 'Pod', metadata: { name: 'nginx-abc12', namespace: 'default', uid: 'p1', creationTimestamp: '2026-03-01T10:00:00Z', labels: { app: 'nginx' } }, spec: { nodeName: 'worker-1', containers: [{ name: 'nginx', image: 'nginx:1.25', ports: [{ name: 'http', containerPort: 80 }] }] }, status: { phase: 'Running', containerStatuses: [{ name: 'nginx', ready: true, restartCount: 0, state: { running: {} } }] } },
     { apiVersion: 'v1', kind: 'Pod', metadata: { name: 'api-xyz99', namespace: 'backend', uid: 'p2', creationTimestamp: '2026-03-01T10:00:00Z', labels: { app: 'api' } }, spec: { containers: [{ name: 'api', image: 'api:latest' }] }, status: { phase: 'Running', containerStatuses: [{ name: 'api', ready: true, restartCount: 0, state: { running: {} } }] } },
   ],
 };
@@ -53,13 +53,51 @@ const INFRASTRUCTURE = {
 
 const EMPTY_LIST = { kind: 'List', apiVersion: 'v1', items: [] };
 
+// One app reachable end to end (Route → Service → endpoints → pod) and one volume,
+// so the Route, PVC and Node pages have something real to show.
+const SERVICES = {
+  kind: 'ServiceList', apiVersion: 'v1',
+  items: [{ apiVersion: 'v1', kind: 'Service', metadata: { name: 'nginx', namespace: 'default', uid: 's1', resourceVersion: '5' }, spec: { selector: { app: 'nginx' }, ports: [{ name: 'http', port: 80, targetPort: 80 }] } }],
+};
+const ENDPOINT_SLICES = {
+  kind: 'EndpointSliceList', apiVersion: 'discovery.k8s.io/v1',
+  items: [{ apiVersion: 'discovery.k8s.io/v1', kind: 'EndpointSlice', metadata: { name: 'nginx-abcde', namespace: 'default', labels: { 'kubernetes.io/service-name': 'nginx' } }, endpoints: [{ addresses: ['10.128.0.10'], conditions: { ready: true } }], ports: [{ name: 'http', port: 80 }] }],
+};
+const OPENSHIFT_ROUTES = {
+  kind: 'RouteList', apiVersion: 'route.openshift.io/v1',
+  items: [{ apiVersion: 'route.openshift.io/v1', kind: 'Route', metadata: { name: 'web', namespace: 'default', uid: 'rt1', resourceVersion: '3' }, spec: { host: 'web-default.apps.example.com', to: { kind: 'Service', name: 'nginx' }, port: { targetPort: 'http' } }, status: { ingress: [{ routerName: 'default', conditions: [{ type: 'Admitted', status: 'True' }] }] } }],
+};
+const PVCS = {
+  kind: 'PersistentVolumeClaimList', apiVersion: 'v1',
+  items: [{ apiVersion: 'v1', kind: 'PersistentVolumeClaim', metadata: { name: 'data-0', namespace: 'default', uid: 'pvc1', resourceVersion: '9' }, spec: { storageClassName: 'gp3-csi', volumeName: 'pv-data-0', accessModes: ['ReadWriteOnce'], resources: { requests: { storage: '10Gi' } } }, status: { phase: 'Bound', capacity: { storage: '10Gi' } } }],
+};
+const PVS = {
+  kind: 'PersistentVolumeList', apiVersion: 'v1',
+  items: [{ apiVersion: 'v1', kind: 'PersistentVolume', metadata: { name: 'pv-data-0', uid: 'pv1' }, spec: { csi: { driver: 'ebs.csi.aws.com', volumeHandle: 'vol-1' }, capacity: { storage: '10Gi' }, claimRef: { namespace: 'default', name: 'data-0' } }, status: { phase: 'Bound' } }],
+};
+const GB = 1e9;
+function statsSummary(node) {
+  const mine = PODS.items.filter((p) => p.spec.nodeName === node);
+  return {
+    node: { nodeName: node, fs: { usedBytes: 61 * GB, capacityBytes: 120 * GB }, runtime: { imageFs: { usedBytes: 40 * GB, capacityBytes: 120 * GB } }, memory: { workingSetBytes: 6 * 1024 ** 3 }, cpu: { usageNanoCores: 900e6 } },
+    pods: mine.map((p) => ({
+      podRef: { name: p.metadata.name, namespace: p.metadata.namespace, uid: p.metadata.uid },
+      cpu: { usageNanoCores: 50e6 }, memory: { workingSetBytes: 200e6 },
+      containers: p.spec.containers.map((c) => ({ name: c.name, rootfs: { usedBytes: 0.1 * GB }, logs: { usedBytes: 0.05 * GB } })),
+      volume: [], 'ephemeral-storage': { usedBytes: 0.15 * GB },
+    })),
+  };
+}
+
 const ROUTES = {
   '/api/v1/nodes': NODES,
   '/api/v1/pods': PODS,
   '/api/v1/namespaces': NAMESPACES,
   '/api/v1/events': EMPTY_LIST,
-  '/api/v1/services': EMPTY_LIST,
-  '/api/v1/persistentvolumeclaims': EMPTY_LIST,
+  '/api/v1/services': SERVICES,
+  '/api/v1/persistentvolumes': PVS,
+  '/apis/discovery.k8s.io/v1/endpointslices': ENDPOINT_SLICES,
+  '/api/v1/persistentvolumeclaims': PVCS,
   '/api/v1/resourcequotas': EMPTY_LIST,
   '/api/v1/secrets': EMPTY_LIST,
   '/api/v1/configmaps': EMPTY_LIST,
@@ -78,7 +116,7 @@ const ROUTES = {
   '/apis/config.openshift.io/v1/clusterversions/version': CLUSTER_VERSION,
   '/apis/config.openshift.io/v1/infrastructures/cluster': INFRASTRUCTURE,
   '/apis/config.openshift.io/v1/clusteroperators': EMPTY_LIST,
-  '/apis/route.openshift.io/v1/routes': EMPTY_LIST,
+  '/apis/route.openshift.io/v1/routes': OPENSHIFT_ROUTES,
   '/apis/build.openshift.io/v1/builds': EMPTY_LIST,
   '/apis/build.openshift.io/v1/buildconfigs': EMPTY_LIST,
   '/apis/image.openshift.io/v1/imagestreams': EMPTY_LIST,
@@ -114,6 +152,16 @@ function resolve(routePath) {
   if (ROUTES[routePath]) return [200, ROUTES[routePath]];
   if (routePath === '/apis') return [200, API_GROUPS];
   if (routePath === '/api/v1') return [200, { kind: 'APIResourceList', groupVersion: 'v1', resources: [] }];
+
+  // The kubelet through the API server's node proxy: stats summary and journal.
+  const proxy = routePath.match(/^\/api\/v1\/nodes\/([^/]+)\/proxy\/(.+)$/);
+  if (proxy) {
+    const [, node, rest] = proxy;
+    if (!NODES.items.some((n) => n.metadata.name === node)) return [404, notFound('nodes', node)];
+    if (rest === 'stats/summary') return [200, statsSummary(node)];
+    if (rest.startsWith('logs/')) return [200, `Dec 09 10:00:00 ${node} kubenswrapper[2211]: I1209 kubelet started\n`, 'text/plain'];
+    return [404, notFound('proxy', rest)];
+  }
 
   const ns = routePath.match(NS_PATH_RE);
   if (ns) {

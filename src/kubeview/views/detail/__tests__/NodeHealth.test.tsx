@@ -52,15 +52,21 @@ const pod = {
 };
 
 let summaryStatus = 200;
+let summaryBody: unknown = null;
 let journalFiltered = true;
+let evictStatus = 201;
+let logStatus = 200;
 beforeEach(() => {
   installFetch();
   metricsLocal = true;
   summaryStatus = 200;
+  summaryBody = null;
   journalFiltered = true;
+  evictStatus = 201;
+  logStatus = 200;
   setAllow({ 'create/pods/eviction': true });
   respond((c) => {
-    if (c.url.includes('/api/v1/nodes/worker-3/proxy/stats/summary')) return summaryStatus === 200 ? json(summary) : json({ kind: 'Status', code: summaryStatus, message: 'forbidden' }, summaryStatus);
+    if (c.url.includes('/api/v1/nodes/worker-3/proxy/stats/summary')) return summaryStatus === 200 ? json(summaryBody ?? summary) : json({ kind: 'Status', code: summaryStatus, message: 'forbidden' }, summaryStatus);
     if (c.path.startsWith('/api/v1/pods?fieldSelector=')) return json({ kind: 'PodList', apiVersion: 'v1', items: [pod] });
     if (c.path.startsWith('/api/v1/events?fieldSelector=reason')) {
       return json({ kind: 'EventList', apiVersion: 'v1', items: [
@@ -74,6 +80,10 @@ beforeEach(() => {
     if (c.path === '/apis/policy/v1/namespaces/shop/poddisruptionbudgets') {
       return json({ kind: 'PodDisruptionBudgetList', apiVersion: 'policy/v1', items: [{ metadata: { name: 'report-pdb' }, spec: { selector: { matchLabels: { app: 'report' } } } }] });
     }
+    if (c.method === 'POST' && c.path.endsWith('/eviction')) {
+      return evictStatus === 429 ? json({ kind: 'Status', code: 429, message: 'Cannot evict pod as it would violate the pod\'s disruption budget.' }, 429) : json({ kind: 'Status', status: 'Success' }, 201);
+    }
+    if (logStatus !== 200 && c.url.includes('/proxy/logs/')) return json({ kind: 'Status', code: logStatus, message: 'forbidden' }, logStatus);
     if (c.url.includes('/api/v1/nodes/worker-3/proxy/logs/journal?unit=')) {
       return journalFiltered
         ? new Response('Dec 05 14:01:13 worker-3 kubenswrapper: failed to garbage collect required amount of images\n', { status: 200 })
@@ -151,5 +161,46 @@ describe('Conditions and node log', () => {
     renderWithProviders(<KindSections resource={node} go={vi.fn()} />);
     expect(await screen.findByText(/attempting to reclaim/)).toBeTruthy();
     expect(screen.getByText(/node log query "kubelet"/)).toBeTruthy();
+  });
+});
+
+describe('Node page failure and quiet paths', () => {
+  it('a PDB refusal says nothing was evicted, after a dry run that passed', async () => {
+    renderWithProviders(<KindSections resource={node} go={vi.fn()} />);
+    const btn = await screen.findByRole('button', { name: /Evict…/ });
+    await waitFor(() => expect((btn as HTMLButtonElement).disabled).toBe(false));
+    evictStatus = 429;
+    fireEvent.click(btn);
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Evict pod' }));
+    expect(await within(dialog).findByText(/report-pdb.*does not allow this eviction right now, so nothing was evicted/)).toBeTruthy();
+  });
+
+  it('forbidden node logs say which permission is missing', async () => {
+    logStatus = 403;
+    renderWithProviders(<KindSections resource={node} go={vi.fn()} />);
+    expect(await screen.findByText(/permission to read node logs \(nodes\/proxy\)/)).toBeTruthy();
+  });
+
+  it('a remote cluster without metrics says so instead of an empty history', async () => {
+    metricsLocal = false;
+    renderWithProviders(<KindSections resource={node} go={vi.fn()} />);
+    expect(await screen.findByText(/Condition history/)).toBeTruthy();
+    expect(screen.queryByLabelText('DiskPressure over the last 6 hours')).toBeNull();
+  });
+
+  it('a healthy node reads Ready', async () => {
+    const healthy = { ...node, status: { ...(node as unknown as { status: object }).status, conditions: [{ type: 'Ready', status: 'True' }] } } as unknown as K8sResource;
+    renderWithProviders(<KindSections resource={healthy} go={vi.fn()} />);
+    expect(await screen.findByText('Ready')).toBeTruthy();
+  });
+});
+
+describe('Node page with a malformed stats summary', () => {
+  it('an answer without node statistics is a failed read, not a crash or an empty disk', async () => {
+    summaryBody = { kind: 'List', apiVersion: 'v1', items: [] };
+    renderWithProviders(<KindSections resource={node} go={vi.fn()} />);
+    expect(await screen.findByText('The kubelet stats summary could not be read')).toBeTruthy();
+    expect(screen.queryByText('What fills the disk')).toBeNull();
   });
 });
