@@ -16,6 +16,7 @@ import { MetricGrid } from '../components/primitives/MetricGrid';
 import { usePinnedAction } from '../hooks/usePinnedAction';
 import { Button } from '../components/primitives/Button';
 import { useTabParam } from '../components/primitives/Tabs';
+import { RoutingTab } from './alerts/RoutingTab';
 import { useSearchParams } from 'react-router-dom';
 import { RuleDetailDrawer, type RuleDetail } from './alerts/RuleDetailDrawer';
 import { createTemplateUrl } from '../engine/createTemplates';
@@ -72,8 +73,8 @@ interface Silence {
   comment: string;
 }
 
-type Tab = 'firing' | 'rules' | 'silences';
-const ALERT_TABS: readonly Tab[] = ['firing', 'rules', 'silences'];
+type Tab = 'firing' | 'rules' | 'silences' | 'routing';
+const ALERT_TABS: readonly Tab[] = ['firing', 'rules', 'silences', 'routing'];
 
 interface SilenceMatcher {
   name: string;
@@ -593,6 +594,7 @@ function LocalAlertsView() {
               { id: 'firing' as Tab, label: 'Firing & pending' },
               { id: 'rules' as Tab, label: 'Rules' },
               { id: 'silences' as Tab, label: 'Silences' },
+              { id: 'routing' as Tab, label: 'Routing' },
             ]).map((tab) => (
               <button key={tab.id} role="tab" aria-selected={activeTab === tab.id} onClick={() => setActiveTab(tab.id)} className={cn('px-3 py-1.5 text-xs rounded-md transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500', activeTab === tab.id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200')}>
                 {tab.label}
@@ -747,6 +749,8 @@ function LocalAlertsView() {
         )}
 
         {/* Silences */}
+        {activeTab === 'routing' && <RoutingTab />}
+
         {activeTab === 'silences' && (
           <div className="space-y-3">
             {/* Create Silence Button */}
