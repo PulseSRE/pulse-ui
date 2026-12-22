@@ -10,6 +10,7 @@ import { StatCard } from '../../components/primitives/StatCard';
 import { METRIC_EXPLANATIONS } from '../../engine/analyticsExplanations';
 import { UnusedToolsSection } from './UnusedToolsSection';
 import { formatCount } from '../../engine/format';
+import { SearchInput } from '../../components/primitives/SearchInput';
 
 interface McpToolInfo extends ToolInfo {
   source: string;
@@ -112,16 +113,7 @@ export function CatalogTab() {
 
       {/* Filters */}
       <div className="flex items-center gap-3">
-        <div className="relative flex-1 max-w-xs">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
-          <input
-            aria-label="Search tools"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search tools..."
-            className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-900 border border-slate-700 rounded-md text-slate-200 placeholder:text-faint focus:outline-hidden focus:ring-1 focus:ring-blue-500"
-          />
-        </div>
+        <SearchInput label="Search tools" value={search} onChange={setSearch} placeholder="Search tools..." size="sm" immediate className="flex-1 max-w-xs" />
         <select
           aria-label="Filter by source"
           value={sourceFilter}

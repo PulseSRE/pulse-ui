@@ -4,6 +4,9 @@ Release entries are historical records. Counts, timings, security scans, and fea
 
 ## Unreleased
 
+- **The Inbox says when it is not showing everything.** It lists at most 200 items and gave no sign that more existed; it now says how many there are (needs the matching agent).
+- **One search box.** Fourteen pages had their own copy; they now share `SearchInput`, so each has a clear button and a label.
+- **Smaller files.** Identity & Access and Alerts are split into their panels (1,397 to 607 lines, 1,108 to 830).
 - **The first page loads about 330 KB of JavaScript instead of 860 KB** (gzipped). Every library was in one file that each page downloaded: the YAML editor, the charts and the map included. Those now load with the pages that use them, and resource lists, resource pages and custom views load when opened. CI fails if the first load passes 400 KB.
 - **Lint warnings can only go down.** `pnpm lint` fails on any new warning, and tests may use `any`, which was most of the noise. Fixed on the way: a table sorted by a column could keep the previous column's sort type, and the YAML schema panel could show the previous kind's schema when it answered late.
 

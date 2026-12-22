@@ -7,7 +7,7 @@ import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { PageHeader } from '../../components/primitives/PageHeader';
 import { useNavigate } from 'react-router-dom';
 import {
-  Search, ChevronUp, ChevronDown, Globe,
+  ChevronUp, ChevronDown, Globe,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { fleetList, type FleetResult } from '../../engine/fleet';
@@ -18,6 +18,7 @@ import { useFleetStore } from '../../store/fleetStore';
 import { useUIStore } from '../../store/uiStore';
 import type { K8sResource } from '../../engine/renderers/index';
 import { FleetSubNav } from './FleetSubNav';
+import { SearchInput } from '../../components/primitives/SearchInput';
 
 interface FleetResourceViewProps {
   gvrKey: string;
@@ -282,16 +283,7 @@ export default function FleetResourceView({ gvrKey }: FleetResourceViewProps) {
               aria-label="Filter by namespace"
             />
             {/* Search */}
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
-              <input aria-label="Search resources"
-                type="text"
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search..."
-                className="pl-8 pr-3 py-1.5 text-xs bg-slate-900 border border-slate-700 rounded-sm text-slate-200 placeholder-slate-500 w-48"
-              />
-            </div>
+            <SearchInput label="Search resources" value={searchInput} onChange={setSearchInput} placeholder="Search..." size="sm" immediate className="w-48" />
           </>}
         />
 

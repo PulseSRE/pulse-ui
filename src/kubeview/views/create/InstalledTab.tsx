@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import {
-  Package, Search, Folder, GitBranch, Image, Box, Database,
+  Package, Folder, GitBranch, Image, Box, Database,
   ArrowRight, CheckCircle, Loader2, AlertCircle, Ship,
 } from 'lucide-react';
 import { useUIStore } from '../../store/uiStore';
@@ -13,6 +13,7 @@ import type { Deployment, StatefulSet } from '../../engine/types';
 import { useHelmReleases } from './HelmReleases';
 import { Card } from '../../components/primitives/Card';
 import { isPlatformNamespace } from '../../engine/platformNamespaces';
+import { SearchInput } from '../../components/primitives/SearchInput';
 
 /** OLM Subscription — not yet in engine/types, so defined locally. */
 interface Subscription {
@@ -99,16 +100,7 @@ export function InstalledTab() {
   return (
     <div className="space-y-6">
       {/* Search */}
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-        <input aria-label="Search installed software"
-          type="text"
-          placeholder="Search installed software..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-900 text-slate-100 border border-slate-800 rounded-lg focus:outline-hidden focus:border-blue-500"
-        />
-      </div>
+      <SearchInput label="Search installed software" value={search} onChange={setSearch} placeholder="Search installed software..." immediate />
 
       {/* Operators Section */}
       <Card className="p-4">
