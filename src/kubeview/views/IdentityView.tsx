@@ -1266,7 +1266,7 @@ spec:
     });
 
     return allChecks;
-  }, [clusterRoles, clusterRoleBindings, roles, roleBindings, serviceAccounts, namespaces, users]);
+  }, [clusterRoles, clusterRoleBindings, roleBindings, serviceAccounts, namespaces, users]);
 
   const handleNavigate = React.useCallback((check: AuditCheck, item: AuditItem) => {
     const name = item.metadata?.name || '';

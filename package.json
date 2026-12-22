@@ -15,7 +15,7 @@
     "build:dev": "rspack build --mode development",
     "type-check": "tsc --noEmit",
     "type-check:watch": "tsc --noEmit --watch",
-    "lint": "eslint src/",
+    "lint": "eslint src/ --max-warnings 405",
     "lint:fix": "eslint src/ --fix",
     "format": "prettier --write \"src/**/*.{ts,tsx,json,css}\"",
     "test": "vitest --run",

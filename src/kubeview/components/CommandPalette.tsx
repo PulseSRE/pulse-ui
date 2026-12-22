@@ -168,7 +168,7 @@ export function CommandPalette() {
     }
 
     closeCommandPalette();
-  }, [mode, addTab, navigate, closeCommandPalette, connectAndSend, expandAISidebar, setAISidebarMode]);
+  }, [addTab, navigate, closeCommandPalette, connectAndSend, expandAISidebar, setAISidebarMode]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -190,7 +190,7 @@ export function CommandPalette() {
 
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [items, selectedIndex, handleSelect]);
+  }, [items, selectedIndex, handleSelect, closeCommandPalette]);
 
   return (
     <>

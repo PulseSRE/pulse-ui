@@ -762,7 +762,7 @@ spec:
     });
 
     return allChecks;
-  }, [routes, services, netpols, ingressControllers, failed.services, failed.routes, failed.netpols, failed.ingressControllers, allNamespaces, namespacesWithPolicies, namespacesWithEgressPolicies]);
+  }, [routes, services, ingressControllers, failed.services, failed.routes, failed.netpols, failed.ingressControllers, allNamespaces, namespacesWithPolicies, namespacesWithEgressPolicies]);
 
   const handleNavigate = React.useCallback((check: AuditCheck, item: AuditItem) => {
     const id = check.id;

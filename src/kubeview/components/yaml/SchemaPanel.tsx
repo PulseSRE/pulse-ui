@@ -35,12 +35,17 @@ export default function SchemaPanel({ gvk: gvkProp, yamlContent, onInsertField: 
   useEffect(() => {
     if (!gvk) { setSchema(null); return; }
 
+    // Editing the kind can start a second fetch before the first answers; the
+    // slower one must not put the previous kind's schema back.
+    let current = true;
     setLoading(true);
     setError(null);
     fetchSchema(gvk.group, gvk.version, gvk.kind)
-      .then(setSchema)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+      .then((s) => { if (current) setSchema(s); })
+      .catch((err) => { if (current) setError(err.message); })
+      .finally(() => { if (current) setLoading(false); });
+    return () => { current = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- gvk is a new object each render; its fields are what matter
   }, [gvk?.group, gvk?.version, gvk?.kind]);
 
   // Filter fields by search

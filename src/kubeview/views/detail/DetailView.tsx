@@ -189,6 +189,7 @@ export default function DetailView({ gvrKey, namespace, name }: DetailViewProps)
       related.push({ type: owner.kind, name: owner.name, path: link.path });
     }
     return related;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- ownerLink reads the registry from the store; links are rebuilt when it loads
   }, [resource, namespace, resourceRegistry]);
 
   // ── Action handlers ──────────────────────────────────

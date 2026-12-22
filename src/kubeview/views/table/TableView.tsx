@@ -250,6 +250,7 @@ export default function TableView({ gvrKey, namespace: namespaceProp }: TableVie
   React.useEffect(() => {
     if (isFirstRender.current) { isFirstRender.current = false; return; }
     setCurrentPage(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- setCurrentPage changes when the page is written to the URL; depending on it would jump back to page 1
   }, [searchTerm, columnFilters, activeNamespace]);
   const paginatedResources = React.useMemo(() => {
     const start = currentPage * perPage;

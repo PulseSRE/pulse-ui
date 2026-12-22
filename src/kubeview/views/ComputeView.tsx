@@ -729,7 +729,7 @@ spec:
     }
 
     return allChecks;
-  }, [nodes, healthChecks, clusterAutoscaler, machineAutoscalers, nodeDetails, nodePools, isHyperShift, reads.nodes, reads.healthChecks, reads.clusterAutoscaler, reads.machineAutoscalers, reads.nodePools]);
+  }, [healthChecks, clusterAutoscaler, machineAutoscalers, nodeDetails, nodePools, isHyperShift, reads.nodes, reads.healthChecks, reads.clusterAutoscaler, reads.machineAutoscalers, reads.nodePools]);
 
   if (!reads.nodes && nodes.length === 0) return null;
 

@@ -143,7 +143,7 @@ export function ResourceTable({
       });
     }
     return result;
-  }, [rows, search, filters, sortCol, sortDir]);
+  }, [rows, columns, search, filters, sortCol, sortDir]);
 
   const handleExport = useCallback((format: 'csv' | 'json') => {
     const cols = columns.filter((c) => !c.id.startsWith('_'));
