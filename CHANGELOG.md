@@ -4,6 +4,7 @@ Release entries are historical records. Counts, timings, security scans, and fea
 
 ## Unreleased
 
+- **Dependencies.** All open advisories are cleared: `es-toolkit` (used by the charts) and the build and test tools (Vite, Vitest, undici, cross-spawn, minimatch and others).
 - **The Inbox says when it is not showing everything.** It lists at most 200 items and gave no sign that more existed; it now says how many there are (needs the matching agent).
 - **One search box.** Fourteen pages had their own copy; they now share `SearchInput`, so each has a clear button and a label.
 - **Smaller files.** Identity & Access and Alerts are split into their panels (1,397 to 607 lines, 1,108 to 830).

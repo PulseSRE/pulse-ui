@@ -78,8 +78,8 @@
     "@types/topojson-specification": "^1.0.5",
     "@typescript-eslint/eslint-plugin": "^8.66.0",
     "@typescript-eslint/parser": "^8.66.0",
-    "@vitest/coverage-v8": "^4.1.10",
-    "@vitest/ui": "^4.1.10",
+    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/ui": "^4.1.12",
     "eslint": "^10.8.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -91,15 +91,16 @@
     "prettier": "^3.9.6",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.12"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "msw"
     ],
     "overrides": {
-      "vite": "8.2.1",
-      "minimatch@3>brace-expansion": "1.1.18"
+      "vite": "8.4.5",
+      "minimatch@3>brace-expansion": "1.1.21",
+      "minimatch@10": "^11.0.8"
     }
   }
 }
