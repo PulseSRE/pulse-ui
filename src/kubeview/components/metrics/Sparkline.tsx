@@ -227,13 +227,13 @@ export function MetricCard({
         <span className="text-xs text-slate-400">{title}</span>
         <span className="text-sm font-mono font-bold flex items-center gap-1" style={{ color: displayColor }}>
           {current !== null ? `${formatMetricValue(current)}${unit}` : '—'}
-          {trendArrow && <span className="text-[10px]">{trendArrow}</span>}
+          {trendArrow && <span className="text-[11px]">{trendArrow}</span>}
         </span>
       </div>
       {vsUsual && vsUsual.label !== 'usual' && (
         <div
           className={cn(
-            '-mt-1.5 mb-1 text-right text-[10px]',
+            '-mt-1.5 mb-1 text-right text-[11px]',
             vsUsual.tone === 'worse' ? 'text-amber-400' : vsUsual.tone === 'better' ? 'text-emerald-400' : 'text-slate-400',
           )}
           title={`Usual: ${formatMetricValue(vsUsual.usual)}${unit} (median over the last 24 hours)`}

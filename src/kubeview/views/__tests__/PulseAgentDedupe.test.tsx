@@ -23,7 +23,7 @@ vi.mock('../../engine/analyticsApi', async (orig) => ({
   fetchFixHistorySummary: vi.fn().mockResolvedValue(FIX),
   fetchScannerCoverage: vi.fn().mockResolvedValue({ active_scanners: 17, total_scanners: 17, scanners: [] }),
   fetchConfidenceCalibration: vi.fn().mockResolvedValue(null),
-  fetchAccuracyStats: vi.fn().mockResolvedValue({ anti_patterns: [], avg_quality_score: 0.9, quality_trend: { delta: 0 }, override_rate: { total_proposed: 0, rate: 0, overrides: 0 }, learning: { total_patterns: 3 } }),
+  fetchAccuracyStats: vi.fn().mockResolvedValue({ anti_patterns: [], avg_quality_score: 0.9, quality_trend: { delta: 0 }, override_rate: { total_proposed: 0, rate: 0, rejected_actions: 0 }, learning: { runbook_count: 0, new_runbooks_this_month: 0, success_rate: 0, pattern_count: 3 } }),
   fetchCostStats: vi.fn().mockResolvedValue(COST),
   fetchRecommendations: vi.fn().mockResolvedValue({ recommendations: [] }),
   fetchReadinessSummary: vi.fn().mockResolvedValue({ passed: 4, total_gates: 5 }),

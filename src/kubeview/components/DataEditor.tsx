@@ -262,7 +262,7 @@ export default function DataEditor({ resourcePath, data, kind, readOnly, cluster
                     'text-xs font-mono p-2 bg-slate-950 rounded-sm max-h-32 overflow-auto whitespace-pre-wrap break-all',
                     showValues ? 'text-slate-300' : 'text-faint'
                   )}>
-                    {entry.binary && <span className="mr-1 text-[10px] uppercase text-amber-400">binary · base64</span>}
+                    {entry.binary && <span className="mr-1 text-[11px] uppercase text-amber-400">binary · base64</span>}
                     {showValues ? entry.value : '••••••••••'}
                   </pre>
                 ) : (

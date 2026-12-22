@@ -26,7 +26,7 @@ interface Props {
 function KV({ label, value, status, reason, muted }: { label: string; value: string; status?: 'ok' | 'warn' | 'error'; reason?: string; muted?: boolean }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-wider text-faint mb-0.5">{label}</div>
+      <div className="text-[11px] uppercase tracking-wider text-faint mb-0.5">{label}</div>
       <div title={reason} className={cn(
         'text-sm font-semibold',
         status === 'error' ? 'text-red-400' : status === 'warn' ? 'text-amber-400' : reason || muted ? 'text-slate-400' : 'text-slate-100',

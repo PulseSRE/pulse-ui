@@ -82,12 +82,12 @@ export function AgentActionButton({ spec, viewId }: Props) {
       </button>
 
       {result && (
-        <div className="text-[10px] text-emerald-400 max-w-xs truncate" title={result}>
+        <div className="text-[11px] text-emerald-400 max-w-xs truncate" title={result}>
           {result.length > 80 ? result.slice(0, 80) + '...' : result}
         </div>
       )}
       {error && (
-        <div className="text-[10px] text-red-400 max-w-xs truncate" title={error}>
+        <div className="text-[11px] text-red-400 max-w-xs truncate" title={error}>
           {error}
         </div>
       )}

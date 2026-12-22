@@ -36,7 +36,7 @@ export function CollapsedRail() {
         </div>
         {status.type !== 'findings' && (
           <div
-            className={cn('text-[10px] font-medium tracking-wider uppercase', status.color)}
+            className={cn('text-[11px] font-medium tracking-wider uppercase', status.color)}
             style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
           >
             {status.text}
@@ -51,7 +51,7 @@ export function CollapsedRail() {
           aria-label={`Open Inbox: ${findings} finding${findings !== 1 ? 's' : ''}`}
         >
           <Inbox className="w-3.5 h-3.5" />
-          <span className="text-[10px] font-medium tracking-wider uppercase" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
+          <span className="text-[11px] font-medium tracking-wider uppercase" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
             {findings} finding{findings !== 1 ? 's' : ''}
           </span>
         </button>

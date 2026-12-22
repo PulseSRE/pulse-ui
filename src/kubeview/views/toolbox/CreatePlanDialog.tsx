@@ -127,7 +127,7 @@ export function CreatePlanDialog({ onClose, onCreated }: { onClose: () => void; 
             className={inputCls}
           />
           {incidentType && !typeValid && (
-            <div className="text-[10px] text-amber-400 mt-1">
+            <div className="text-[11px] text-amber-400 mt-1">
               lowercase letters, numbers, - or _ (max 64)
             </div>
           )}
@@ -168,7 +168,7 @@ export function CreatePlanDialog({ onClose, onCreated }: { onClose: () => void; 
         {phases.map((phase, idx) => (
           <div key={idx} className="bg-slate-950/40 border border-slate-800 rounded-md p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] text-faint">Phase {idx + 1}</span>
+              <span className="text-[11px] text-faint">Phase {idx + 1}</span>
               {phases.length > 1 && (
                 <button
                   onClick={() => setPhases((p) => p.filter((_, i) => i !== idx))}
@@ -207,7 +207,7 @@ export function CreatePlanDialog({ onClose, onCreated }: { onClose: () => void; 
                 placeholder="produces: root_cause, confidence"
                 className={inputCls}
               />
-              <div className="text-[10px] text-faint mt-1">
+              <div className="text-[11px] text-faint mt-1">
                 Comma-separated. The phase is checked against this — a phase that
                 does not return what it declares is marked partial instead of
                 letting the plan advance on it.
@@ -221,7 +221,7 @@ export function CreatePlanDialog({ onClose, onCreated }: { onClose: () => void; 
                   placeholder="depends on: triage, logs"
                   className={inputCls}
                 />
-                <div className="text-[10px] text-faint mt-1">
+                <div className="text-[11px] text-faint mt-1">
                   Phases with no unmet dependencies run together as one wave.
                 </div>
               </div>
@@ -232,7 +232,7 @@ export function CreatePlanDialog({ onClose, onCreated }: { onClose: () => void; 
                   placeholder="branch on finding: cause"
                   className={inputCls}
                 />
-                <div className="text-[10px] text-faint mt-1">
+                <div className="text-[11px] text-faint mt-1">
                   A finding key from a dependency; its value picks the skill below.
                 </div>
               </div>
@@ -243,7 +243,7 @@ export function CreatePlanDialog({ onClose, onCreated }: { onClose: () => void; 
                   placeholder="sub-plan: oom-investigation"
                   className={inputCls}
                 />
-                <div className="text-[10px] text-faint mt-1">
+                <div className="text-[11px] text-faint mt-1">
                   Runs that whole plan as this phase, with its own approvals and history.
                 </div>
               </div>
@@ -257,7 +257,7 @@ export function CreatePlanDialog({ onClose, onCreated }: { onClose: () => void; 
                   rows={2}
                   className={inputCls}
                 />
-                <div className="text-[10px] text-faint mt-1">
+                <div className="text-[11px] text-faint mt-1">
                   One “value: skill” per line. An unmatched value keeps the phase’s own skill.
                 </div>
               </div>

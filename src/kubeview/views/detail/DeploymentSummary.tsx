@@ -1,3 +1,4 @@
+import { PodRow, podHealthCounts } from '../../components/workloads/PodRow';
 import React from 'react';
 import { formatAge } from '../../engine/format';
 import { cn } from '@/lib/utils';
@@ -36,15 +37,7 @@ export function DeploymentSummary({ resource, managedPods, go }: DeploymentSumma
   const isProgressing = generation !== observedGeneration;
 
   // Pod status breakdown
-  const podsByPhase = React.useMemo(() => {
-    const counts = { running: 0, pending: 0, failed: 0, succeeded: 0 };
-    for (const pod of managedPods) {
-      const phase = ((pod.status as Pod['status'])?.phase || 'Pending').toLowerCase();
-      if (phase in counts) counts[phase as keyof typeof counts]++;
-      else counts.pending++;
-    }
-    return counts;
-  }, [managedPods]);
+  const podHealth = React.useMemo(() => podHealthCounts(managedPods), [managedPods]);
 
   const allHealthy = readyReplicas === replicas && replicas > 0 && unavailableReplicas === 0;
 
@@ -141,55 +134,20 @@ export function DeploymentSummary({ resource, managedPods, go }: DeploymentSumma
             Pods ({managedPods.length})
           </h3>
           <div className="flex items-center gap-3 text-xs">
-            {podsByPhase.running > 0 && <span className="text-green-400">{podsByPhase.running} running</span>}
-            {podsByPhase.pending > 0 && <span className="text-amber-400">{podsByPhase.pending} pending</span>}
-            {podsByPhase.failed > 0 && <span className="text-red-400">{podsByPhase.failed} failed</span>}
+            {podHealth.map((h) => <span key={h.label} className={h.className}>{h.count} {h.label}</span>)}
           </div>
         </div>
         <div className="divide-y divide-slate-800">
           {managedPods.length === 0 ? (
             <div className="px-4 py-6 text-center text-xs text-faint">No pods found</div>
           ) : (
-            managedPods.map((pod) => {
-              const podStatus = pod.status as Pod['status'];
-              const podPhase = podStatus?.phase || 'Pending';
-              const podContainerStatuses: ContainerStatus[] = podStatus?.containerStatuses || [];
-              const ready = podContainerStatuses.filter((c) => c.ready).length;
-              const total = podContainerStatuses.length || 1;
-              const waiting = podContainerStatuses.find((c) => c.state?.waiting)?.state?.waiting;
-              const restarts = podContainerStatuses.reduce((sum, c) => sum + (c.restartCount || 0), 0);
-              const podAge = formatAge(pod.metadata.creationTimestamp);
-              const nodeName = (pod.spec as Pod['spec'] | undefined)?.nodeName || '';
-
-              return (
-                <button
-                  key={pod.metadata.uid}
-                  onClick={() => go(`/r/v1~pods/${pod.metadata.namespace}/${pod.metadata.name}`, pod.metadata.name)}
-                  className="w-full px-4 py-2.5 text-left hover:bg-slate-800/50 transition-colors flex items-center gap-3"
-                >
-                  <div className={cn('w-2 h-2 rounded-full shrink-0',
-                    podPhase === 'Running' && ready === total ? 'bg-green-500' :
-                    podPhase === 'Failed' ? 'bg-red-500' : 'bg-amber-500'
-                  )} />
-                  <div className="flex-1 min-w-0">
-                    <span className="text-sm text-slate-200 truncate block">{pod.metadata.name}</span>
-                    {nodeName && <span className="text-xs text-faint">{nodeName}</span>}
-                  </div>
-                  <div className="flex items-center gap-3 shrink-0 text-xs">
-                    {waiting && <span className="text-amber-400">{waiting.reason}</span>}
-                    {restarts > 0 && <span className="text-faint">{restarts} restarts</span>}
-                    <span className="text-faint">{podAge}</span>
-                    <span className={cn('font-mono', ready === total ? 'text-green-400' : 'text-amber-400')}>{ready}/{total}</span>
-                    <span className={cn('px-1.5 py-0.5 rounded-sm',
-                      podPhase === 'Running' ? 'bg-green-900/50 text-green-300' :
-                      podPhase === 'Failed' ? 'bg-red-900/50 text-red-300' :
-                      'bg-amber-900/50 text-amber-300'
-                    )}>{podPhase}</span>
-                    <ArrowRight className="w-3 h-3 text-slate-600" />
-                  </div>
-                </button>
-              );
-            })
+            managedPods.map((pod) => (
+              <PodRow
+                key={pod.metadata.uid}
+                pod={pod}
+                onOpen={() => go(`/r/v1~pods/${pod.metadata.namespace}/${pod.metadata.name}`, pod.metadata.name)}
+              />
+            ))
           )}
         </div>
       </Card>

@@ -380,23 +380,23 @@ export default function TopologyView() {
                 {/* Badges */}
                 <div className="flex flex-wrap items-center gap-1.5 mb-3">
                   {selectedNodeData.namespace && (
-                    <span className="text-[10px] px-1.5 py-0.5 bg-slate-800 text-slate-400 rounded-sm">
+                    <span className="text-[11px] px-1.5 py-0.5 bg-slate-800 text-slate-400 rounded-sm">
                       {selectedNodeData.namespace}
                     </span>
                   )}
-                  <span className={cn('text-[10px]', STATUS_LABELS[selectedNodeData.status ?? 'healthy'].color)}>
+                  <span className={cn('text-[11px]', STATUS_LABELS[selectedNodeData.status ?? 'healthy'].color)}>
                     {STATUS_LABELS[selectedNodeData.status ?? 'healthy'].label}
                   </span>
                   {selectedNodeData.riskLevel && (
                     <span className={cn(
-                      'text-[10px] px-1.5 py-0.5 rounded-sm border',
+                      'text-[11px] px-1.5 py-0.5 rounded-sm border',
                       RISK_COLORS[selectedNodeData.riskLevel],
                     )}>
                       Risk: {selectedNodeData.risk}
                     </span>
                   )}
                   {selectedNodeData.recentlyChanged && (
-                    <span className="text-[10px] px-1.5 py-0.5 bg-orange-950/50 text-orange-400 rounded-sm border border-orange-900/50 flex items-center gap-0.5">
+                    <span className="text-[11px] px-1.5 py-0.5 bg-orange-950/50 text-orange-400 rounded-sm border border-orange-900/50 flex items-center gap-0.5">
                       <Zap className="w-2.5 h-2.5" /> Deployed
                     </span>
                   )}
@@ -409,7 +409,7 @@ export default function TopologyView() {
 
                 {/* Upstream */}
                 <div className="mb-3">
-                  <h4 className="text-[10px] font-semibold text-faint uppercase tracking-wider mb-1.5">
+                  <h4 className="text-[11px] font-semibold text-faint uppercase tracking-wider mb-1.5">
                     Upstream
                   </h4>
                   {(() => {
@@ -424,7 +424,7 @@ export default function TopologyView() {
                           <div key={n.id} className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-xs shrink-0" style={{ backgroundColor: getKindColor(n.kind) }} />
                             <span className="truncate">{n.kind}/{n.name}</span>
-                            <span className="text-faint text-[10px] shrink-0">({rel})</span>
+                            <span className="text-faint text-[11px] shrink-0">({rel})</span>
                           </div>
                         ))}
                       </div>
@@ -434,7 +434,7 @@ export default function TopologyView() {
 
                 {/* Downstream */}
                 <div>
-                  <h4 className="text-[10px] font-semibold text-faint uppercase tracking-wider mb-1.5">
+                  <h4 className="text-[11px] font-semibold text-faint uppercase tracking-wider mb-1.5">
                     Downstream
                   </h4>
                   {blastRadiusError ? (
@@ -450,7 +450,7 @@ export default function TopologyView() {
                           <span className="w-2 h-2 rounded-xs shrink-0" style={{ backgroundColor: getKindColor(dep.kind) }} />
                           <span className="truncate">{dep.kind}/{dep.name}</span>
                           {dep.relationship && (
-                            <span className="text-faint text-[10px] shrink-0">({dep.relationship})</span>
+                            <span className="text-faint text-[11px] shrink-0">({dep.relationship})</span>
                           )}
                         </div>
                       ))}
@@ -484,7 +484,7 @@ export default function TopologyView() {
                   <span className="w-2 h-2 rounded-xs" style={{ backgroundColor: getKindColor(node.kind) }} />
                   {node.kind}/{node.name}
                   {node.riskLevel && node.riskLevel !== 'low' && (
-                    <span className={cn('text-[10px] px-1 rounded-sm', RISK_COLORS[node.riskLevel])}>
+                    <span className={cn('text-[11px] px-1 rounded-sm', RISK_COLORS[node.riskLevel])}>
                       {node.riskLevel}
                     </span>
                   )}

@@ -65,6 +65,7 @@ export default [
     rules: {
       'pulse/no-yellow': 'error',
       'pulse/no-low-contrast-text': 'error',
+      'pulse/no-tiny-text': 'error',
     },
   },
   {
@@ -82,10 +83,6 @@ export default [
       'src/kubeview/views/TimelineView.tsx', // Wave 8 (graphs)
     ],
     rules: { 'pulse/no-inline-status-colors': 'off' },
-  },
-  {
-    files: ['src/kubeview/views/inbox/DurableRunControls.tsx'], // Wave 7c (inbox/fix actions)
-    rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off' },
   },
   {
     ignores: ['dist', 'node_modules', '.rspack_cache'],

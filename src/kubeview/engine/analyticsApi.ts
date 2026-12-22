@@ -64,16 +64,16 @@ export interface ConfidenceCalibration {
 export interface AccuracyStats {
   avg_quality_score: number;
   quality_trend: { current: number; previous: number; delta: number };
-  dimensions: { resolution: number; efficiency: number; safety: number; speed: number };
-  anti_patterns: Array<{ error_type: string; namespace: string; count: number; description: string }>;
+  dimensions: { quality: number; override_rate: number };
+  anti_patterns: Array<{ error_type: string; namespace: string; count: number }>;
   learning: {
-    total_runbooks: number;
-    new_this_month: number;
-    runbook_success_rate: number;
-    total_patterns: number;
-    pattern_types: Record<string, number>;
+    runbook_count: number;
+    new_runbooks_this_month: number;
+    success_rate: number;
+    pattern_count: number;
+    pattern_types: Array<{ type: string; count: number }>;
   };
-  override_rate: { overrides: number; total_proposed: number; rate: number };
+  override_rate: { rejected_actions: number; total_proposed: number; rate: number };
 }
 
 export interface CostStats {

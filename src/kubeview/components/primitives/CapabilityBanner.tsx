@@ -1,6 +1,31 @@
 import { AlertTriangle, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMonitorStore } from '../../store/monitorStore';
+import type { Finding } from '../../engine/monitorClient';
+
+interface CauseGroup { key: string; title: string; cause: string; remedy?: string; checks: string[] }
+
+/** Causes listed before the rest folds: the page's own content must stay in view. */
+const VISIBLE_GROUPS = 3;
+
+/**
+ * One line per cause. With Prometheus down a dozen scanners fail for the same
+ * reason with the same fix; listed one by one they pushed the whole Inbox
+ * below the first screen.
+ */
+function groupByCause(findings: Finding[]): CauseGroup[] {
+  const groups = new Map<string, CauseGroup>();
+  for (const f of findings) {
+    // The agent's titles read "<Scanner> checks are off: <cause>".
+    const m = /^(.*?) checks are off: (.+)$/.exec(f.title);
+    const key = m ? `${m[2]}|${f.remedy ?? ''}` : f.id;
+    const cause = m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : f.title;
+    const group = groups.get(key);
+    if (group) group.checks.push(m ? m[1] : f.title);
+    else groups.set(key, { key, title: f.title, cause, remedy: f.remedy, checks: [m ? m[1] : f.title] });
+  }
+  return [...groups.values()].sort((a, b) => b.checks.length - a.checks.length);
+}
 
 /**
  * Surfaces the agent's own broken parts above the content they should be filling.
@@ -36,6 +61,25 @@ export function CapabilityBanner({ className }: { className?: string }) {
       ? 'Pulse cannot reach anyone'
       : 'Pulse is not seeing everything, and cannot reach anyone';
 
+  const groups = groupByCause(degraded);
+  const renderGroup = (g: CauseGroup) => (
+    <li key={g.key} className={critical ? 'text-red-300/80' : 'text-amber-300/80'}>
+      {g.checks.length > 1 ? (
+        <details>
+          <summary className="cursor-pointer">{g.cause} — {g.checks.length} checks off</summary>
+          <div className="pl-3">{g.checks.join(', ')}</div>
+        </details>
+      ) : g.title}
+      {g.remedy && (
+        // The fix, not the raw 403. "Set allowSecretAccess" is something an
+        // operator can do; the API server's message about a ServiceAccount is not.
+        <div className={cn('mt-0.5 pl-3', critical ? 'text-red-200/90' : 'text-amber-200/90')}>
+          <span className="font-medium">To fix:</span> {g.remedy}
+        </div>
+      )}
+    </li>
+  );
+
   return (
     <div
       role="alert"
@@ -59,20 +103,14 @@ export function CapabilityBanner({ className }: { className?: string }) {
             : `${headline} — ${degraded.length} capabilities affected`}
         </div>
         <ul className="mt-1 space-y-0.5">
-          {degraded.map((f) => (
-            <li key={f.id} className={critical ? 'text-red-300/80' : 'text-amber-300/80'}>
-              {f.title}
-              {f.remedy && (
-                // The fix, not the raw 403. "Set allowSecretAccess" is
-                // something an operator can do; the API server's message
-                // about a ServiceAccount is not.
-                <div className={cn('mt-0.5 pl-3', critical ? 'text-red-200/90' : 'text-amber-200/90')}>
-                  <span className="font-medium">To fix:</span> {f.remedy}
-                </div>
-              )}
-            </li>
-          ))}
+          {groups.slice(0, VISIBLE_GROUPS).map(renderGroup)}
         </ul>
+        {groups.length > VISIBLE_GROUPS && (
+          <details className="mt-0.5">
+            <summary className="cursor-pointer">{groups.length - VISIBLE_GROUPS} more</summary>
+            <ul className="mt-0.5 space-y-0.5">{groups.slice(VISIBLE_GROUPS).map(renderGroup)}</ul>
+          </details>
+        )}
         <p className={cn('mt-1', critical ? 'text-red-300/60' : 'text-amber-300/60')}>
           {blindOnly
             ? 'Treat anything these cover as unknown rather than clear.'

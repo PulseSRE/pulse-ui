@@ -56,7 +56,7 @@ export function InboxPresets({ className }: { className?: string }) {
             {preset.id === 'my_items' ? myItemsLabel(currentUser) : preset.label}
             {count > 0 && (
               <span className={cn(
-                'px-1.5 py-0.5 rounded-full text-[10px] font-semibold leading-none',
+                'px-1.5 py-0.5 rounded-full text-[11px] font-semibold leading-none',
                 isActive ? 'bg-white/20' : 'bg-slate-700 text-slate-300',
               )}>
                 {count}

@@ -312,7 +312,7 @@ function NodeConditionsSection({ node }: { node: NodeLike }) {
                 </div>
               );
             })}
-            <div className="flex gap-2 text-[10px] text-faint"><span className="w-28 shrink-0" /><div className="flex flex-1 justify-between"><span>{new Date(start * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span><span>now</span></div><span className="w-20 shrink-0" /></div>
+            <div className="flex gap-2 text-[11px] text-faint"><span className="w-28 shrink-0" /><div className="flex flex-1 justify-between"><span>{new Date(start * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span><span>now</span></div><span className="w-20 shrink-0" /></div>
           </div>
         )}
       {current.filter((c) => c.type !== 'Ready' ? c.status === 'True' : c.status !== 'True').map((c) => (

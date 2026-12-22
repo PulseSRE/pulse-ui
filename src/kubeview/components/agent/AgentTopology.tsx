@@ -263,7 +263,7 @@ export default function AgentTopology({ spec: initialSpec, onAddToView }: { spec
                     <div key={n.id} className="flex items-center gap-1 text-slate-400 mb-0.5 text-[11px]">
                       <span className="w-1.5 h-1.5 rounded-xs shrink-0" style={{ backgroundColor: getKindColor(n.kind) }} />
                       <span className="truncate">{n.kind}/{n.name}</span>
-                      <span className="text-faint text-[10px]">({n.rel})</span>
+                      <span className="text-faint text-[11px]">({n.rel})</span>
                     </div>
                   ))}
                 </div>
@@ -276,7 +276,7 @@ export default function AgentTopology({ spec: initialSpec, onAddToView }: { spec
                     <div key={n.id} className="flex items-center gap-1 text-slate-400 mb-0.5 text-[11px]">
                       <span className="w-1.5 h-1.5 rounded-xs shrink-0" style={{ backgroundColor: getKindColor(n.kind) }} />
                       <span className="truncate">{n.kind}/{n.name}</span>
-                      <span className="text-faint text-[10px]">({n.rel})</span>
+                      <span className="text-faint text-[11px]">({n.rel})</span>
                     </div>
                   ))}
                 </div>

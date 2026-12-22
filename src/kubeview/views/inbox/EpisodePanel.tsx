@@ -262,7 +262,7 @@ function EpisodeCard({ episode, onChanged }: { episode: Episode; onChanged: () =
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span
               className={cn(
-                'text-[10px] font-semibold uppercase tracking-wider',
+                'text-[11px] font-semibold uppercase tracking-wider',
                 explainsNothing ? 'text-faint' : 'text-red-400',
               )}
             >
@@ -370,7 +370,7 @@ function EpisodeCard({ episode, onChanged }: { episode: Episode; onChanged: () =
                 {c.relevance && c.relevance !== 'recorded by audit' && (
                   <span
                     className={cn(
-                      'shrink-0 rounded-sm px-1 text-[10px]',
+                      'shrink-0 rounded-sm px-1 text-[11px]',
                       isLikelyRelated(c) ? 'bg-amber-500/15 text-amber-300' : 'text-faint',
                     )}
                   >

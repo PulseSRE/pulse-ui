@@ -160,7 +160,7 @@ export function InboxItem({
                 <Tooltip content={stateChip.tooltip}>
                   <span
                     className={cn(
-                      'text-[10px] px-1.5 py-0.5 rounded-full border shrink-0 whitespace-nowrap',
+                      'text-[11px] px-1.5 py-0.5 rounded-full border shrink-0 whitespace-nowrap',
                       stateChip.cls,
                       stateChip.pulse && 'animate-pulse',
                     )}
@@ -171,14 +171,14 @@ export function InboxItem({
               )}
               {recurrence >= 2 && (
                 <Tooltip content={`This condition has come back — ${ordinal(recurrence)} visit in 30 days. Chronic work deserves a runbook, not another triage.`}>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-full border bg-amber-900/40 text-amber-300 border-amber-700/40 shrink-0 whitespace-nowrap">
+                  <span className="text-[11px] px-1.5 py-0.5 rounded-full border bg-amber-900/40 text-amber-300 border-amber-700/40 shrink-0 whitespace-nowrap">
                     {ordinal(recurrence)} in 30d
                   </span>
                 </Tooltip>
               )}
               {sloImpact.length > 0 && (
                 <Tooltip content={`Backs a registered SLO: ${sloImpact.map((s) => `${s.service} ${s.slo_type}`).join(', ')}`}>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-full border bg-sky-900/40 text-sky-300 border-sky-700/40 shrink-0 whitespace-nowrap">
+                  <span className="text-[11px] px-1.5 py-0.5 rounded-full border bg-sky-900/40 text-sky-300 border-sky-700/40 shrink-0 whitespace-nowrap">
                     SLO · {String(sloImpact[0].service)}
                   </span>
                 </Tooltip>

@@ -125,7 +125,7 @@ export function StatusBar() {
           onClick={toggleAISidebar}
           className={cn(
             'flex items-center gap-1 px-1.5 py-0.5 rounded-sm transition-colors',
-            aiSidebarExpanded ? 'bg-blue-600/30 text-blue-400' : 'text-faint hover:text-slate-300'
+            aiSidebarExpanded ? 'bg-blue-600/30 text-blue-300' : 'text-faint hover:text-slate-300'
           )}
           title="Toggle Agent (Cmd+Shift+A)"
         >

@@ -91,19 +91,19 @@ export function SkillsTab() {
         <div className="grid grid-cols-4 gap-2">
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className="text-lg font-bold text-slate-100">{totalInvocations}</div>
-            <div className="text-[10px] text-faint">Total Invocations</div>
+            <div className="text-[11px] text-faint">Total Invocations</div>
           </div>
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className="text-lg font-bold text-slate-100">{skills.length}</div>
-            <div className="text-[10px] text-faint">Skills Active</div>
+            <div className="text-[11px] text-faint">Skills Active</div>
           </div>
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className="text-lg font-bold text-slate-100">{avgDuration}ms</div>
-            <div className="text-[10px] text-faint">Avg Duration</div>
+            <div className="text-[11px] text-faint">Avg Duration</div>
           </div>
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className="text-lg font-bold text-slate-100">{totalHandoffs}</div>
-            <div className="text-[10px] text-faint">Handoffs</div>
+            <div className="text-[11px] text-faint">Handoffs</div>
           </div>
         </div>
       )}
@@ -141,37 +141,37 @@ export function SkillsTab() {
                   <div className="flex items-center gap-2 min-w-0">
                     <SkillIcon className={cn('w-4 h-4 shrink-0', skill.degraded ? 'text-amber-400' : 'text-violet-400')} />
                     <span className="text-sm font-medium text-slate-100 truncate">{String(skill.display_name || skill.name)}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 bg-slate-800 rounded-sm text-faint shrink-0">v{Number(skill.version)}</span>
+                    <span className="text-[11px] px-1.5 py-0.5 bg-slate-800 rounded-sm text-faint shrink-0">v{Number(skill.version)}</span>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {Boolean(skill.quarantined) && (
-                      <span className="text-[10px] px-1.5 py-0.5 bg-red-900/40 text-red-300 rounded-sm border border-red-700/40">
+                      <span className="text-[11px] px-1.5 py-0.5 bg-red-900/40 text-red-300 rounded-sm border border-red-700/40">
                         Quarantined
                       </span>
                     )}
                     {Boolean(skill.pinned) && (
                       <span
-                        className="text-[10px] px-1.5 py-0.5 bg-violet-900/30 text-violet-300 rounded-sm border border-violet-700/40"
+                        className="text-[11px] px-1.5 py-0.5 bg-violet-900/30 text-violet-300 rounded-sm border border-violet-700/40"
                         title="Exempt from curator archive/consolidation proposals"
                       >
                         Pinned
                       </span>
                     )}
                     {skill.generated_by === 'auto' && !skill.reviewed && (
-                      <span className="text-[10px] px-1.5 py-0.5 bg-amber-900/40 text-amber-300 rounded-sm border border-amber-700/40">
+                      <span className="text-[11px] px-1.5 py-0.5 bg-amber-900/40 text-amber-300 rounded-sm border border-amber-700/40">
                         AI-generated · Needs review
                       </span>
                     )}
                     {skill.generated_by === 'auto' && Boolean(skill.reviewed) && (
-                      <span className="text-[10px] px-1.5 py-0.5 bg-emerald-900/30 text-emerald-400 rounded-sm border border-emerald-800/30">
+                      <span className="text-[11px] px-1.5 py-0.5 bg-emerald-900/30 text-emerald-400 rounded-sm border border-emerald-800/30">
                         AI-generated · Reviewed
                       </span>
                     )}
                     {!skill.builtin && !skill.generated_by && (
-                      <span className="text-[10px] px-1.5 py-0.5 bg-violet-900/30 text-violet-400 rounded-sm border border-violet-800/30">custom</span>
+                      <span className="text-[11px] px-1.5 py-0.5 bg-violet-900/30 text-violet-400 rounded-sm border border-violet-800/30">custom</span>
                     )}
                     {Boolean(skill.write_tools) && (
-                      <span className="text-[10px] px-1.5 py-0.5 bg-amber-900/30 text-amber-400 rounded-sm border border-amber-800/30">write</span>
+                      <span className="text-[11px] px-1.5 py-0.5 bg-amber-900/30 text-amber-400 rounded-sm border border-amber-800/30">write</span>
                     )}
                   </div>
                 </div>
@@ -301,7 +301,7 @@ function SkillStatsCard({ skill, onSelect }: { skill: Record<string, unknown>; o
       )}
 
       {(skill.top_tools as Array<{ name: string; count: number }>)?.length > 0 && (
-        <div className="text-[10px] text-faint">
+        <div className="text-[11px] text-faint">
           Top: {(skill.top_tools as Array<{ name: string; count: number }>).map((t) => t.name).join(', ')}
         </div>
       )}

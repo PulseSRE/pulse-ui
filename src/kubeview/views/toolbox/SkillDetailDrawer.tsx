@@ -508,7 +508,7 @@ export function SkillDetailDrawer({ name, onClose }: { name: string; onClose: ()
                     <h3 className="text-xs font-medium text-slate-300 mb-2">Required Tools</h3>
                     <div className="flex flex-wrap gap-1">
                       {detail.requires_tools.map((t: string) => (
-                        <span key={t} className="text-[10px] px-1.5 py-0.5 bg-slate-800 text-slate-400 rounded-sm font-mono">{t}</span>
+                        <span key={t} className="text-[11px] px-1.5 py-0.5 bg-slate-800 text-slate-400 rounded-sm font-mono">{t}</span>
                       ))}
                     </div>
                   </div>

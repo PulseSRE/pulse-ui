@@ -132,7 +132,7 @@ export function IncidentLifecycleDrawer({ findingId, onClose }: IncidentLifecycl
                 </div>
                 {lifecycle.impact.blast_radius.length > 0 && (
                   <div>
-                    <div className="text-[10px] text-faint uppercase tracking-wider mb-1">Blast Radius</div>
+                    <div className="text-[11px] text-faint uppercase tracking-wider mb-1">Blast Radius</div>
                     <div className="flex flex-wrap gap-1">
                       {lifecycle.impact.blast_radius.map((r) => (
                         <span key={r.id} className="text-xs font-mono px-1.5 py-0.5 bg-red-900/20 text-red-300 rounded-sm border border-red-800/30">
@@ -144,7 +144,7 @@ export function IncidentLifecycleDrawer({ findingId, onClose }: IncidentLifecycl
                 )}
                 {lifecycle.impact.upstream_dependencies.length > 0 && (
                   <div>
-                    <div className="text-[10px] text-faint uppercase tracking-wider mb-1">Dependencies</div>
+                    <div className="text-[11px] text-faint uppercase tracking-wider mb-1">Dependencies</div>
                     <div className="flex flex-wrap gap-1">
                       {lifecycle.impact.upstream_dependencies.map((r) => (
                         <span key={r.id} className="text-xs font-mono px-1.5 py-0.5 bg-slate-800 text-slate-400 rounded-sm">
@@ -166,17 +166,17 @@ export function IncidentLifecycleDrawer({ findingId, onClose }: IncidentLifecycl
           >
             {lifecycle.investigation && (
               <div className="space-y-2">
-                <div><div className="text-[10px] text-faint uppercase">Agent assessment</div><p className="text-xs text-slate-400">{lifecycle.investigation.summary}</p></div>
+                <div><div className="text-[11px] text-faint uppercase">Agent assessment</div><p className="text-xs text-slate-400">{lifecycle.investigation.summary}</p></div>
                 {!lifecycle.investigation.evidence?.length && <p className="text-xs text-faint">No supporting evidence reported for this hypothesis.</p>}
                 {lifecycle.investigation.suspectedCause && (
                   <div className="px-3 py-2 rounded-sm bg-violet-950/40 border border-violet-800/40">
-                    <div className="text-[10px] font-medium text-violet-300 mb-0.5">Hypothesis — not a confirmed cause</div>
+                    <div className="text-[11px] font-medium text-violet-300 mb-0.5">Hypothesis — not a confirmed cause</div>
                     <p className="text-xs text-slate-200">{lifecycle.investigation.suspectedCause}</p>
                   </div>
                 )}
                 {lifecycle.investigation.evidence && lifecycle.investigation.evidence.length > 0 && (
                   <div>
-                    <div className="text-[10px] text-faint uppercase tracking-wider mb-1">Agent-reported evidence</div>
+                    <div className="text-[11px] text-faint uppercase tracking-wider mb-1">Agent-reported evidence</div>
                     <ul className="space-y-0.5">
                       {lifecycle.investigation.evidence.map((e, i) => (
                         <li key={i} className="text-xs text-slate-300 flex gap-1.5">
@@ -186,15 +186,15 @@ export function IncidentLifecycleDrawer({ findingId, onClose }: IncidentLifecycl
                     </ul>
                   </div>
                 )}
-                {lifecycle.investigation.recommendedFix && <div><div className="text-[10px] text-faint uppercase">Recommended next step</div><p className="text-xs text-slate-300">{lifecycle.investigation.recommendedFix}</p><p className="text-xs text-faint">Recommendation only; no execution is implied.</p></div>}
+                {lifecycle.investigation.recommendedFix && <div><div className="text-[11px] text-faint uppercase">Recommended next step</div><p className="text-xs text-slate-300">{lifecycle.investigation.recommendedFix}</p><p className="text-xs text-faint">Recommendation only; no execution is implied.</p></div>}
                 {!!lifecycle.investigation.alternativesConsidered?.length && <details className="text-xs text-slate-400"><summary>Alternative hypotheses</summary><ul>{lifecycle.investigation.alternativesConsidered.map((alternative, index) => <li key={index}>{alternative}</li>)}</ul></details>}
                 {lifecycle.investigation.error && <p role="alert" className="text-xs text-red-300">Investigation failed: {lifecycle.investigation.error}</p>}
                 {lifecycle.investigation.securityFollowup && (
                   <div className="px-3 py-2 rounded-sm bg-red-950/30 border border-red-800/30">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] font-medium text-red-300">Security Assessment</span>
+                      <span className="text-[11px] font-medium text-red-300">Security Assessment</span>
                       <span className={cn(
-                        'text-[10px] px-1.5 py-0.5 rounded-sm',
+                        'text-[11px] px-1.5 py-0.5 rounded-sm',
                         lifecycle.investigation.securityFollowup.riskLevel === 'high' ? 'bg-red-900/50 text-red-300' : 'bg-amber-900/50 text-amber-300',
                       )}>
                         {lifecycle.investigation.securityFollowup.riskLevel}
@@ -285,7 +285,7 @@ export function IncidentLifecycleDrawer({ findingId, onClose }: IncidentLifecycl
                 )}
                 {confidenceStats && confidenceStats.total_predictions > 0 && (
                   <div className="mt-2 px-3 py-2 rounded-sm bg-slate-800/50 border border-slate-700/50">
-                    <div className="text-[10px] text-faint uppercase tracking-wider mb-1.5">Agent Confidence Trends (30d)</div>
+                    <div className="text-[11px] text-faint uppercase tracking-wider mb-1.5">Agent Confidence Trends (30d)</div>
                     <div className="flex items-center gap-3 text-xs">
                       <div>
                         <span className="text-faint">Brier: </span>
@@ -298,7 +298,7 @@ export function IncidentLifecycleDrawer({ findingId, onClose }: IncidentLifecycl
                         <span className="text-slate-300 font-mono">{confidenceStats.accuracy_pct.toFixed(1)}%</span>
                       </div>
                       <span className={cn(
-                        'text-[10px] px-1.5 py-0.5 rounded-sm',
+                        'text-[11px] px-1.5 py-0.5 rounded-sm',
                         confidenceStats.rating === 'good' ? 'bg-emerald-900/40 text-emerald-300' :
                         confidenceStats.rating === 'fair' ? 'bg-amber-900/40 text-amber-300' :
                         'bg-red-900/40 text-red-300',
@@ -327,13 +327,13 @@ export function IncidentLifecycleDrawer({ findingId, onClose }: IncidentLifecycl
                 </p>
                 {lifecycle.postmortem.root_cause && (
                   <div className="px-3 py-2 rounded-sm bg-slate-800/50 border border-slate-700/50">
-                    <div className="text-[10px] text-faint uppercase tracking-wider mb-0.5">Postmortem cause assessment</div>
+                    <div className="text-[11px] text-faint uppercase tracking-wider mb-0.5">Postmortem cause assessment</div>
                     <p className="text-xs text-slate-300">{lifecycle.postmortem.root_cause}</p>
                   </div>
                 )}
                 {lifecycle.postmortem.prevention.length > 0 && (
                   <div>
-                    <div className="text-[10px] text-faint uppercase tracking-wider mb-1">Prevention</div>
+                    <div className="text-[11px] text-faint uppercase tracking-wider mb-1">Prevention</div>
                     <ul className="space-y-0.5">
                       {lifecycle.postmortem.prevention.map((p, i) => (
                         <li key={i} className="text-xs text-slate-400 flex gap-1.5">
@@ -390,7 +390,7 @@ export function IncidentLifecycleDrawer({ findingId, onClose }: IncidentLifecycl
                 )}
                 {lifecycle.learning.detected_patterns.length > 0 && (
                   <div>
-                    <div className="text-[10px] text-faint uppercase tracking-wider mb-1">Detected Patterns</div>
+                    <div className="text-[11px] text-faint uppercase tracking-wider mb-1">Detected Patterns</div>
                     {lifecycle.learning.detected_patterns.map((p, i) => (
                       <div key={i} className="text-xs text-slate-400 mb-0.5">
                         <span className="text-slate-300">{p.type}</span>: {p.description} (freq: {p.frequency})

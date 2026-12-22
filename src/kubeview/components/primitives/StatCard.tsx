@@ -136,7 +136,7 @@ export function StatCard({
             <HelpCircle className="w-3 h-3" />
           </button>
           {showTip && (
-            <div className="mx-3 mb-3 p-2 bg-slate-800 border border-slate-700 rounded-sm text-[10px] space-y-1">
+            <div className="mx-3 mb-3 p-2 bg-slate-800 border border-slate-700 rounded-sm text-[11px] space-y-1">
               <div className="text-slate-300">{explanation.what}</div>
               <div className="text-emerald-400/80">{explanation.good}</div>
               <div className="text-red-400/80">{explanation.bad}</div>

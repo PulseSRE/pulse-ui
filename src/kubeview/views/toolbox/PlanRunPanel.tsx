@@ -99,7 +99,7 @@ export function PlanRunPanel({ incidentType }: { incidentType: string }) {
           <input aria-label="Name" placeholder="name" value={target.name}
             onChange={(e) => setTarget({ ...target, name: e.target.value })} className={cn(inputClass, 'w-1/3')} />
         </div>
-        <p className="text-[10px] text-faint">
+        <p className="text-[11px] text-faint">
           To investigate a specific finding, open it in the inbox and start the run from there.
         </p>
       </div>
@@ -114,7 +114,7 @@ export function PlanRunPanel({ incidentType }: { incidentType: string }) {
         </button>
         {run && (
           <span className={cn(
-            'text-[10px] px-1.5 py-0.5 rounded-sm border',
+            'text-[11px] px-1.5 py-0.5 rounded-sm border',
             run.status === 'COMPLETED' ? 'bg-emerald-900/40 text-emerald-300 border-emerald-700/40' :
             run.status === 'RUNNING' ? 'bg-cyan-900/40 text-cyan-300 border-cyan-700/40' :
             'bg-red-900/40 text-red-300 border-red-700/40',
@@ -133,7 +133,7 @@ export function PlanRunPanel({ incidentType }: { incidentType: string }) {
       {Object.keys(phases).length > 0 && (
         <div className="bg-slate-950/40 border border-slate-800 rounded-md p-2 space-y-1">
           {Object.entries(phases).map(([pid, ph]) => (
-            <div key={pid} className="flex items-center justify-between text-[10px]">
+            <div key={pid} className="flex items-center justify-between text-[11px]">
               <span className="text-slate-400 flex items-center gap-1">
                 {ph.status === 'complete' ? <CheckCircle2 className="w-3 h-3 text-emerald-400" /> :
                  ph.status === 'failed' ? <XCircle className="w-3 h-3 text-red-400" /> :
@@ -146,7 +146,7 @@ export function PlanRunPanel({ incidentType }: { incidentType: string }) {
           ))}
           {awaiting && (
             <div className="flex items-center justify-between pt-1 border-t border-slate-800">
-              <span className="text-[10px] text-amber-300 flex items-center gap-1">
+              <span className="text-[11px] text-amber-300 flex items-center gap-1">
                 <UserCheck className="w-3 h-3" />
                 Phase “{awaiting}” is waiting for your approval
               </span>

@@ -55,7 +55,7 @@ export function InboxLifecycleBadge({
   if (isCleared) {
     return (
       <span
-        className="inline-flex items-center rounded-md bg-slate-800/80 border border-slate-700/50 px-1.5 py-0.5 text-[10px] leading-none text-emerald-400 font-medium"
+        className="inline-flex items-center rounded-md bg-slate-800/80 border border-slate-700/50 px-1.5 py-0.5 text-[11px] leading-none text-emerald-400 font-medium"
         title={`Cleared by the agent — ${ladder}`}
       >
         Cleared ✓
@@ -83,7 +83,7 @@ export function InboxLifecycleBadge({
       </span>
       <span
         className={cn(
-          'text-[10px] leading-none font-medium',
+          'text-[11px] leading-none font-medium',
           isProcessing ? 'text-violet-300 animate-pulse' : 'text-slate-300',
         )}
       >
@@ -125,7 +125,7 @@ export function InboxLifecycleStepper({
               />
               <span
                 className={cn(
-                  'text-[10px] mt-1 whitespace-nowrap',
+                  'text-[11px] mt-1 whitespace-nowrap',
                   isCurrent && 'text-violet-400 font-medium',
                   isPast && 'text-emerald-400',
                   !isCurrent && !isPast && 'text-faint',

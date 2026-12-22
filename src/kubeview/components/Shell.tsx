@@ -120,6 +120,14 @@ export function Shell() {
 
   return (
     <div className="openshiftpulse flex h-screen flex-col bg-slate-900 text-slate-100">
+      <a
+        href="#main-content"
+        // The router owns the URL: move focus without leaving a hash behind.
+        onClick={(e) => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:rounded-sm focus:bg-blue-600 focus:px-3 focus:py-2 focus:text-sm focus:text-white"
+      >
+        Skip to content
+      </a>
       {sessionExpired && <SessionExpiredModal />}
       {/* Impersonation banner */}
       {impersonateUser && (
@@ -143,7 +151,7 @@ export function Shell() {
       <div className="flex flex-1 overflow-hidden">
         {/* Left column: main content + bottom dock */}
         <div className="flex flex-1 flex-col overflow-hidden">
-          <main className="flex-1 overflow-auto">
+          <main id="main-content" tabIndex={-1} className="flex-1 overflow-auto focus:outline-hidden">
             <ErrorBoundary>
               <Outlet />
             </ErrorBoundary>

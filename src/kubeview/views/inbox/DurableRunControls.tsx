@@ -115,8 +115,8 @@ export function ApprovalButtons({
           Deny
         </button>
       </div>
-      {observeMode && <span className="text-[10px] text-faint">{OBSERVE_MODE_APPROVE}</span>}
-      {error && <span role="alert" className="text-[10px] text-amber-300">{error}</span>}
+      {observeMode && <span className="text-[11px] text-faint">{OBSERVE_MODE_APPROVE}</span>}
+      {error && <span role="alert" className="text-[11px] text-amber-300">{error}</span>}
       {asking === 'approve' && <ApprovePhaseDialog run={run} onClose={() => setAsking(null)} onApproved={() => done(true)} />}
       <ConfirmDialog
         open={asking === 'deny'}

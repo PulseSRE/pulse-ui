@@ -97,6 +97,14 @@ function ageFromTimestamp(ts: string | undefined): string {
 
 // Built-in renderers
 
+/**
+ * Generated names differ at the end, so a long one is cut in the middle: these
+ * last characters (a pod's generated suffix) always stay visible.
+ */
+const NAME_TAIL = 6;
+/** Shorter names fit the narrowest name column whole. */
+const SPLIT_NAME_FROM = 20;
+
 export function renderName(value: unknown, resource: K8sResource): ReactNode {
   const name = String(value || '-');
   const namespace = resource.metadata.namespace;
@@ -113,8 +121,13 @@ export function renderName(value: unknown, resource: K8sResource): ReactNode {
   }
 
   return (
-    <Link to={url} className="font-semibold text-blue-400 hover:text-blue-300 hover:underline">
-      {name}
+    <Link to={url} title={name} aria-label={name} className="flex min-w-0 max-w-full font-semibold text-blue-400 hover:text-blue-300 hover:underline">
+      {name.length <= SPLIT_NAME_FROM ? <span className="truncate">{name}</span> : (
+        <>
+          <span className="truncate whitespace-pre">{name.slice(0, -NAME_TAIL)}</span>
+          <span className="shrink-0 whitespace-pre">{name.slice(-NAME_TAIL)}</span>
+        </>
+      )}
     </Link>
   );
 }
@@ -174,7 +187,7 @@ export function renderOwner(value: unknown, resource?: K8sResource): ReactNode {
 
   return (
     <Link to={href} className="inline-flex items-center gap-1.5 group max-w-[220px]" title={`${owner.kind}/${owner.name}`}>
-      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-sm border ${colorClass}`}>{abbrev}</span>
+      <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded-sm border ${colorClass}`}>{abbrev}</span>
       <span className="text-sm text-slate-400 group-hover:text-slate-200 truncate transition-colors">{owner.name}</span>
     </Link>
   );

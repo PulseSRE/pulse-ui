@@ -154,7 +154,7 @@ export function AISidebar() {
           {mode === 'chat' && (
             <button
               onClick={() => setMode('dashboard')}
-              className="text-[10px] text-faint hover:text-slate-300 transition-colors px-2 py-0.5"
+              className="text-[11px] text-faint hover:text-slate-300 transition-colors px-2 py-0.5"
             >
               Dashboard
             </button>
@@ -163,6 +163,7 @@ export function AISidebar() {
             onClick={collapseAISidebar}
             className="p-1 text-faint hover:text-slate-300 transition-colors rounded-sm"
             title="Collapse sidebar"
+            aria-label="Collapse Pulse AI panel"
           >
             <PanelRightClose className="w-3.5 h-3.5" />
           </button>

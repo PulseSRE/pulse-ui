@@ -1,3 +1,4 @@
+import { useIsPhone } from '../../hooks/useIsPhone';
 import { useEffect, useState } from 'react';
 import { X, CheckCircle2, XCircle, AlertTriangle, Undo2, ShieldX, WifiOff, ServerCrash } from 'lucide-react';
 import { useUIStore } from '../../store/uiStore';
@@ -130,7 +131,7 @@ function Toast({ id: _id, type, title, detail, duration, action, category, sugge
 
       {/* Action buttons */}
       {(type === 'error' || action) && (
-        <div className="flex gap-2 pl-8">
+        <div className="flex flex-wrap gap-2 whitespace-nowrap pl-8">
           {type === 'error' && (
             <button
               onClick={copyError}
@@ -165,10 +166,16 @@ function Toast({ id: _id, type, title, detail, duration, action, category, sugge
 }
 
 export function ToastContainer() {
-  const { toasts, removeToast } = useUIStore();
+  const { toasts, removeToast, aiSidebarExpanded, aiSidebarWidth } = useUIStore();
+  const isPhone = useIsPhone();
 
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-50 flex flex-col gap-2" role="status" aria-live="polite" aria-label="Notifications">
+    <div
+      // Beside the Pulse AI panel and above the status bar, so a toast never
+      // covers the chat box. A phone shows only the newest one.
+      className="pointer-events-none fixed bottom-10 right-4 z-50 flex max-w-[calc(100vw-2rem)] flex-col gap-2 max-sm:[&>*:not(:last-child)]:hidden"
+      style={aiSidebarExpanded && !isPhone ? { right: aiSidebarWidth + 16 } : undefined}
+      role="status" aria-live="polite" aria-label="Notifications">
       {toasts.map((toast) => (
         <div key={toast.id} className="pointer-events-auto" role={toast.type === 'error' ? 'alert' : undefined}>
           <Toast

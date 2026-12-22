@@ -316,7 +316,7 @@ export function RemovedApisPanel({ verdict, targetOptions, selectedTarget, onTar
                             {api.callers.slice(0, 3).map((c) => (
                               <li key={`${c.username}|${c.userAgent}`} className="flex flex-wrap items-center gap-1.5">
                                 <span className="font-mono text-slate-200 break-all" title={c.username}>{truncateCaller(c.username)}</span>
-                                {c.platform && <span className={cn('px-1 rounded-sm text-[10px]', TONE_CLASSES.info.chip)} title="A system: user, usually a cluster component that is updated with the cluster">Platform</span>}
+                                {c.platform && <span className={cn('px-1 rounded-sm text-[11px]', TONE_CLASSES.info.chip)} title="A system: user, usually a cluster component that is updated with the cluster">Platform</span>}
                                 <span className="text-faint break-all" title={c.userAgent || undefined}>{c.userAgent ? truncateCaller(c.userAgent) : 'no user agent'}</span>
                                 <span className="font-mono text-slate-400">({formatCount(c.requestCount)})</span>
                               </li>

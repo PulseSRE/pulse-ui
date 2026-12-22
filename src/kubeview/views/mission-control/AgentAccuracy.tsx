@@ -62,7 +62,7 @@ export function AgentAccuracy({ accuracy, onOpenMemoryDrawer }: AgentAccuracyPro
               </div>
               {accuracy.override_rate.total_proposed > 0 && (
                 <div className="text-xs text-faint">
-                  {accuracy.override_rate.overrides} of {accuracy.override_rate.total_proposed} actions overridden
+                  {accuracy.override_rate.rejected_actions} of {accuracy.override_rate.total_proposed} actions overridden
                 </div>
               )}
             </div>
@@ -78,7 +78,7 @@ export function AgentAccuracy({ accuracy, onOpenMemoryDrawer }: AgentAccuracyPro
               <div className="space-y-1">
                 {accuracy.anti_patterns.map((ap) => (
                   <div key={`${ap.error_type}-${ap.namespace}`} className="text-xs text-amber-300/80 bg-amber-500/5 rounded-sm px-3 py-1.5 border border-amber-500/10">
-                    {ap.description} &mdash; {ap.count} incidents this month
+                    {ap.error_type} in {ap.namespace} &mdash; {ap.count} low-scoring attempts
                   </div>
                 ))}
               </div>
@@ -96,11 +96,15 @@ export function AgentAccuracy({ accuracy, onOpenMemoryDrawer }: AgentAccuracyPro
               <span>Learning</span>
             </div>
             <div className="flex items-center gap-4 text-xs text-slate-300">
-              <span>{accuracy.learning.total_runbooks} runbooks ({accuracy.learning.new_this_month} new)</span>
+              <span>{accuracy.learning.runbook_count} runbooks ({accuracy.learning.new_runbooks_this_month} new)</span>
+              {accuracy.learning.runbook_count > 0 && (
+                <>
+                  <span>&middot;</span>
+                  <span>Success rate: {(accuracy.learning.success_rate * 100).toFixed(0)}%</span>
+                </>
+              )}
               <span>&middot;</span>
-              <span>Success rate: {(accuracy.learning.runbook_success_rate * 100).toFixed(0)}%</span>
-              <span>&middot;</span>
-              <span>{accuracy.learning.total_patterns} patterns</span>
+              <span>{accuracy.learning.pattern_count} patterns</span>
             </div>
             <button onClick={onOpenMemoryDrawer} className="text-xs text-violet-400 hover:text-violet-300">
               View learned patterns &rarr;

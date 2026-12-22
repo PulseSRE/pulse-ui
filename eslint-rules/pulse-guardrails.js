@@ -11,6 +11,7 @@
  *   on the app's dark surfaces. Use `text-muted` or `text-faint` (both AA).
  *   Icons, separator glyphs and disabled controls are exempt, matching
  *   scripts/codemods/text-tokens.mjs, which fixes what this rule reports.
+ * - no-tiny-text: no text under 11px.
  *
  * Existing copies not yet migrated are listed in eslint.config.js with the
  * wave that owns them, so the list can only shrink.
@@ -199,6 +200,24 @@ const noLowContrastText = {
   },
 };
 
+const TINY_TEXT = /(^|[^\w-])text-\[(?:[0-9]|10)(?:\.\d+)?px\]/;
+
+const noTinyText = {
+  meta: {
+    type: 'problem',
+    docs: { description: 'Text is at least 11px' },
+    messages: { tiny: 'Text below 11px is hard to read: use text-[11px] or text-xs.' },
+    schema: [],
+  },
+  create(context) {
+    const check = (node) => {
+      const text = literalText(node);
+      if (text && !isModuleSource(node) && TINY_TEXT.test(text)) context.report({ node, messageId: 'tiny' });
+    };
+    return { Literal: check, TemplateElement: check };
+  },
+};
+
 export default {
   meta: { name: 'pulse-guardrails' },
   rules: {
@@ -206,5 +225,6 @@ export default {
     'no-inline-status-colors': noInlineStatusColors,
     'no-yellow': noYellow,
     'no-low-contrast-text': noLowContrastText,
+    'no-tiny-text': noTinyText,
   },
 };

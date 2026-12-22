@@ -114,4 +114,25 @@ describe('CapabilityBanner — being unreachable is not the same as being blind'
     render(<CapabilityBanner />);
     expect(screen.getByText(/not seeing everything, and cannot reach anyone/)).toBeDefined();
   });
+
+  it('lists one cause once, however many checks it turned off', () => {
+    const names = ['Firing Alerts', 'Memory Pressure Forecast', 'Routes & DNS'];
+    state.findings = names.map((n, i) => finding({
+      id: `p-${i}`, title: `${n} checks are off: Pulse cannot query Prometheus`, remedy: 'Check that thanos-querier is up',
+    }));
+    render(<CapabilityBanner />);
+    expect(screen.getByText(/Pulse cannot query Prometheus — 3 checks off/)).toBeTruthy();
+    expect(screen.getAllByText('To fix:')).toHaveLength(1);
+    expect(screen.getByText('Firing Alerts, Memory Pressure Forecast, Routes & DNS')).toBeTruthy();
+    expect(screen.getByText(/3 capabilities affected/)).toBeTruthy();
+  });
+
+  it('folds causes past the third so the page stays in view', () => {
+    state.findings = [1, 2, 3, 4, 5].map((i) => finding({ id: `c-${i}`, title: `Problem ${i}` }));
+    render(<CapabilityBanner />);
+    const more = screen.getByText('2 more').closest('details')!;
+    expect(more.open).toBe(false);
+    expect(more.textContent).toContain('Problem 5');
+    expect(screen.getByText('Problem 3').closest('details')).toBeNull();
+  });
 });

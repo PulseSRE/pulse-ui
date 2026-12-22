@@ -85,11 +85,11 @@ export function ThinkingIndicator({
           <div className="thinking-orb" />
           <span className="text-xs text-slate-300 font-medium">{phaseLabel}</span>
           {activeTools.length > 0 && (
-            <span className="text-[10px] text-violet-400 font-mono bg-violet-500/10 px-1.5 py-0.5 rounded-sm">
+            <span className="text-[11px] text-violet-400 font-mono bg-violet-500/10 px-1.5 py-0.5 rounded-sm">
               {activeTools[activeTools.length - 1]}
             </span>
           )}
-          <span className="text-[10px] text-faint tabular-nums ml-auto">{elapsed}s</span>
+          <span className="text-[11px] text-faint tabular-nums ml-auto">{elapsed}s</span>
         </div>
         {streamingText && (
           <pre className="text-sm text-slate-300 whitespace-pre-wrap font-sans">{streamingText}</pre>
@@ -164,7 +164,7 @@ export function ThinkingIndicator({
                 <span
                   key={tool}
                   className={cn(
-                    'inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md transition-all',
+                    'inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md transition-all',
                     isCompleted
                       ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
                       : isActive
@@ -190,7 +190,7 @@ export function ThinkingIndicator({
                 <span
                   key={skill}
                   className={cn(
-                    'inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md',
+                    'inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md',
                     isDone
                       ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
                       : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 thinking-tool-active',
@@ -211,7 +211,7 @@ export function ThinkingIndicator({
           <div>
             <button
               onClick={() => setShowReasoning(!showReasoning)}
-              className="flex items-center gap-1 text-[10px] text-faint hover:text-slate-400 transition-colors"
+              className="flex items-center gap-1 text-[11px] text-faint hover:text-slate-400 transition-colors"
             >
               {showReasoning ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
               Agent reasoning
