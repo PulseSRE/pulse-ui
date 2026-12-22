@@ -32,6 +32,13 @@ export default [
       react: { version: 'detect' },
     },
   },
+  // Tests build partial Kubernetes objects and mocks; `any` there hid the
+  // warnings about shipped code among 560 others.
+  {
+    files: ['src/**/*.test.{ts,tsx}', 'src/**/__tests__/**'],
+    plugins: { '@typescript-eslint': tseslint },
+    rules: { '@typescript-eslint/no-explicit-any': 'off' },
+  },
   // Shared building blocks stay shared (Wave 5a). Primitives and the engine
   // own these; pages use them. Files below still carry a private copy and are
   // allowlisted with the wave that owns their migration — remove an entry when

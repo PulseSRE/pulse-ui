@@ -647,7 +647,7 @@ spec:
     });
 
     return allChecks;
-  }, [pvcs, pvcsLoaded, storageClasses, storageClassesLoaded, storageClassesFailed, volumeSnapshots, volumeSnapshotClasses, volumeSnapshotClassesFailed, resourceQuotas, resourceQuotasFailed]);
+  }, [pvcs, pvcsLoaded, storageClasses, storageClassesLoaded, storageClassesFailed, volumeSnapshotClasses, volumeSnapshotClassesFailed, resourceQuotas, resourceQuotasFailed]);
 
   const handleNavigate = React.useCallback((check: AuditCheck, item: AuditItem) => {
     const id = check.id;

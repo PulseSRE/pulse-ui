@@ -9,7 +9,6 @@ import { MemoryRouter } from 'react-router-dom';
 
 const k8sDelete = vi.fn();
 const showErrorToast = vi.fn();
-vi.mock('../../../views/TableView', () => ({ compareValues: () => 0 }));
 vi.mock('../../../engine/query', () => ({ k8sDelete: (...a: unknown[]) => k8sDelete(...a), getImpersonationHeaders: () => ({}) }));
 vi.mock('../../../engine/errorToast', () => ({ showErrorToast: (...a: unknown[]) => showErrorToast(...a) }));
 vi.mock('../../../hooks/useResourceUrl', () => ({ buildApiPath: (gvr: string, ns?: string, name?: string) => `/api/${gvr}/${ns}/${name}` }));

@@ -4,6 +4,9 @@ Release entries are historical records. Counts, timings, security scans, and fea
 
 ## Unreleased
 
+- **The first page loads about 330 KB of JavaScript instead of 860 KB** (gzipped). Every library was in one file that each page downloaded: the YAML editor, the charts and the map included. Those now load with the pages that use them, and resource lists, resource pages and custom views load when opened. CI fails if the first load passes 400 KB.
+- **Lint warnings can only go down.** `pnpm lint` fails on any new warning, and tests may use `any`, which was most of the noise. Fixed on the way: a table sorted by a column could keep the previous column's sort type, and the YAML schema panel could show the previous kind's schema when it answered late.
+
 - **Shell tabs stay readable and work from the keyboard.** Pin and close buttons took the label's room even while hidden, so with about ten tabs open each read "S…". They now appear over the end of the label on hover. The current page's tab scrolls into view. The bar is one tab stop: arrow keys, Home and End move along it and Delete closes a tab. Screen readers get a list of pages with the current one marked, instead of ARIA tabs with buttons inside them. A "Skip to content" link comes first on every page.
 - **The Inbox warning about blind checks is one line per cause.** With Prometheus down it listed every affected check with the same fix and pushed the Inbox below the first screen. Checks that are off for the same reason are grouped, and causes after the third fold.
 - **A crashlooping pod is not labelled "Running".** The pod rows on workload pages showed the phase in green next to CrashLoopBackOff and counted it as running. They now show the status the Pods list shows, count pods by health, and stack instead of overlapping on a phone.

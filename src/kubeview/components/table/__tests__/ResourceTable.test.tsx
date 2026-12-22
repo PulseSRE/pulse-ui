@@ -4,9 +4,6 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ResourceTable } from '../ResourceTable';
 
-vi.mock('../../../views/TableView', () => ({
-  compareValues: (a: unknown, b: unknown) => String(a ?? '').localeCompare(String(b ?? '')),
-}));
 
 vi.mock('../../../engine/query', () => ({
   k8sDelete: vi.fn(),

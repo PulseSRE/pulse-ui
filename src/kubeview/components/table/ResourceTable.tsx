@@ -12,7 +12,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { compareValues } from '../../views/TableView';
+import { compareValues } from '../../engine/compareValues';
 import {
   ArrowUp, ArrowDown, ArrowUpDown, Search, Download,
   Settings2, Eye, EyeOff, Filter, Plus, ExternalLink,
@@ -143,7 +143,7 @@ export function ResourceTable({
       });
     }
     return result;
-  }, [rows, search, filters, sortCol, sortDir]);
+  }, [rows, columns, search, filters, sortCol, sortDir]);
 
   const handleExport = useCallback((format: 'csv' | 'json') => {
     const cols = columns.filter((c) => !c.id.startsWith('_'));

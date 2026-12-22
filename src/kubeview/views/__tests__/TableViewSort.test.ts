@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { compareValues } from '../TableView';
+import { compareValues } from '../../engine/compareValues';
 
 describe('compareValues', () => {
   describe('string sort (default)', () => {
