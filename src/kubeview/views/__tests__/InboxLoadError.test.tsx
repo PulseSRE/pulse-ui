@@ -14,7 +14,7 @@ vi.mock('../inbox/InboxFilterBar', () => ({ InboxFilterBar: () => null }));
 vi.mock('../inbox/ApprovalsQueue', () => ({ ApprovalsQueue: () => null, useApprovalCount: () => 0 }));
 vi.mock('../incidents/ActivityTab', () => ({ ActivityTab: () => null }));
 vi.mock('../../components/primitives/CapabilityBanner', () => ({ CapabilityBanner: () => null }));
-vi.mock('../../store/approvalsStore', () => ({ useApprovalsStore: (sel: (s: unknown) => unknown) => sel({ refresh: vi.fn() }) }));
+vi.mock('../../store/approvalsStore', () => ({ itemAwaitsApproval: () => false, useApprovalsStore: (sel: (s: unknown) => unknown) => sel({ refresh: vi.fn() }) }));
 
 import { InboxPage } from '../InboxPage';
 import { useInboxStore } from '../../store/inboxStore';
