@@ -156,17 +156,17 @@ export function PromptAuditSection() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <span className={cn(
-                            'text-[10px] px-1.5 py-0.5 rounded-sm font-medium',
+                            'text-[11px] px-1.5 py-0.5 rounded-sm font-medium',
                             v.is_current
                               ? 'bg-emerald-900/40 text-emerald-400 border border-emerald-800/40'
                               : 'bg-slate-700/50 text-slate-400',
                           )}>
                             {v.label || `v${promptVersions.versions.length - idx}`}
                           </span>
-                          <span className="text-[10px] text-faint">skill v{v.skill_version}</span>
-                          {v.is_current && <span className="text-[10px] text-emerald-500">current</span>}
+                          <span className="text-[11px] text-faint">skill v{v.skill_version}</span>
+                          {v.is_current && <span className="text-[11px] text-emerald-500">current</span>}
                         </div>
-                        <div className="flex items-center gap-2 text-[10px] text-faint">
+                        <div className="flex items-center gap-2 text-[11px] text-faint">
                           <span>{v.count} turn{v.count !== 1 ? 's' : ''}</span>
                           <span>{v.duration_days > 0 ? `${v.duration_days}d active` : 'today'}</span>
                         </div>
@@ -201,7 +201,7 @@ export function PromptAuditSection() {
                       </div>
 
                       {/* Date range */}
-                      <div className="text-[10px] text-faint">
+                      <div className="text-[11px] text-faint">
                         {formatDate(v.first_seen)} — {formatDate(v.last_seen)}
                         <span className="ml-2 font-mono text-faint">{v.prompt_hash?.slice(0, 8)}</span>
                       </div>

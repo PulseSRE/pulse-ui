@@ -101,7 +101,7 @@ export function SeverityBanner({
           {eyebrow && (
             <span
               className={cn(
-                'text-[10px] font-semibold uppercase tracking-wider',
+                'text-[11px] font-semibold uppercase tracking-wider',
                 eyebrowTint[level],
               )}
             >

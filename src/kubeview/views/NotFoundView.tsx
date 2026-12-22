@@ -22,6 +22,7 @@ export default function NotFoundView() {
       <div className="flex flex-col items-center">
         <EmptyState
           icon={<Compass className="h-8 w-8" />}
+          headingLevel="h1"
           title="Page not found"
           description="Pulse has no page at this address. The link that brought you here may be out of date."
         />

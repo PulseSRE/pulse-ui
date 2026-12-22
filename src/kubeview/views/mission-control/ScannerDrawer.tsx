@@ -104,10 +104,10 @@ export function ScannerDrawer({ coverage, supportedAutoFixCategories, onClose }:
                     {scanner.name.replace(/^scan_/, '').replace(/_/g, ' ')}
                   </span>
                   {autoFixable.has(scanner.name.replace(/^scan_/, '')) && (
-                    <span className="text-[9px] px-1.5 py-0.5 rounded-sm bg-emerald-900/40 text-emerald-400 border border-emerald-800/40">auto-fix</span>
+                    <span className="text-[11px] px-1.5 py-0.5 rounded-sm bg-emerald-900/40 text-emerald-400 border border-emerald-800/40">auto-fix</span>
                   )}
                   {info && (
-                    <span className={cn('text-[9px]', statusClasses(info.severity).text)}>{info.severity}</span>
+                    <span className={cn('text-[11px]', statusClasses(info.severity).text)}>{info.severity}</span>
                   )}
                 </div>
                 {info && !isDisabled && (

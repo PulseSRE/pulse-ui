@@ -30,7 +30,7 @@ export function DynamicComponent({ spec }: DynamicComponentProps) {
     return (
       <div className="bg-slate-900 border border-slate-800 rounded-lg p-4">
         <div className="text-xs text-faint">Unknown component: <span className="text-slate-400 font-mono">{kind}</span></div>
-        <pre className="text-[10px] text-faint mt-2 max-h-32 overflow-auto">{JSON.stringify(spec, null, 2)}</pre>
+        <pre className="text-[11px] text-faint mt-2 max-h-32 overflow-auto">{JSON.stringify(spec, null, 2)}</pre>
       </div>
     );
   }
@@ -44,7 +44,7 @@ export function DynamicComponent({ spec }: DynamicComponentProps) {
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-lg p-4">
       <div className="text-xs text-slate-400 mb-2">{kindDef.description}</div>
-      <pre className="text-[10px] text-faint max-h-48 overflow-auto">{JSON.stringify(spec, null, 2)}</pre>
+      <pre className="text-[11px] text-faint max-h-48 overflow-auto">{JSON.stringify(spec, null, 2)}</pre>
     </div>
   );
 }
@@ -119,7 +119,7 @@ function LayoutRenderer({ spec, layout }: { spec: Record<string, unknown>; layou
         >
           <div className={cn('text-xl font-bold', valueColor)}>{value}{unit && <span className="text-sm ml-0.5">{unit}</span>}</div>
           <div className="text-xs text-slate-400 mt-1">{label}</div>
-          {description && <div className="text-[10px] text-faint mt-0.5">{description}</div>}
+          {description && <div className="text-[11px] text-faint mt-0.5">{description}</div>}
         </Tag>
       );
     }

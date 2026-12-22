@@ -94,7 +94,7 @@ export function OrcaAnalyticsSection() {
                 <ArrowRight className="w-3 h-3 text-violet-400 shrink-0 mt-0.5" />
                 <div className="flex-1 min-w-0">
                   <div className="text-slate-200">{evt.description}</div>
-                  <div className="text-[10px] text-faint mt-0.5">
+                  <div className="text-[11px] text-faint mt-0.5">
                     {(evt.data as Record<string, string>)?.channels || 'low signal'}
                   </div>
                 </div>
@@ -120,7 +120,7 @@ export function OrcaAnalyticsSection() {
             {Object.entries(topology.kinds).sort(([, a], [, b]) => b - a).map(([kind, count]) => (
               <div key={kind} className="text-center">
                 <div className="text-lg font-bold text-slate-200">{count}</div>
-                <div className="text-[10px] text-faint">{kind}s</div>
+                <div className="text-[11px] text-faint">{kind}s</div>
               </div>
             ))}
           </div>

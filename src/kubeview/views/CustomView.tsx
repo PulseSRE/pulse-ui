@@ -521,7 +521,7 @@ export default function CustomView({ viewId: viewIdProp, preview = false }: { vi
                             }
                           }}
                           onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
-                          className="w-full text-[10px] text-faint bg-transparent border-b border-slate-700/50 focus:border-violet-500 outline-hidden mb-1 px-1 py-0.5"
+                          className="w-full text-[11px] text-faint bg-transparent border-b border-slate-700/50 focus:border-violet-500 outline-hidden mb-1 px-1 py-0.5"
                         />
                       )}
                     </>

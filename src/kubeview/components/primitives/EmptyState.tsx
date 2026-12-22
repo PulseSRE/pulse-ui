@@ -12,6 +12,8 @@ interface EmptyStateProps {
   /** AI prompt suggestions shown below the description */
   aiPrompts?: Array<{ label: string; onAsk: () => void }>;
   className?: string;
+  /** `h1` when this is the whole page. */
+  headingLevel?: 'h1' | 'h2' | 'h3';
 }
 
 export function EmptyState({
@@ -21,6 +23,7 @@ export function EmptyState({
   action,
   aiPrompts,
   className,
+  headingLevel: Heading = 'h3',
 }: EmptyStateProps) {
   return (
     <div className={cn('flex flex-col items-center justify-center p-12', className)}>
@@ -29,7 +32,7 @@ export function EmptyState({
           {icon}
         </div>
       )}
-      <h3 className="mb-2 text-lg font-semibold text-slate-100">{title}</h3>
+      <Heading className="mb-2 text-lg font-semibold text-slate-100">{title}</Heading>
       {description && (
         <p className="mb-6 max-w-md text-center text-sm text-slate-400">
           {description}

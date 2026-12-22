@@ -289,7 +289,7 @@ export default function DeployProgress({ type, name, namespace, resourcePath, ki
                   <div className="flex items-center gap-2">
                     <Box className={cn('w-3.5 h-3.5',
                       isTerminating ? 'text-orange-400' :
-                      podPhase === 'Running' ? 'text-green-400' :
+                      podPhase === 'Running' && ready === total ? 'text-green-400' :
                       podPhase === 'Failed' ? 'text-red-400' : 'text-amber-400'
                     )} />
                     <span className="text-xs text-slate-300 font-mono">{pod.metadata.name}</span>
@@ -299,11 +299,11 @@ export default function DeployProgress({ type, name, namespace, resourcePath, ki
                     <span className={cn('text-xs font-mono', ready === total && total > 0 ? 'text-green-400' : 'text-faint')}>{ready}/{total}</span>
                     <span className={cn('text-xs px-1.5 py-0.5 rounded-sm',
                       isTerminating ? 'bg-orange-900/50 text-orange-300' :
-                      podPhase === 'Running' ? 'bg-green-900/50 text-green-300' :
+                      podPhase === 'Running' && ready === total ? 'bg-green-900/50 text-green-300' :
                       podPhase === 'Failed' ? 'bg-red-900/50 text-red-300' :
                       podPhase === 'Succeeded' ? 'bg-blue-900/50 text-blue-300' :
                       'bg-amber-900/50 text-amber-300'
-                    )}>{isTerminating ? 'Terminating' : podPhase}</span>
+                    )}>{isTerminating ? 'Terminating' : podPhase === 'Running' && ready < total ? 'Not ready' : podPhase}</span>
                   </div>
                 </div>
               );

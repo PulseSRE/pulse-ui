@@ -121,7 +121,7 @@ export function RunsTab() {
         <div className="flex items-center gap-2">
           <Workflow className="w-4 h-4 text-cyan-400" />
           <h2 className="text-sm font-medium text-slate-200">Durable runs</h2>
-          <span className="text-[10px] text-faint">
+          <span className="text-[11px] text-faint">
             Executed on Temporal — these survive an agent restart
           </span>
         </div>
@@ -184,18 +184,18 @@ export function RunsTab() {
               <StatusIcon status={run.status} />
               <div className="min-w-0 flex-1">
                 <div className="text-xs text-slate-200 truncate">{describe(run)}</div>
-                <div className="text-[10px] text-faint truncate">
+                <div className="text-[11px] text-faint truncate">
                   {run.workflow_id} · {formatWhen(run)}
                 </div>
               </div>
-              <span className={cn('text-[10px] px-1.5 py-0.5 rounded-sm border shrink-0', statusClass(run.status))}>
+              <span className={cn('text-[11px] px-1.5 py-0.5 rounded-sm border shrink-0', statusClass(run.status))}>
                 {run.status}
               </span>
               {run.status === 'RUNNING' && (
                 <button
                   onClick={() => setPendingCancel(run)}
                   disabled={busy === run.workflow_id}
-                  className="px-2 py-0.5 text-[10px] bg-red-600/20 hover:bg-red-600/40 disabled:opacity-40 text-red-300 rounded-sm border border-red-800/30 flex items-center gap-1 shrink-0 transition-colors"
+                  className="px-2 py-0.5 text-[11px] bg-red-600/20 hover:bg-red-600/40 disabled:opacity-40 text-red-300 rounded-sm border border-red-800/30 flex items-center gap-1 shrink-0 transition-colors"
                 >
                   {busy === run.workflow_id
                     ? <Loader2 className="w-3 h-3 animate-spin" />

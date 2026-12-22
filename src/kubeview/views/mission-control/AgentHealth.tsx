@@ -82,7 +82,7 @@ function QualityCard({ evalStatus, confidence, onClick }: { evalStatus: AgentEva
             <Shield className="w-3 h-3" />
             <span>Confidence accuracy: {confidence.accuracy_pct}%</span>
             <span className={cn(
-              'px-1.5 py-0.5 rounded-sm text-[10px] font-medium',
+              'px-1.5 py-0.5 rounded-sm text-[11px] font-medium',
               confidence.rating === 'good' ? 'bg-emerald-500/10 text-emerald-400' :
               confidence.rating === 'fair' ? 'bg-amber-500/10 text-amber-400' :
               'bg-red-500/10 text-red-400',
@@ -289,14 +289,14 @@ function DimensionBar({ label, score }: { label: string; score: number }) {
   const pct = Math.round(score * 100);
   return (
     <div className="flex items-center gap-2">
-      <span className="text-[10px] text-faint w-20 truncate capitalize">{label.replace(/_/g, ' ')}</span>
+      <span className="text-[11px] text-faint w-20 truncate capitalize">{label.replace(/_/g, ' ')}</span>
       <div className="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
         <div
           className={cn('h-full rounded-full', pct >= 80 ? 'bg-emerald-500' : pct >= 60 ? 'bg-amber-500' : 'bg-red-500')}
           style={{ width: `${pct}%` }}
         />
       </div>
-      <span className="text-[10px] text-faint w-8 text-right">{pct}%</span>
+      <span className="text-[11px] text-faint w-8 text-right">{pct}%</span>
     </div>
   );
 }

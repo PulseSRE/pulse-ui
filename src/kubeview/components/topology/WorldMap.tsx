@@ -349,11 +349,11 @@ export function WorldMap({ clusters, zones, nodes, pods, events = [], zoneUtiliz
           {searchOpen ? (
             <input aria-label="Search map" type="text" value={searchQuery} onChange={(e) => search(e.target.value)} onBlur={() => { if (!searchQuery) setSearchOpen(false); }} placeholder="Search..." className="w-32 px-2 py-1 text-xs bg-slate-800 border border-slate-700 rounded-sm text-slate-200 placeholder-slate-500 focus:outline-hidden focus:border-blue-500" autoFocus />
           ) : (
-            <button onClick={() => setSearchOpen(true)} className="p-1 text-faint hover:text-slate-200 transition-colors"><Search className="w-3.5 h-3.5" /></button>
+            <button aria-label="Search nodes" onClick={() => setSearchOpen(true)} className="p-1 text-faint hover:text-slate-200 transition-colors"><Search className="w-3.5 h-3.5" /></button>
           )}
 
           <div className="relative">
-            <button onClick={() => setFilterOpen(v => !v)} className={`p-1 transition-colors ${healthFilter !== 'all' ? 'text-blue-400' : 'text-faint hover:text-slate-200'}`}><Filter className="w-3.5 h-3.5" /></button>
+            <button aria-label="Filter by health" aria-expanded={filterOpen} onClick={() => setFilterOpen(v => !v)} className={`p-1 transition-colors ${healthFilter !== 'all' ? 'text-blue-400' : 'text-faint hover:text-slate-200'}`}><Filter className="w-3.5 h-3.5" /></button>
             {filterOpen && (
               <div className="absolute right-0 top-7 bg-slate-800 border border-slate-700 rounded-lg shadow-xl p-1 z-20">
                 {(['all', 'healthy', 'warning', 'degraded', 'critical'] as HealthFilter[]).map(f => (
@@ -376,9 +376,9 @@ export function WorldMap({ clusters, zones, nodes, pods, events = [], zoneUtiliz
         {/* Zoom controls */}
         {cv.zoom === 'world' && (
           <div className="absolute bottom-3 right-3 z-10 flex flex-col gap-0.5">
-            <button onClick={() => setViewState(p => { const b = p || defaultView; return { ...b, scale: Math.min(8, b.scale * 1.5) }; })} className="w-6 h-6 flex items-center justify-center text-xs text-slate-400 hover:text-white bg-slate-900/80 hover:bg-slate-800 rounded-sm border border-slate-700/50 transition-colors">+</button>
-            <button onClick={() => setViewState(p => { const b = p || defaultView; return { ...b, scale: Math.max(0.5, b.scale / 1.5) }; })} className="w-6 h-6 flex items-center justify-center text-xs text-slate-400 hover:text-white bg-slate-900/80 hover:bg-slate-800 rounded-sm border border-slate-700/50 transition-colors">−</button>
-            <button onClick={reset} className="w-6 h-6 flex items-center justify-center text-xs text-faint hover:text-white bg-slate-900/80 hover:bg-slate-800 rounded-sm border border-slate-700/50 transition-colors">↺</button>
+            <button aria-label="Zoom in" onClick={() => setViewState(p => { const b = p || defaultView; return { ...b, scale: Math.min(8, b.scale * 1.5) }; })} className="w-6 h-6 flex items-center justify-center text-xs text-slate-400 hover:text-white bg-slate-900/80 hover:bg-slate-800 rounded-sm border border-slate-700/50 transition-colors">+</button>
+            <button aria-label="Zoom out" onClick={() => setViewState(p => { const b = p || defaultView; return { ...b, scale: Math.max(0.5, b.scale / 1.5) }; })} className="w-6 h-6 flex items-center justify-center text-xs text-slate-400 hover:text-white bg-slate-900/80 hover:bg-slate-800 rounded-sm border border-slate-700/50 transition-colors">−</button>
+            <button aria-label="Reset the view" onClick={reset} className="w-6 h-6 flex items-center justify-center text-xs text-faint hover:text-white bg-slate-900/80 hover:bg-slate-800 rounded-sm border border-slate-700/50 transition-colors">↺</button>
           </div>
         )}
         {cv.zoom !== 'world' && (

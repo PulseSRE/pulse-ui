@@ -154,6 +154,13 @@ describe('repository ESLint config', () => {
     }
   }, 30_000);
 
+  it('rejects text under 11px', async () => {
+    const at = (c) => lint(`export const X = () => <p className="${c}">x</p>;`, 'src/kubeview/components/NewPanel.tsx');
+    expect(await at('text-[10px]')).toEqual(['pulse/no-tiny-text']);
+    expect(await at('sm:text-[9px]')).toEqual(['pulse/no-tiny-text']);
+    expect(await at('text-[11px] w-[10px]')).toEqual([]);
+  }, 30_000);
+
   it('allows a commented exception', async () => {
     const code = [
       '// eslint-disable-next-line pulse/no-yellow -- a favourite star, not a status',

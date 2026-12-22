@@ -57,7 +57,7 @@ export function RevisionSignalList({ revision, items }: { revision: number; item
             ) : (
               <span className="text-slate-300">{i.label}</span>
             )}
-            <span className="text-[10px] text-faint">{SOURCE[i.source]}</span>
+            <span className="text-[11px] text-faint">{SOURCE[i.source]}</span>
           </li>
         ))}
       </ul>

@@ -51,7 +51,7 @@ export const podEnhancer: ResourceEnhancer = {
     {
       id: 'status',
       header: 'Status',
-      width: '150px',
+      width: '185px',
       accessorFn: (resource) => podStatusLabel(resource).text,
       render: (value, resource) => {
         const podStatus = getPodStatus(resource);
@@ -63,12 +63,12 @@ export const podEnhancer: ResourceEnhancer = {
         // failure), so take the waiting reason too: start-up reads as progress.
         const waiting = podStatus.containerStatuses.find((c) => c.state === 'waiting' && c.reason)?.reason;
         const tone = podPhaseClasses(podStatus.phase, { reason: podStatus.reason ?? waiting, ready: podStatus.ready });
-        const dotClass = `inline-block w-2 h-2 rounded-full mr-2 ${tone.solid}`;
+        const dotClass = `inline-block w-2 h-2 shrink-0 rounded-full mr-2 ${tone.solid}`;
 
         return (
-          <span className="inline-flex items-center text-sm" title={detail ? `${displayText} — ${detail}` : displayText}>
+          <span className="flex min-w-0 items-center text-sm" title={detail ? `${displayText} — ${detail}` : displayText}>
             <span className={dotClass} />
-            <span>{displayText}</span>
+            <span className="truncate">{displayText}</span>
           </span>
         );
       },

@@ -154,7 +154,7 @@ export function AgentBarList({ spec }: { spec: BarListSpec }) {
       {spec.title && (
         <div className="px-3 py-1.5 bg-slate-800/50 border-b border-slate-700 text-xs font-medium text-slate-300">
           <span>{spec.title}</span>
-          {spec.description && <span className="text-[10px] text-faint ml-2">{spec.description}</span>}
+          {spec.description && <span className="text-[11px] text-faint ml-2">{spec.description}</span>}
         </div>
       )}
       <div className="p-3 space-y-1.5">
@@ -183,7 +183,7 @@ export function AgentBarList({ spec }: { spec: BarListSpec }) {
             <span className="w-10 text-right text-slate-400 tabular-nums">{item.value}</span>
             {item.badge && (
               <span className={cn(
-                'text-[10px] font-medium',
+                'text-[11px] font-medium',
                 item.badgeVariant === 'error' ? 'text-red-400' :
                 item.badgeVariant === 'warning' ? 'text-amber-400' : 'text-blue-400'
               )}>
@@ -217,7 +217,7 @@ export function AgentProgressList({ spec }: { spec: ProgressListSpec }) {
       {spec.title && (
         <div className="px-3 py-1.5 bg-slate-800/50 border-b border-slate-700 text-xs font-medium text-slate-300">
           <span>{spec.title}</span>
-          {spec.description && <span className="text-[10px] text-faint ml-2">{spec.description}</span>}
+          {spec.description && <span className="text-[11px] text-faint ml-2">{spec.description}</span>}
         </div>
       )}
       <div className="p-3 space-y-2.5">
@@ -228,7 +228,7 @@ export function AgentProgressList({ spec }: { spec: ProgressListSpec }) {
               <div className="flex items-center justify-between text-xs mb-0.5">
                 <div>
                   <span className="text-slate-300">{item.label}</span>
-                  {item.detail && <span className="text-[10px] text-faint ml-1.5">{item.detail}</span>}
+                  {item.detail && <span className="text-[11px] text-faint ml-1.5">{item.detail}</span>}
                 </div>
                 <span className="text-slate-400 tabular-nums">
                   {item.value}/{item.max}{item.unit ? ` ${item.unit}` : ''}
@@ -307,13 +307,13 @@ export function AgentStatCard({ spec }: { spec: StatCardSpec }) {
       <div className={cn('text-2xl font-bold font-mono', stale ? 'text-slate-400' : 'text-slate-100')} data-stale={stale || undefined}>
         {value}{spec.unit && value !== '—' && <span className="text-sm text-slate-400 ml-0.5">{spec.unit}</span>}
       </div>
-      {liveNote && <div className={cn('text-[10px] mt-0.5', stale ? 'text-amber-400' : 'text-faint')}>{liveNote}</div>}
+      {liveNote && <div className={cn('text-[11px] mt-0.5', stale ? 'text-amber-400' : 'text-faint')}>{liveNote}</div>}
       {spec.trend && spec.trendValue && (
         <div className={cn('text-xs mt-1 font-medium', trendColor)}>
           {trendArrow} {spec.trendValue}
         </div>
       )}
-      {spec.description && <div className="text-[10px] text-faint mt-1">{spec.description}</div>}
+      {spec.description && <div className="text-[11px] text-faint mt-1">{spec.description}</div>}
     </div>
   );
 }
@@ -415,19 +415,19 @@ export function AgentTimeline({ spec }: { spec: TimelineSpec }) {
       <div className="px-3 py-1.5 bg-slate-800/50 border-b border-slate-700 text-xs font-medium text-slate-300 flex items-center justify-between">
         <div className="truncate">
           {spec.title && <span>{spec.title}</span>}
-          {spec.description && <span className="text-[10px] text-faint ml-2">{spec.description}</span>}
+          {spec.description && <span className="text-[11px] text-faint ml-2">{spec.description}</span>}
         </div>
         <div className="flex items-center gap-1 shrink-0">
           <div className="flex items-center bg-slate-900 rounded-md border border-slate-700 overflow-hidden">
             <button
               onClick={() => setGrouping('source')}
-              className={cn('px-2.5 py-1 text-[10px] font-medium transition-colors', grouping === 'source' ? 'bg-blue-600/20 text-blue-400 border-r border-slate-700' : 'text-faint hover:text-slate-300 border-r border-slate-700')}
+              className={cn('px-2.5 py-1 text-[11px] font-medium transition-colors', grouping === 'source' ? 'bg-blue-600/20 text-blue-400 border-r border-slate-700' : 'text-faint hover:text-slate-300 border-r border-slate-700')}
             >
               By Source
             </button>
             <button
               onClick={() => setGrouping('severity')}
-              className={cn('px-2.5 py-1 text-[10px] font-medium transition-colors', grouping === 'severity' ? 'bg-blue-600/20 text-blue-400' : 'text-faint hover:text-slate-300')}
+              className={cn('px-2.5 py-1 text-[11px] font-medium transition-colors', grouping === 'severity' ? 'bg-blue-600/20 text-blue-400' : 'text-faint hover:text-slate-300')}
             >
               By Severity
             </button>
@@ -560,15 +560,15 @@ export function AgentTimeline({ spec }: { spec: TimelineSpec }) {
           >
             <div className="flex items-center gap-1.5 mb-1">
               <div className="w-2 h-2 rounded-full" style={{ backgroundColor: SEVERITY_HEX[hoveredEvent.event.severity] }} />
-              <span className="text-[10px] font-medium uppercase" style={{ color: SEVERITY_HEX[hoveredEvent.event.severity] }}>{hoveredEvent.event.severity}</span>
-              <span className="text-[10px] text-slate-600">|</span>
-              <span className="text-[10px] text-slate-400">{hoveredEvent.lane}</span>
+              <span className="text-[11px] font-medium uppercase" style={{ color: SEVERITY_HEX[hoveredEvent.event.severity] }}>{hoveredEvent.event.severity}</span>
+              <span className="text-[11px] text-slate-600">|</span>
+              <span className="text-[11px] text-slate-400">{hoveredEvent.lane}</span>
             </div>
             <div className="text-xs font-medium text-slate-200">{hoveredEvent.event.label}</div>
             {hoveredEvent.event.detail && hoveredEvent.event.detail !== hoveredEvent.event.label && (
-              <div className="text-[10px] text-slate-400 mt-0.5">{hoveredEvent.event.detail}</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">{hoveredEvent.event.detail}</div>
             )}
-            <div className="text-[10px] text-faint mt-1">
+            <div className="text-[11px] text-faint mt-1">
               {formatTime(hoveredEvent.event.timestamp)} ({formatRelative(hoveredEvent.event.timestamp)})
               {hoveredEvent.event.endTimestamp && ` — ${formatTime(hoveredEvent.event.endTimestamp)}`}
             </div>
@@ -577,7 +577,7 @@ export function AgentTimeline({ spec }: { spec: TimelineSpec }) {
       </div>
 
       {/* Legend */}
-      <div className="px-3 pb-2 flex items-center gap-4 text-[10px]">
+      <div className="px-3 pb-2 flex items-center gap-4 text-[11px]">
         <div className="flex items-center gap-3">
           <span className="text-faint uppercase tracking-wider">Severity:</span>
           {Object.entries(SEVERITY_HEX).map(([severity, color]) => (

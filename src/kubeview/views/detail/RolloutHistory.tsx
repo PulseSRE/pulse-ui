@@ -310,16 +310,16 @@ export function RolloutHistory({ resource, namespace, clusterId: clusterIdProp, 
                       className="flex flex-col items-center w-28 text-center group"
                     >
                       <span className={cn(
-                        'flex h-6 w-6 items-center justify-center rounded-full border-2 text-[10px] font-mono transition-colors',
+                        'flex h-6 w-6 items-center justify-center rounded-full border-2 text-[11px] font-mono transition-colors',
                         rev.current ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300'
                           : isShown ? 'border-slate-200 bg-slate-700 text-slate-100' : 'border-slate-600 bg-slate-900 text-slate-400 group-hover:border-slate-400',
                       )}>
                         {rev.current ? <CheckCircle className="h-3.5 w-3.5" /> : rev.revision}
                       </span>
                       <span className="mt-1 font-mono text-xs text-slate-200">#{rev.revision}</span>
-                      <span className="text-[10px] text-faint" title={rev.createdAt}>{rev.createdAt ? formatRelative(rev.createdAt) : '—'}</span>
+                      <span className="text-[11px] text-faint" title={rev.createdAt}>{rev.createdAt ? formatRelative(rev.createdAt) : '—'}</span>
                       {changes.length > 0 && (
-                        <span className="mt-1 max-w-full truncate rounded-sm bg-blue-500/10 px-1 text-[10px] text-blue-300" title={changes.join('\n')}>
+                        <span className="mt-1 max-w-full truncate rounded-sm bg-blue-500/10 px-1 text-[11px] text-blue-300" title={changes.join('\n')}>
                           {changes[0]}{changes.length > 1 ? ` +${changes.length - 1}` : ''}
                         </span>
                       )}

@@ -64,13 +64,13 @@ export function ComponentsTab() {
                 >
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-mono text-slate-200">{name}</span>
-                    {comp.is_container && <span className="text-[10px] px-1 py-0.5 bg-blue-900/30 text-blue-400 rounded-sm">container</span>}
+                    {comp.is_container && <span className="text-[11px] px-1 py-0.5 bg-blue-900/30 text-blue-400 rounded-sm">container</span>}
                   </div>
                   <p className="text-[11px] text-faint">{comp.description}</p>
                   {comp.supports_mutations.length > 0 && (
                     <div className="flex gap-1 flex-wrap">
                       {comp.supports_mutations.map((m) => (
-                        <span key={m} className="text-[9px] px-1 py-0.5 bg-slate-800 text-faint rounded-sm">{m}</span>
+                        <span key={m} className="text-[11px] px-1 py-0.5 bg-slate-800 text-faint rounded-sm">{m}</span>
                       ))}
                     </div>
                   )}
@@ -86,8 +86,8 @@ export function ComponentsTab() {
             <p className="text-sm text-slate-300">{selectedComp.description}</p>
 
             <div className="flex flex-wrap gap-2">
-              <span className="text-[10px] px-1.5 py-0.5 bg-slate-800 text-slate-400 rounded-sm">{selectedComp.category}</span>
-              {selectedComp.is_container && <span className="text-[10px] px-1.5 py-0.5 bg-blue-900/30 text-blue-400 rounded-sm">container</span>}
+              <span className="text-[11px] px-1.5 py-0.5 bg-slate-800 text-slate-400 rounded-sm">{selectedComp.category}</span>
+              {selectedComp.is_container && <span className="text-[11px] px-1.5 py-0.5 bg-blue-900/30 text-blue-400 rounded-sm">container</span>}
             </div>
 
             {selectedComp.required_fields.length > 0 && (

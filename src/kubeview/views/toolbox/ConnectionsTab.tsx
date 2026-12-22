@@ -99,19 +99,19 @@ export function ConnectionsTab() {
         <div className="grid grid-cols-4 gap-2">
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className="text-lg font-bold text-slate-100">{connections.length}</div>
-            <div className="text-[10px] text-faint">Servers</div>
+            <div className="text-[11px] text-faint">Servers</div>
           </div>
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className={`text-lg font-bold ${connectedCount === connections.length ? 'text-emerald-400' : 'text-amber-400'}`}>{connectedCount}</div>
-            <div className="text-[10px] text-faint">Connected</div>
+            <div className="text-[11px] text-faint">Connected</div>
           </div>
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className="text-lg font-bold text-slate-100">{totalMcpTools}</div>
-            <div className="text-[10px] text-faint">MCP Tools</div>
+            <div className="text-[11px] text-faint">MCP Tools</div>
           </div>
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className="text-lg font-bold text-slate-100">{activeToolsets}</div>
-            <div className="text-[10px] text-faint">Toolsets</div>
+            <div className="text-[11px] text-faint">Toolsets</div>
           </div>
         </div>
       )}
@@ -233,9 +233,9 @@ export function ConnectionsTab() {
                     <div className="flex items-center gap-2">
                       {conn.connected ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <XCircle className="w-4 h-4 text-red-400" />}
                       <span className="text-sm font-medium text-slate-100">{String(conn.name)}</span>
-                      <span className="text-[10px] px-1.5 py-0.5 bg-slate-800 rounded-sm text-faint">{String(conn.transport)}</span>
+                      <span className="text-[11px] px-1.5 py-0.5 bg-slate-800 rounded-sm text-faint">{String(conn.transport)}</span>
                       {isStandalone && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded-sm bg-violet-900/30 text-violet-400 border border-violet-800/30">custom</span>
+                        <span className="text-[11px] px-1.5 py-0.5 rounded-sm bg-violet-900/30 text-violet-400 border border-violet-800/30">custom</span>
                       )}
                     </div>
                     <div className="flex items-center gap-2">
@@ -260,7 +260,7 @@ export function ConnectionsTab() {
                   <div className="border-t border-slate-800">
                     {!isStandalone && enabledToolsets.length > 0 && (
                       <div className="px-4 py-3 border-b border-slate-800/50">
-                        <h4 className="text-[10px] font-medium text-slate-400 uppercase tracking-wider mb-2">Toolsets</h4>
+                        <h4 className="text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-2">Toolsets</h4>
                         <p className="text-xs text-faint mb-3">Toggle toolsets to add or remove capabilities. The MCP server will restart.</p>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                           {availableToolsets.map((ts) => {
@@ -294,7 +294,7 @@ export function ConnectionsTab() {
 
                     {tools.length > 0 && (
                       <div className="px-4 py-3">
-                        <h4 className="text-[10px] font-medium text-slate-400 uppercase tracking-wider mb-2">
+                        <h4 className="text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-2">
                           Registered Tools ({tools.length})
                         </h4>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">

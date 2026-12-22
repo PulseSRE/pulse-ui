@@ -431,10 +431,12 @@ export const useUIStore = create<UIState>()(
         // Background tier — suppress entirely
         if (tier === 'background') return '';
 
-        // Deduplicate: skip if a toast with the same title and type already exists
-        const existing = get().toasts;
-        if (existing.some((t) => t.title === toast.title && t.type === toast.type)) {
-          return existing.find((t) => t.title === toast.title && t.type === toast.type)!.id;
+        // One toast per message. The same problem can arrive twice, as a finding
+        // (error) and as its inbox item (warning); keep the more severe one.
+        const same = get().toasts.find((t) => t.title === toast.title);
+        if (same) {
+          if (same.type === toast.type || same.type === 'error' || toast.type !== 'error') return same.id;
+          get().removeToast(same.id);
         }
 
         // System tier — cooldown-based throttling

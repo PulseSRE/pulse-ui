@@ -131,19 +131,19 @@ export function PlansTab() {
         <div className="grid grid-cols-4 gap-2">
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className="text-lg font-bold text-slate-100">{totalExecutions}</div>
-            <div className="text-[10px] text-faint">Executions</div>
+            <div className="text-[11px] text-faint">Executions</div>
           </div>
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className="text-lg font-bold text-slate-100">{templates.length}</div>
-            <div className="text-[10px] text-faint">Plan Templates</div>
+            <div className="text-[11px] text-faint">Plan Templates</div>
           </div>
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className={`text-lg font-bold ${avgSuccessRate >= 80 ? 'text-emerald-400' : avgSuccessRate >= 50 ? 'text-amber-400' : 'text-red-400'}`}>{avgSuccessRate}%</div>
-            <div className="text-[10px] text-faint">Avg Success</div>
+            <div className="text-[11px] text-faint">Avg Success</div>
           </div>
           <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-center">
             <div className="text-lg font-bold text-slate-100">{avgDuration >= 60000 ? `${Math.round(avgDuration / 60000)}m` : `${Math.round(avgDuration / 1000)}s`}</div>
-            <div className="text-[10px] text-faint">Avg Duration</div>
+            <div className="text-[11px] text-faint">Avg Duration</div>
           </div>
         </div>
       )}
@@ -191,9 +191,9 @@ export function PlansTab() {
                 <span className="text-sm font-medium text-slate-200">{t.name}</span>
                 <div className="flex items-center gap-1.5">
                   {t.id.startsWith('auto-') && (
-                    <span className="text-[10px] px-1.5 py-0.5 bg-amber-900/40 text-amber-300 rounded-sm border border-amber-700/40">AI-generated</span>
+                    <span className="text-[11px] px-1.5 py-0.5 bg-amber-900/40 text-amber-300 rounded-sm border border-amber-700/40">AI-generated</span>
                   )}
-                  <span className="text-[10px] px-1.5 py-0.5 bg-cyan-900/30 text-cyan-400 rounded-sm border border-cyan-800/30">
+                  <span className="text-[11px] px-1.5 py-0.5 bg-cyan-900/30 text-cyan-400 rounded-sm border border-cyan-800/30">
                     {t.phases} phases
                   </span>
                 </div>
@@ -218,7 +218,7 @@ export function PlansTab() {
               <BarChart3 className="w-4 h-4 text-cyan-400" />
               Execution Analytics
             </h2>
-            <span className="text-[10px] text-faint">{totalExecutions} total executions &middot; last 30 days</span>
+            <span className="text-[11px] text-faint">{totalExecutions} total executions &middot; last 30 days</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -258,7 +258,7 @@ export function PlansTab() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 text-[10px]">
+                  <div className="flex items-center gap-3 text-[11px]">
                     <span className="flex items-center gap-1 text-emerald-400"><CheckCircle2 className="w-2.5 h-2.5" />{successCount} complete</span>
                     {partialCount > 0 && <span className="flex items-center gap-1 text-amber-400"><Activity className="w-2.5 h-2.5" />{partialCount} partial</span>}
                     {failedCount > 0 && <span className="flex items-center gap-1 text-red-400"><XCircle className="w-2.5 h-2.5" />{failedCount} failed</span>}
@@ -267,9 +267,9 @@ export function PlansTab() {
                   {/* Phase-level breakdown */}
                   {ps.phases && ps.phases.length > 0 && (
                     <div className="border-t border-slate-800 pt-2 space-y-1">
-                      <div className="text-[10px] text-faint">Phase breakdown</div>
+                      <div className="text-[11px] text-faint">Phase breakdown</div>
                       {ps.phases.map((ph) => (
-                        <div key={`${ph.phase_id}-${ph.status}`} className="flex items-center justify-between text-[10px]">
+                        <div key={`${ph.phase_id}-${ph.status}`} className="flex items-center justify-between text-[11px]">
                           <span className="text-slate-400">{ph.phase_id}</span>
                           <div className="flex items-center gap-2">
                             <span className={cn(
@@ -291,7 +291,7 @@ export function PlansTab() {
                           {ps.phases
                             .filter((ph) => (ph.contract_missing?.length ?? 0) > 0)
                             .map((ph) => (
-                              <div key={`${ph.phase_id}-missing`} className="text-[10px] text-amber-400/80">
+                              <div key={`${ph.phase_id}-missing`} className="text-[11px] text-amber-400/80">
                                 <span className="text-faint">{ph.phase_id}</span>{' '}
                                 did not produce: {ph.contract_missing!.join(', ')}
                               </div>
@@ -380,14 +380,14 @@ export function PlansTab() {
               <div className="bg-slate-950/40 border border-slate-800 rounded-md p-3 space-y-1">
                 <div className="text-[11px] text-slate-400 mb-1">Revision history</div>
                 {!planVersions ? (
-                  <div className="text-[10px] text-faint">Loading…</div>
+                  <div className="text-[11px] text-faint">Loading…</div>
                 ) : planVersions.versions.length === 0 ? (
-                  <div className="text-[10px] text-faint">
+                  <div className="text-[11px] text-faint">
                     No prior revisions — this plan has not been edited since it was created.
                   </div>
                 ) : (
                   planVersions.versions.map((v) => (
-                    <div key={v.version} className="flex items-center justify-between text-[10px]">
+                    <div key={v.version} className="flex items-center justify-between text-[11px]">
                       <span className="text-slate-400">v{v.version}</span>
                       <span className="text-faint">
                         {v.created_by || 'agent'} · {v.created_at ? v.created_at.slice(0, 19).replace('T', ' ') : ''}
@@ -406,7 +406,7 @@ export function PlansTab() {
               <span>Trigger: <span className="text-slate-300">{planDetail.incident_type}</span></span>
               <span>Phases: <span className="text-slate-300">{planDetail.phases.length}</span></span>
               {planDetail.id.startsWith('auto-') && (
-                <span className="text-[10px] px-1.5 py-0.5 bg-amber-900/40 text-amber-300 rounded-sm border border-amber-700/40">AI-generated</span>
+                <span className="text-[11px] px-1.5 py-0.5 bg-amber-900/40 text-amber-300 rounded-sm border border-amber-700/40">AI-generated</span>
               )}
             </div>
 
@@ -420,19 +420,19 @@ export function PlansTab() {
                 <div className="grid grid-cols-4 gap-2">
                   <div className="bg-slate-800/50 rounded-sm px-2 py-1.5 text-center">
                     <div className="text-sm font-bold text-slate-100">{ps.total_runs}</div>
-                    <div className="text-[9px] text-faint">Runs</div>
+                    <div className="text-[11px] text-faint">Runs</div>
                   </div>
                   <div className="bg-slate-800/50 rounded-sm px-2 py-1.5 text-center">
                     <div className={`text-sm font-bold ${successRate >= 80 ? 'text-emerald-400' : 'text-amber-400'}`}>{successRate}%</div>
-                    <div className="text-[9px] text-faint">Success</div>
+                    <div className="text-[11px] text-faint">Success</div>
                   </div>
                   <div className="bg-slate-800/50 rounded-sm px-2 py-1.5 text-center">
                     <div className="text-sm font-bold text-slate-100">{ps.avg_duration_ms >= 60000 ? `${Math.round(ps.avg_duration_ms / 60000)}m` : `${Math.round(ps.avg_duration_ms / 1000)}s`}</div>
-                    <div className="text-[9px] text-faint">Avg Time</div>
+                    <div className="text-[11px] text-faint">Avg Time</div>
                   </div>
                   <div className="bg-slate-800/50 rounded-sm px-2 py-1.5 text-center">
                     <div className="text-sm font-bold text-blue-400">{Math.round(ps.avg_confidence * 100)}%</div>
-                    <div className="text-[9px] text-faint">Confidence</div>
+                    <div className="text-[11px] text-faint">Confidence</div>
                   </div>
                 </div>
               );
@@ -462,21 +462,21 @@ export function PlansTab() {
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-semibold text-slate-200">{phase.id}</span>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] text-faint">{phase.skill_name}</span>
+                      <span className="text-[11px] text-faint">{phase.skill_name}</span>
                       {editing ? (
                         <button
                           onClick={() => { const p = [...editPhases]; p[phaseIdx] = { ...p[phaseIdx], required: !p[phaseIdx].required }; setEditPhases(p); }}
-                          className={cn('text-[10px] px-1 py-0.5 rounded-sm cursor-pointer', phase.required ? 'bg-red-900/30 text-red-400' : 'bg-slate-700 text-slate-300')}
+                          className={cn('text-[11px] px-1 py-0.5 rounded-sm cursor-pointer', phase.required ? 'bg-red-900/30 text-red-400' : 'bg-slate-700 text-slate-300')}
                         >
                           {phase.required ? 'required' : 'optional'}
                         </button>
                       ) : (
                         <>
-                          {phase.required && <span className="text-[10px] px-1 py-0.5 bg-red-900/30 text-red-400 rounded-sm">required</span>}
+                          {phase.required && <span className="text-[11px] px-1 py-0.5 bg-red-900/30 text-red-400 rounded-sm">required</span>}
                         </>
                       )}
-                      {phase.approval_required && <span className="text-[10px] px-1 py-0.5 bg-amber-900/30 text-amber-400 rounded-sm">approval</span>}
-                      {phase.runs === 'always' && <span className="text-[10px] px-1 py-0.5 bg-blue-900/30 text-blue-400 rounded-sm">always runs</span>}
+                      {phase.approval_required && <span className="text-[11px] px-1 py-0.5 bg-amber-900/30 text-amber-400 rounded-sm">approval</span>}
+                      {phase.runs === 'always' && <span className="text-[11px] px-1 py-0.5 bg-blue-900/30 text-blue-400 rounded-sm">always runs</span>}
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-3 text-[11px] text-faint">

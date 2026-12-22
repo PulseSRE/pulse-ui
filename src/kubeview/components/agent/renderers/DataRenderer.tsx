@@ -118,7 +118,7 @@ const COLUMN_RENDERERS: Record<string, CellRenderer> = {
         <div className="w-16 h-1.5 bg-slate-700 rounded-full overflow-hidden">
           <div className={`h-full ${color} rounded-full`} style={{ width: `${Math.min(pct, 100)}%` }} />
         </div>
-        <span className="text-[10px] text-slate-400">{pct.toFixed(0)}%</span>
+        <span className="text-[11px] text-slate-400">{pct.toFixed(0)}%</span>
       </div>
     );
   },
@@ -149,9 +149,9 @@ const COLUMN_RENDERERS: Record<string, CellRenderer> = {
     return (
       <div className="flex flex-wrap gap-0.5">
         {pairs.slice(0, 3).map((p, i) => (
-          <span key={i} className="px-1 py-0 text-[9px] rounded-sm bg-slate-700 text-slate-300">{p}</span>
+          <span key={i} className="px-1 py-0 text-[11px] rounded-sm bg-slate-700 text-slate-300">{p}</span>
         ))}
-        {pairs.length > 3 && <span className="text-[9px] text-faint">+{pairs.length - 3}</span>}
+        {pairs.length > 3 && <span className="text-[11px] text-faint">+{pairs.length - 3}</span>}
       </div>
     );
   },
@@ -274,7 +274,7 @@ export const LiveAgentTable = React.memo(function LiveAgentTable({ spec, onAddTo
     <button
       onClick={result.togglePause}
       className={cn(
-        'flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[10px] font-medium transition-colors',
+        'flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[11px] font-medium transition-colors',
         result.isPaused
           ? 'bg-slate-700 text-slate-400 hover:text-slate-200'
           : result.isLive

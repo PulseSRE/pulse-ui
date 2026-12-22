@@ -27,7 +27,7 @@ function Route({ n, hit, depth }: { n: RouteNode; hit: Set<string>; depth: numbe
           : n.matchers.map((m) => <code key={op(m)} className="rounded bg-slate-800 px-1 text-slate-200">{op(m)}</code>)}
         <span className="text-faint">→</span>
         <span className="font-medium text-slate-100">{n.receiver || '(none)'}</span>
-        {n.continue && <span className="rounded border border-blue-800 px-1 text-[10px] text-blue-300" title="Later sibling routes are checked too">continue</span>}
+        {n.continue && <span className="rounded border border-blue-800 px-1 text-[11px] text-blue-300" title="Later sibling routes are checked too">continue</span>}
         {n.groupBy.length > 0 && <span className="text-[11px] text-faint">grouped by {n.groupBy.join(', ')}</span>}
         {n.timing.repeatInterval && <span className="text-[11px] text-faint">repeats {n.timing.repeatInterval}</span>}
         {n.muteTimeIntervals.length > 0 && <span className="text-[11px] text-amber-300">muted during {n.muteTimeIntervals.join(', ')}</span>}

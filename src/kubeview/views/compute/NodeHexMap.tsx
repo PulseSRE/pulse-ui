@@ -177,7 +177,7 @@ function GaugeBar({ icon: Icon, value, color }: { icon: any; value: number | nul
           <div className="h-full w-full bg-slate-700/30" />
         )}
       </div>
-      <span className="text-[9px] font-mono w-6 text-right" style={{ color: pct != null && pct > 80 ? '#ef4444' : '#64748b' }}>
+      <span className="text-[11px] font-mono w-6 text-right" style={{ color: pct != null && pct > 80 ? '#ef4444' : '#64748b' }}>
         {pct != null ? `${Math.round(pct)}%` : '—'}
       </span>
     </div>
@@ -276,9 +276,9 @@ function HexNode({ nd, pods, podsUnknown, onClick, onOpenDetails, onPodClick, ac
       >
 
         <Server className="w-4 h-4 mb-1" style={{ color: status.color }} />
-        <div className="text-[10px] font-semibold text-slate-200 text-center truncate w-full">{shortName}</div>
-        <div className="text-[8px] text-faint mb-1">{nd.roles.join(' · ')}{nd.instanceType ? ` · ${nd.instanceType}` : ''}</div>
-        {nd.age && <div className="text-[7px] text-faint mb-1">{nd.age}</div>}
+        <div className="text-[11px] font-semibold text-slate-200 text-center truncate w-full">{shortName}</div>
+        <div className="text-[11px] text-faint mb-1">{nd.roles.join(' · ')}{nd.instanceType ? ` · ${nd.instanceType}` : ''}</div>
+        {nd.age && <div className="text-[11px] text-faint mb-1">{nd.age}</div>}
 
         <div className="w-full space-y-0.5 mb-2 px-1">
           <GaugeBar icon={Cpu} value={nd.cpuUsagePct} color="#3b82f6" />
@@ -318,24 +318,24 @@ function HexNode({ nd, pods, podsUnknown, onClick, onOpenDetails, onPodClick, ac
             ))
           )}
         </div>
-        <div className="text-[8px] font-mono text-faint mt-0.5" data-unknown={podsUnknown ? '' : undefined}>{podsUnknown ? '—' : nd.podCount}/{nd.podCap}</div>
+        <div className="text-[11px] font-mono text-faint mt-0.5" data-unknown={podsUnknown ? '' : undefined}>{podsUnknown ? '—' : nd.podCount}/{nd.podCap}</div>
       </div>
 
       {/* Pod tooltip */}
       {hoveredPod && (
         <div className="absolute -top-14 left-1/2 -translate-x-1/2 px-3 py-2 rounded-lg bg-slate-800 border border-slate-600 shadow-xl z-50 pointer-events-none min-w-[200px]">
           <div className="text-[11px] font-semibold text-slate-100">{hoveredPod.name}</div>
-          <div className="text-[10px] text-slate-400 mt-0.5">{hoveredPod.namespace}</div>
+          <div className="text-[11px] text-slate-400 mt-0.5">{hoveredPod.namespace}</div>
           <div className="flex items-center gap-2 mt-1">
-            <span className="flex items-center gap-1 text-[10px]">
+            <span className="flex items-center gap-1 text-[11px]">
               <span className="w-2 h-2 rounded-full" style={{ background: podTone(hoveredPod.status).hex }} />
               <span className={podTone(hoveredPod.status).text}>{hoveredPod.status}</span>
             </span>
             {hoveredPod.restarts > 0 && (
-              <span className="text-[10px] text-amber-400">{hoveredPod.restarts} restart{hoveredPod.restarts !== 1 ? 's' : ''}</span>
+              <span className="text-[11px] text-amber-400">{hoveredPod.restarts} restart{hoveredPod.restarts !== 1 ? 's' : ''}</span>
             )}
           </div>
-          <div className="text-[9px] text-faint mt-1">Click to expand pods · Right-click for actions</div>
+          <div className="text-[11px] text-faint mt-1">Click to expand pods · Right-click for actions</div>
         </div>
       )}
 
@@ -353,7 +353,7 @@ function HexNode({ nd, pods, podsUnknown, onClick, onOpenDetails, onPodClick, ac
 
       {/* Status badge — outside clip-path so it's never clipped */}
       <div
-        className={cn('absolute -top-1 right-2 px-1.5 py-0.5 rounded-sm text-[7px] font-semibold z-10', !nd.status.ready && 'animate-pulse')}
+        className={cn('absolute -top-1 right-2 px-1.5 py-0.5 rounded-sm text-[11px] font-semibold z-10', !nd.status.ready && 'animate-pulse')}
         style={{ color: status.color, background: `${status.color}15`, border: `1px solid ${status.color}40` }}
       >
         {status.label}
@@ -429,7 +429,7 @@ export function NodeHexMap({ nodes, podsByNode, onNodeClick, onPodClick, onViewA
             <p className="text-xs text-faint">{readyCount}/{nodes.length} ready · {podsUnknown ? <span data-unknown="">pods unknown</span> : `${totalPods}/${totalCap} pods`}</p>
           </div>
         </div>
-        <div className="flex items-center gap-3 text-[10px] text-faint">
+        <div className="flex items-center gap-3 text-[11px] text-faint">
           {Object.entries(STATUS).map(([key, s]) => (
             <span key={key} className="flex items-center gap-1">
               <span className="w-2 h-2 rounded-full" style={{ background: s.color }} />
@@ -534,12 +534,12 @@ export function NodeHexMap({ nodes, podsByNode, onNodeClick, onPodClick, onViewA
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full" style={{ background: color }} />
                 <span className="text-xs font-semibold text-slate-200">{shortName}</span>
-                <span className="text-[10px] text-faint">{nd.roles.join(', ')} · {podsUnknown ? '—' : pods.length}/{nd.podCap} pods</span>
+                <span className="text-[11px] text-faint">{nd.roles.join(', ')} · {podsUnknown ? '—' : pods.length}/{nd.podCap} pods</span>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => onNodeClick?.(nd.name)}
-                  className="text-[10px] text-blue-400 hover:text-blue-300 transition-colors"
+                  className="text-[11px] text-blue-400 hover:text-blue-300 transition-colors"
                 >
                   Open Node →
                 </button>

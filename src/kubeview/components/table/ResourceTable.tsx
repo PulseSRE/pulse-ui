@@ -188,9 +188,9 @@ export function ResourceTable({
       <div className="px-3 py-1.5 bg-slate-800/50 border-b border-slate-700 text-xs font-medium text-slate-300 flex items-center justify-between gap-2">
         <div className="truncate shrink-0 flex items-center gap-2">
           <span>{title || 'Table'}</span>
-          {description && <span className="text-[10px] text-faint">{description}</span>}
+          {description && <span className="text-[11px] text-faint">{description}</span>}
           {(search || Object.values(filters).some(Boolean)) && (
-            <span className="text-[10px] text-blue-400">
+            <span className="text-[11px] text-blue-400">
               ({processedRows.length}/{actualTotal})
             </span>
           )}
@@ -238,7 +238,7 @@ export function ResourceTable({
       {/* Settings panel */}
       {showSettings && (
         <div className="px-3 py-2 bg-slate-800/80 border-b border-slate-700 space-y-2">
-          <div className="text-[10px] text-faint uppercase tracking-wider">Columns</div>
+          <div className="text-[11px] text-faint uppercase tracking-wider">Columns</div>
           <div className="flex flex-wrap gap-1">
             {columns.map((col) => (
               <button
@@ -254,7 +254,7 @@ export function ResourceTable({
               </button>
             ))}
           </div>
-          <div className="text-[10px] text-faint uppercase tracking-wider mt-1">Filters</div>
+          <div className="text-[11px] text-faint uppercase tracking-wider mt-1">Filters</div>
           <div className="flex flex-wrap gap-2">
             {visibleColumns.slice(0, 5).map((col) => (
               <div key={col.id} className="flex items-center gap-1">
@@ -332,7 +332,7 @@ export function ResourceTable({
       </div>
 
       {/* Footer */}
-      <div className="px-3 py-1 bg-slate-800/30 border-t border-slate-700 text-[10px] text-faint flex items-center justify-between">
+      <div className="px-3 py-1 bg-slate-800/30 border-t border-slate-700 text-[11px] text-faint flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span>
             {processedRows.length > pageSize

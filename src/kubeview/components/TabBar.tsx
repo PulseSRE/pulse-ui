@@ -186,6 +186,32 @@ export function TabBar() {
     }
   }, [activeTabId]);
 
+  // Keep the page you are on visible: past about ten tabs its own tab was off screen.
+  const listRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    listRef.current
+      ?.querySelector(`[data-tab-id="${CSS.escape(activeTabId)}"]`)
+      ?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }, [activeTabId, tabs.length]);
+
+  /** Arrow keys, Home and End move along the bar; Delete closes the focused tab. */
+  function handleKeyDown(e: React.KeyboardEvent) {
+    const buttons = [...(listRef.current?.querySelectorAll<HTMLButtonElement>('[data-tab-button]') ?? [])];
+    const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    if (at === -1) return;
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: buttons.length - 1 }[e.key];
+    if (to !== undefined) {
+      e.preventDefault();
+      buttons[(to + buttons.length) % buttons.length].focus();
+    } else if (e.key === 'Delete') {
+      const tab = tabs[at];
+      if (!tab.closable || tab.pinned) return;
+      e.preventDefault();
+      buttons[at + 1 < buttons.length ? at + 1 : at - 1]?.focus();
+      closeTab(tab.id);
+    }
+  }
+
   function handleTabClick(tabId: string) {
     userClickedTab.current = true;
     setActiveTab(tabId);
@@ -204,17 +230,19 @@ export function TabBar() {
   }
 
   return (
-    <div role="tablist" aria-label="Open tabs" className="flex h-9 items-center gap-0.5 border-b border-slate-700 bg-slate-800 px-2 overflow-x-auto hide-scrollbar">
+    <nav aria-label="Open tabs" className="flex h-9 items-center gap-0.5 border-b border-slate-700 bg-slate-800 px-2">
+      {/* Links to pages, not ARIA tabs: each opens a route, and each holds its own close button. */}
+      <ul ref={listRef} onKeyDown={handleKeyDown} className="flex min-w-0 items-center gap-0.5 overflow-x-auto hide-scrollbar">
       {tabs.map((tab, tabIndex) => {
         const Icon = getIcon(tab.icon);
         const isActive = tab.id === activeTabId;
         const isDragOver = dragOverIdx === tabIndex && draggedIdx !== tabIndex;
+        const canClose = tab.closable && !tab.pinned;
 
         return (
-          <div
+          <li
             key={tab.id}
-            role="tab"
-            aria-selected={isActive}
+            data-tab-id={tab.id}
             draggable={!tab.pinned}
             onDragStart={() => setDraggedIdx(tabIndex)}
             onDragOver={(e) => { e.preventDefault(); setDragOverIdx(tabIndex); }}
@@ -227,15 +255,13 @@ export function TabBar() {
               setDragOverIdx(null);
             }}
             onDragEnd={() => { setDraggedIdx(null); setDragOverIdx(null); }}
-            onClick={() => handleTabClick(tab.id)}
-            onMouseDown={(e) => handleMiddleClick(e, tab.id)}
+            onMouseDown={(e) => { if (tab.closable) handleMiddleClick(e, tab.id); }}
             onContextMenu={(e) => {
               e.preventDefault();
               setContextMenu({ x: e.clientX, y: e.clientY, tabId: tab.id });
             }}
             className={cn(
-              'group flex h-7 items-center gap-1.5 rounded-sm px-2.5 text-sm transition-colors cursor-pointer select-none',
-              tab.pinned ? 'px-2.5 shrink-0' : 'min-w-[100px] max-w-[200px]',
+              'group relative flex h-7 shrink-0 items-center rounded-sm transition-colors',
               isActive
                 ? 'bg-slate-900 text-slate-100 shadow-xs'
                 : 'text-slate-400 hover:bg-slate-700 hover:text-slate-200',
@@ -243,72 +269,88 @@ export function TabBar() {
               draggedIdx === tabIndex && 'opacity-50'
             )}
           >
-            {/* Pin indicator for pinned tabs */}
-            {tab.pinned && (
-              <Pin className="h-2.5 w-2.5 shrink-0 text-blue-400/60 group-hover:hidden" />
-            )}
-
-            {/* Icon */}
-            {Icon && !tab.pinned && (
-              <Icon
-                className={cn(
-                  'h-3.5 w-3.5 shrink-0',
-                  isActive ? (getRouteColor(tab.path) || 'text-emerald-400') : 'text-slate-500'
+            <button
+              type="button"
+              data-tab-button
+              onClick={() => handleTabClick(tab.id)}
+              // One tab stop for the whole bar; arrow keys move along it.
+              tabIndex={isActive || (tabIndex === 0 && !tabs.some((t) => t.id === activeTabId)) ? 0 : -1}
+              aria-current={isActive ? 'page' : undefined}
+              aria-keyshortcuts={canClose ? 'Delete' : undefined}
+              title={tab.title}
+              className={cn(
+                'flex h-7 items-center gap-1.5 rounded-sm px-2.5 text-sm focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500',
+                !tab.pinned && 'max-w-[200px]',
+              )}
+            >
+              {tab.pinned
+                ? <Pin aria-hidden="true" className="h-2.5 w-2.5 shrink-0 text-blue-400/60" />
+                : Icon && (
+                  <Icon
+                    aria-hidden="true"
+                    className={cn(
+                      'h-3.5 w-3.5 shrink-0',
+                      isActive ? (getRouteColor(tab.path) || 'text-emerald-400') : 'text-slate-500'
+                    )}
+                  />
                 )}
-              />
-            )}
-            {Icon && tab.pinned && (
-              <Icon
-                className={cn(
-                  'h-3.5 w-3.5 shrink-0 hidden group-hover:block',
-                  isActive ? 'text-emerald-400' : 'text-slate-500'
-                )}
-              />
-            )}
+              <span className={cn('truncate', tab.pinned && 'text-xs')}>{tab.title}</span>
+            </button>
 
-            {/* Title */}
-            <span className={cn('truncate', tab.pinned ? 'text-xs' : 'flex-1')}>
-              {tab.title}
+            {/* Over the end of the label on hover, so they take no room from it. */}
+            <span
+              className={cn(
+                'absolute inset-y-0 right-0 hidden items-center rounded-r-sm pl-3 pr-1 group-hover:flex',
+                isActive ? 'bg-gradient-to-r from-transparent to-slate-900 to-30%' : 'bg-gradient-to-r from-transparent to-slate-700 to-30%',
+              )}
+            >
+              {tab.pinned ? (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  onClick={(e) => { e.stopPropagation(); unpinTab(tab.id); }}
+                  className="rounded-sm p-0.5 text-blue-400 hover:bg-slate-600"
+                  title="Unpin tab"
+                  aria-label={`Unpin ${tab.title}`}
+                >
+                  <PinOff className="h-3 w-3" />
+                </button>
+              ) : tab.closable ? (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  onClick={(e) => { e.stopPropagation(); pinTab(tab.id); }}
+                  className="rounded-sm p-0.5 hover:bg-slate-600"
+                  title="Pin tab"
+                  aria-label={`Pin ${tab.title}`}
+                >
+                  <Pin className="h-3 w-3" />
+                </button>
+              ) : null}
+              {tab.closable && (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  onClick={(e) => handleTabClose(e, tab.id)}
+                  className="rounded-sm p-0.5 hover:bg-slate-600"
+                  title="Close tab"
+                  aria-label={`Close ${tab.title}`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              )}
             </span>
-
-            {/* Pin/Unpin button (hover) */}
-            {tab.pinned ? (
-              <button
-                onClick={(e) => { e.stopPropagation(); unpinTab(tab.id); }}
-                className="rounded-sm p-0.5 opacity-0 transition-opacity hover:bg-slate-600 group-hover:opacity-100 text-blue-400"
-                title="Unpin tab"
-              >
-                <PinOff className="h-3 w-3" />
-              </button>
-            ) : tab.closable && !tab.pinned ? (
-              <button
-                onClick={(e) => { e.stopPropagation(); pinTab(tab.id); }}
-                className="rounded-sm p-0.5 opacity-0 transition-opacity hover:bg-slate-600 group-hover:opacity-100"
-                title="Pin tab"
-              >
-                <Pin className="h-3 w-3" />
-              </button>
-            ) : null}
-
-            {/* Close button */}
-            {tab.closable && (
-              <button
-                onClick={(e) => handleTabClose(e, tab.id)}
-                className="rounded-sm p-0.5 opacity-0 transition-opacity hover:bg-slate-600 group-hover:opacity-100"
-                aria-label="Close tab"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            )}
-          </div>
+          </li>
         );
       })}
+      </ul>
 
       {/* Add tab button */}
       <button
         onClick={openCommandPalette}
-        className="flex h-7 w-7 items-center justify-center rounded-sm text-slate-400 transition-colors hover:bg-slate-700 hover:text-slate-200"
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-slate-400 transition-colors hover:bg-slate-700 hover:text-slate-200"
         title="New tab (⌘K)"
+        aria-label="New tab"
       >
         <Plus className="h-4 w-4" />
       </button>
@@ -317,7 +359,7 @@ export function TabBar() {
       {tabs.filter((t) => t.closable && !t.pinned).length > 2 && (
         <button
           onClick={handleCloseAll}
-          className="ml-auto flex h-7 items-center gap-1 rounded-sm px-2 text-xs text-faint transition-colors hover:bg-slate-700 hover:text-slate-300"
+          className="ml-auto flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-sm px-2 text-xs text-faint transition-colors hover:bg-slate-700 hover:text-slate-300"
           title="Close all tabs"
         >
           <X className="h-3 w-3" />
@@ -381,6 +423,6 @@ export function TabBar() {
           </div>
         </>
       )}
-    </div>
+    </nav>
   );
 }

@@ -291,7 +291,7 @@ export default function ComputeView() {
         <PendingCsrNotice go={go} />
 
         {/* Tabs */}
-        <Card className="flex gap-1 p-1">
+        <Card role="tablist" aria-label="Compute sections" className="flex gap-1 p-1">
           {([['overview', 'Overview'], ['capacity', 'Capacity Planning'], ['rightsize', 'Right-size']] as const).map(([id, label]) => (
             <button key={id} role="tab" aria-selected={computeTab === id} aria-label={label} onClick={() => setComputeTab(id)}
               className={cn('px-3 py-1.5 text-xs rounded-md transition-colors whitespace-nowrap focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500', computeTab === id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200')}>

@@ -94,7 +94,7 @@ export function OutcomesDrawer({ onClose }: { onClose: () => void }) {
               <div className="grid grid-cols-4 gap-3 mb-3">
                 <div className="text-center">
                   <div className="text-lg font-bold text-slate-200">{summary.total_actions}</div>
-                  <div className="text-[10px] text-faint uppercase">Total</div>
+                  <div className="text-[11px] text-faint uppercase">Total</div>
                 </div>
                 <div className="text-center">
                   <button type="button" onClick={() => go(fixActivityLink('completed'), 'Activity')}
@@ -102,7 +102,7 @@ export function OutcomesDrawer({ onClose }: { onClose: () => void }) {
                     {figures.applied}
                   </button>
                   {/* `completed` is "applied": the write went through, held or not. */}
-                  <div className="text-[10px] text-faint uppercase">Applied</div>
+                  <div className="text-[11px] text-faint uppercase">Applied</div>
                 </div>
                 <div className="text-center" title={figures.basis}>
                   {figures.reportsHeld && figures.held !== null ? (
@@ -115,13 +115,13 @@ export function OutcomesDrawer({ onClose }: { onClose: () => void }) {
                       {figures.pct !== null ? `${figures.pct}%` : '--'}
                     </div>
                   )}
-                  <div className="text-[10px] text-faint uppercase">{figures.reportsHeld ? 'Held' : 'Applied'}</div>
+                  <div className="text-[11px] text-faint uppercase">{figures.reportsHeld ? 'Held' : 'Applied'}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-lg font-bold text-slate-200">
                     {summary.avg_resolution_ms > 0 ? `${(summary.avg_resolution_ms / 60000).toFixed(1)}m` : '--'}
                   </div>
-                  <div className="text-[10px] text-faint uppercase">Avg Time</div>
+                  <div className="text-[11px] text-faint uppercase">Avg Time</div>
                 </div>
               </div>
             )}
@@ -208,7 +208,7 @@ export function OutcomesDrawer({ onClose }: { onClose: () => void }) {
                         {typeof md.next_step === 'string' && md.next_step && (
                           <p className="text-xs text-slate-400 line-clamp-2">{md.next_step}</p>
                         )}
-                        <p className="text-[10px] text-faint mt-1">Owner: {owner || 'unknown'}</p>
+                        <p className="text-[11px] text-faint mt-1">Owner: {owner || 'unknown'}</p>
                       </button>
                     );
                   })}
@@ -237,7 +237,7 @@ export function OutcomesDrawer({ onClose }: { onClose: () => void }) {
                     {outcomeIcon(r.outcome)}
                     <span className="text-xs font-mono text-slate-300">{r.tool}</span>
                     <span className={cn(
-                      'text-[10px] px-1.5 py-0.5 rounded-sm font-medium',
+                      'text-[11px] px-1.5 py-0.5 rounded-sm font-medium',
                       r.outcome === 'verified' ? 'bg-emerald-900/40 text-emerald-300' :
                       r.outcome === 'improved' ? 'bg-blue-900/40 text-blue-300' :
                       // Grey, not amber: a probe that has not run (pending) or
@@ -251,7 +251,7 @@ export function OutcomesDrawer({ onClose }: { onClose: () => void }) {
                     {/* Violet, not slate: this fix was approved by a person in
                         chat, and must not blend in with autonomous fixes. */}
                     <span className={cn(
-                      'text-[10px] px-1.5 py-0.5 rounded-sm',
+                      'text-[11px] px-1.5 py-0.5 rounded-sm',
                       r.category === 'chat_action' ? 'bg-violet-900/40 text-violet-300' : 'bg-slate-800 text-slate-400',
                     )}>
                       {actionCategoryLabel(r.category)}
@@ -263,7 +263,7 @@ export function OutcomesDrawer({ onClose }: { onClose: () => void }) {
                   {r.evidence && (
                     <p className="text-xs text-faint mb-1 line-clamp-1">{r.evidence}</p>
                   )}
-                  <div className="flex items-center gap-3 text-[10px] text-faint">
+                  <div className="flex items-center gap-3 text-[11px] text-faint">
                     <span>{formatRelative(r.timestamp)}</span>
                     {r.timeToVerifyMs != null && r.timeToVerifyMs > 0 && (
                       <span>verified in {Math.round(r.timeToVerifyMs / 1000)}s</span>

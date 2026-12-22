@@ -127,9 +127,9 @@ function SnapshotTimeline({ spec, note, correlations }: { spec: RolloutHistorySp
             <span className={cn('inline-block rounded-full px-2 py-0.5 font-mono text-xs', r.current ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-800 text-slate-300')}>
               #{r.revision}{r.current ? ' current' : ''}
             </span>
-            <div className="mt-1 truncate font-mono text-[10px] text-slate-400" title={r.images.join(', ')}>{r.images.map((i) => i.split('/').pop()).join(', ')}</div>
-            {r.changeCause && <div className="truncate text-[10px] text-faint" title={r.changeCause}>{r.changeCause}</div>}
-            {r.createdAt && <div className="text-[10px] text-faint">{formatRelative(r.createdAt)}</div>}
+            <div className="mt-1 truncate font-mono text-[11px] text-slate-400" title={r.images.join(', ')}>{r.images.map((i) => i.split('/').pop()).join(', ')}</div>
+            {r.changeCause && <div className="truncate text-[11px] text-faint" title={r.changeCause}>{r.changeCause}</div>}
+            {r.createdAt && <div className="text-[11px] text-faint">{formatRelative(r.createdAt)}</div>}
             <RevisionSignalMarker revision={r.revision} items={signals.get(r.revision)} />
           </li>
         ))}

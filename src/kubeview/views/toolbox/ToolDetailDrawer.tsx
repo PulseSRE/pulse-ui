@@ -51,23 +51,23 @@ export function ToolDetailDrawer({ tool, onClose }: ToolDetailDrawerProps) {
         <div className="p-5 space-y-5">
           {/* Description */}
           <div>
-            <h3 className="text-[10px] font-medium text-faint uppercase tracking-wider mb-1">Description</h3>
+            <h3 className="text-[11px] font-medium text-faint uppercase tracking-wider mb-1">Description</h3>
             <p className="text-sm text-slate-300">{tool.description}</p>
           </div>
 
           {/* Metadata */}
           <div className="flex flex-wrap gap-2">
             {tool.category && (
-              <span className="text-[10px] px-2 py-0.5 rounded-sm bg-slate-800 text-slate-400 border border-slate-700">
+              <span className="text-[11px] px-2 py-0.5 rounded-sm bg-slate-800 text-slate-400 border border-slate-700">
                 {tool.category}
               </span>
             )}
             {tool.requires_confirmation ? (
-              <span className="text-[10px] px-2 py-0.5 rounded-sm bg-amber-900/30 text-amber-400 border border-amber-800/30 flex items-center gap-1">
+              <span className="text-[11px] px-2 py-0.5 rounded-sm bg-amber-900/30 text-amber-400 border border-amber-800/30 flex items-center gap-1">
                 <Shield className="w-2.5 h-2.5" /> Write (requires confirmation)
               </span>
             ) : (
-              <span className="text-[10px] px-2 py-0.5 rounded-sm bg-emerald-900/20 text-emerald-400 border border-emerald-800/30 flex items-center gap-1">
+              <span className="text-[11px] px-2 py-0.5 rounded-sm bg-emerald-900/20 text-emerald-400 border border-emerald-800/30 flex items-center gap-1">
                 <CheckCircle2 className="w-2.5 h-2.5" /> Read-only
               </span>
             )}
@@ -77,11 +77,11 @@ export function ToolDetailDrawer({ tool, onClose }: ToolDetailDrawerProps) {
           {/* Skills */}
           {skills.length > 0 && (
             <div>
-              <h3 className="text-[10px] font-medium text-faint uppercase tracking-wider mb-1">Available in skills</h3>
+              <h3 className="text-[11px] font-medium text-faint uppercase tracking-wider mb-1">Available in skills</h3>
               <div className="flex flex-wrap gap-1.5">
                 {skills.map((s) => (
                   <span key={s} className={cn(
-                    'text-[10px] px-2 py-0.5 rounded-sm',
+                    'text-[11px] px-2 py-0.5 rounded-sm',
                     s === 'sre' ? 'bg-violet-900/20 text-violet-400' :
                     s === 'security' ? 'bg-red-900/20 text-red-400' :
                     s === 'view_designer' ? 'bg-emerald-900/20 text-emerald-400' :
@@ -98,17 +98,17 @@ export function ToolDetailDrawer({ tool, onClose }: ToolDetailDrawerProps) {
           {/* Usage Stats */}
           {toolStats && (
             <div>
-              <h3 className="text-[10px] font-medium text-faint uppercase tracking-wider mb-2">Usage stats</h3>
+              <h3 className="text-[11px] font-medium text-faint uppercase tracking-wider mb-2">Usage stats</h3>
               <div className="grid grid-cols-3 gap-3">
                 <div className="bg-slate-900 border border-slate-800 rounded-lg p-3 text-center">
                   <Database className="w-3.5 h-3.5 text-blue-400 mx-auto mb-1" />
                   <div className="text-lg font-bold text-slate-100">{toolStats.count}</div>
-                  <div className="text-[10px] text-faint">Calls</div>
+                  <div className="text-[11px] text-faint">Calls</div>
                 </div>
                 <div className="bg-slate-900 border border-slate-800 rounded-lg p-3 text-center">
                   <Clock className="w-3.5 h-3.5 text-emerald-400 mx-auto mb-1" />
                   <div className="text-lg font-bold text-slate-100">{toolStats.avg_ms ?? 0}ms</div>
-                  <div className="text-[10px] text-faint">Avg duration</div>
+                  <div className="text-[11px] text-faint">Avg duration</div>
                 </div>
                 <div className="bg-slate-900 border border-slate-800 rounded-lg p-3 text-center">
                   {toolStats.error_count > 0 ? (
@@ -119,7 +119,7 @@ export function ToolDetailDrawer({ tool, onClose }: ToolDetailDrawerProps) {
                   <div className={cn('text-lg font-bold', toolStats.error_count > 0 ? 'text-red-400' : 'text-emerald-400')}>
                     {toolStats.error_count}
                   </div>
-                  <div className="text-[10px] text-faint">Errors</div>
+                  <div className="text-[11px] text-faint">Errors</div>
                 </div>
               </div>
             </div>
@@ -128,7 +128,7 @@ export function ToolDetailDrawer({ tool, onClose }: ToolDetailDrawerProps) {
           {/* Recent Calls */}
           {recentCalls.length > 0 && (
             <div>
-              <h3 className="text-[10px] font-medium text-faint uppercase tracking-wider mb-2">Recent calls</h3>
+              <h3 className="text-[11px] font-medium text-faint uppercase tracking-wider mb-2">Recent calls</h3>
               <div className="space-y-1.5 max-h-64 overflow-auto">
                 {recentCalls.slice(0, 10).map((call: { id?: string; timestamp?: string; status?: string; duration_ms?: number; error?: string }, i: number) => (
                   <div key={call.id ?? i} className="bg-slate-900 border border-slate-800 rounded-sm px-3 py-2 text-xs flex items-center gap-2">

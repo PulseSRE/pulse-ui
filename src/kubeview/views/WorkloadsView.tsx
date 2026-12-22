@@ -186,7 +186,7 @@ export default function WorkloadsView() {
             title="Workloads"
             subtitle={<>Deployments, StatefulSets, DaemonSets, Jobs, Pods, and Builds{nsFilter && <span className="text-blue-400 ml-1">in {nsFilter}</span>}</>}
           />
-          <Card className="flex gap-1 p-1">
+          <Card role="tablist" aria-label="Workloads sections" className="flex gap-1 p-1">
             {([['overview', 'Workloads', <Package className="w-3.5 h-3.5" />], ['builds', 'Builds', <Hammer className="w-3.5 h-3.5" />]] as const).map(([id, label, icon]) => (
               <button key={id} role="tab" aria-selected={activeTab === id} aria-label={label as string} onClick={() => switchTab(id as Tab)}
                 className={cn('px-3 py-1.5 text-xs rounded-md transition-colors whitespace-nowrap flex items-center gap-1.5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500', activeTab === id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200')}>
@@ -213,7 +213,7 @@ export default function WorkloadsView() {
         />
 
         {/* Tabs */}
-        <Card className="flex gap-1 p-1">
+        <Card role="tablist" aria-label="Workloads sections" className="flex gap-1 p-1">
           {([['overview', 'Workloads', <Package className="w-3.5 h-3.5" />], ['builds', 'Builds', <Hammer className="w-3.5 h-3.5" />]] as const).map(([id, label, icon]) => (
             <button key={id} role="tab" aria-selected={activeTab === id} aria-label={label as string} onClick={() => switchTab(id as Tab)}
               className={cn('px-3 py-1.5 text-xs rounded-md transition-colors whitespace-nowrap flex items-center gap-1.5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500', activeTab === id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200')}>

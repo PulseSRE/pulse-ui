@@ -58,12 +58,12 @@ export function TreeNode({ node, nodes, depth = 0, visited = new Set<string>() }
               <span className="text-xs font-medium text-slate-200">{node.kind}/{node.name}</span>
             )}
             {node.status && node.status !== 'unknown' && (
-              <span className={cn('text-[9px] px-1 rounded-sm', node.status === 'healthy' ? 'bg-emerald-900/50 text-emerald-400' : node.status === 'error' ? 'bg-red-900/50 text-red-400' : 'bg-amber-900/50 text-amber-400')}>
+              <span className={cn('text-[11px] px-1 rounded-sm', node.status === 'healthy' ? 'bg-emerald-900/50 text-emerald-400' : node.status === 'error' ? 'bg-red-900/50 text-red-400' : 'bg-amber-900/50 text-amber-400')}>
                 {node.status}
               </span>
             )}
           </div>
-          {node.detail && <span className="text-[10px] text-faint">{node.detail}</span>}
+          {node.detail && <span className="text-[11px] text-faint">{node.detail}</span>}
         </div>
       </div>
       {children.length > 0 && (
@@ -95,7 +95,7 @@ export function AgentRelationshipTree({ spec, onAddToView }: { spec: Relationshi
       <div className="px-3 py-1.5 border-b border-slate-700 flex items-center justify-between">
         <div>
           <span className="text-xs font-medium text-slate-300">{spec.title || 'Resource Relationships'}</span>
-          {spec.description && <span className="text-[10px] text-faint ml-2">{spec.description}</span>}
+          {spec.description && <span className="text-[11px] text-faint ml-2">{spec.description}</span>}
         </div>
         {onAddToView && (
           <button onClick={() => onAddToView(spec)} className="p-0.5 text-faint hover:text-emerald-400 rounded-sm transition-colors" title="Add to View">

@@ -1,3 +1,4 @@
+import { PodRow } from '../../components/workloads/PodRow';
 import React, { Suspense, lazy } from 'react';
 import { Box, Activity } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -278,41 +279,13 @@ function ManagedPodsCard({ pods, go }: { pods: K8sResource[]; go: (path: string,
         </h2>
       </div>
       <div className="divide-y divide-slate-800 max-h-64 overflow-auto">
-        {pods.map((pod) => {
-          const podStatus = pod.status as Pod['status'];
-          const podPhase = podStatus?.phase || 'Pending';
-          const podContainerStatuses = podStatus?.containerStatuses || [];
-          const ready = podContainerStatuses.filter((c) => c.ready).length;
-          const total = podContainerStatuses.length || 1;
-          const waiting = podContainerStatuses.find((c) => c.state?.waiting)?.state?.waiting;
-          const restarts = podContainerStatuses.reduce((sum, c) => sum + (c.restartCount || 0), 0);
-
-          return (
-            <button
-              key={pod.metadata.uid}
-              onClick={() => go(`/r/v1~pods/${pod.metadata.namespace}/${pod.metadata.name}`, pod.metadata.name)}
-              className="w-full px-4 py-2 text-left hover:bg-slate-800/50 transition-colors flex items-center justify-between"
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                <div className={cn('w-2 h-2 rounded-full shrink-0',
-                  podPhase === 'Running' && ready === total ? 'bg-green-500' :
-                  podPhase === 'Failed' ? 'bg-red-500' : 'bg-amber-500'
-                )} />
-                <span className="text-sm text-slate-200 truncate">{pod.metadata.name}</span>
-              </div>
-              <div className="flex items-center gap-3 shrink-0">
-                {waiting && <span className="text-xs text-amber-400">{waiting.reason}</span>}
-                {restarts > 0 && <span className="text-xs text-faint">{restarts} restarts</span>}
-                <span className={cn('text-xs font-mono', ready === total ? 'text-green-400' : 'text-amber-400')}>{ready}/{total}</span>
-                <span className={cn('text-xs px-1.5 py-0.5 rounded-sm',
-                  podPhase === 'Running' ? 'bg-green-900/50 text-green-300' :
-                  podPhase === 'Failed' ? 'bg-red-900/50 text-red-300' :
-                  'bg-amber-900/50 text-amber-300'
-                )}>{podPhase}</span>
-              </div>
-            </button>
-          );
-        })}
+        {pods.map((pod) => (
+          <PodRow
+            key={pod.metadata.uid}
+            pod={pod}
+            onOpen={() => go(`/r/v1~pods/${pod.metadata.namespace}/${pod.metadata.name}`, pod.metadata.name)}
+          />
+        ))}
       </div>
     </Card>
   );

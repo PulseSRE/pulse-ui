@@ -127,7 +127,7 @@ function CollapsibleSection({
           <span className="text-xs font-medium text-slate-300 group-hover:text-slate-100 transition-colors">
             {title}
           </span>
-          <p className="text-[10px] text-faint leading-tight">{subtitle}</p>
+          <p className="text-[11px] text-faint leading-tight">{subtitle}</p>
         </div>
       </button>
       {open && <div className="mt-2 ml-5">{children}</div>}
@@ -220,7 +220,7 @@ function ActionPlanSection({
           <Play className="w-3.5 h-3.5" />
           Action Plan
         </div>
-        <p className="text-[10px] text-faint mt-0.5 ml-5">How to fix it</p>
+        <p className="text-[11px] text-faint mt-0.5 ml-5">How to fix it</p>
       </div>
 
       <ol className="space-y-2">
@@ -305,7 +305,7 @@ function ActionPlanSection({
         })}
       </ol>
 
-      <div className="text-[10px] text-faint flex items-center gap-1">
+      <div className="text-[11px] text-faint flex items-center gap-1">
         <span>{steps.filter((_, i) => getStatus(i) === 'complete').length}/{steps.length} steps complete</span>
       </div>
     </div>
