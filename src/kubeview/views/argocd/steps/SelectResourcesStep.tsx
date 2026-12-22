@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Package, Search, ArrowRight, GitPullRequest, Loader2 } from 'lucide-react';
+import { Package, ArrowRight, GitPullRequest, Loader2 } from 'lucide-react';
 import { useGitOpsSetupStore } from '../../../store/gitopsSetupStore';
 import { useClusterStore } from '../../../store/clusterStore';
 import { k8sList, k8sGet } from '../../../engine/query';
 import { RESOURCE_CATEGORIES, isUserNamespace } from '../../../engine/gitopsExport';
 import type { K8sResource } from '../../../engine/renderers/index';
 import { cn } from '@/lib/utils';
+import { SearchInput } from '../../../components/primitives/SearchInput';
 
 interface Props {
   onComplete: () => void;
@@ -193,16 +194,7 @@ export function SelectResourcesStep({ onComplete }: Props) {
             </button>
           </div>
         </div>
-        <div className="relative mb-2">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
-          <input aria-label="Search namespaces"
-            type="text"
-            value={nsSearch}
-            onChange={(e) => setNsSearch(e.target.value)}
-            placeholder="Search namespaces..."
-            className="w-full pl-8 pr-3 py-1.5 text-sm bg-slate-800 border border-slate-700 rounded-sm text-slate-200 placeholder-slate-600 focus:border-blue-500 outline-hidden"
-          />
-        </div>
+        <SearchInput label="Search namespaces" value={nsSearch} onChange={setNsSearch} placeholder="Search namespaces..." immediate className="mb-2" />
         <div className="max-h-40 overflow-y-auto border border-slate-700 rounded-sm bg-slate-800/50 p-1.5 space-y-0.5">
           {loadingNs ? (
             <div className="flex items-center gap-2 p-2 text-sm text-slate-400">

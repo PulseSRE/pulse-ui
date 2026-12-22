@@ -91,7 +91,6 @@ export function SilenceConfirmDialog({ open, onClose, proposal, alerts, currentU
     setWriteError(null);
     pinnedCluster.current = getActiveClusterId();
     // Reset when a new proposal opens, not on every render.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, proposal]);
 
   // The kube-rbac-proxy in front of alertmanager-main authorises the API as

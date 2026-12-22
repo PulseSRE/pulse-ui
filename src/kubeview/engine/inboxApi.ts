@@ -48,7 +48,10 @@ export interface InboxResponse {
   items: InboxItem[];
   groups: InboxGroup[];
   stats: Record<string, number>;
+  /** Every item that matches, not only this page (agents after v2.40.0). */
   total: number;
+  /** More items match than this response holds. */
+  truncated?: boolean;
   /** How many items an open episode already explains, and so were left out. */
   collapsedIntoEpisodes?: number;
   /** Findings left out because their "Auto-fix stopped" item is open (agents after v2.39.0). */

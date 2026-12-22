@@ -6,7 +6,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { PageHeader } from '../../components/primitives/PageHeader';
 import {
-  Loader2, Bell, XCircle, Search,
+  Loader2, Bell, XCircle,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getAllConnections } from '../../engine/clusterConnection';
@@ -14,12 +14,12 @@ import { getClusterBase } from '../../engine/clusterConnection';
 import { useFleetStore } from '../../store/fleetStore';
 import { useNavigateTab } from '../../hooks/useNavigateTab';
 import { formatDurationBetween } from '../../engine/format';
-import { CardHeader, CardBody } from '../../components/primitives/Card';
 import type { FleetAlert } from '../../engine/types/incident';
 import { FleetSubNav } from './FleetSubNav';
 import { LoadError } from '../../components/primitives/LoadError';
 import { errorReason } from '../../engine/readResult';
 import { metricsAvailableFor } from '../../components/metrics/prometheus';
+import { SearchInput } from '../../components/primitives/SearchInput';
 
 export default function FleetAlertsView() {
   const go = useNavigateTab();
@@ -269,16 +269,7 @@ export default function FleetAlertsView() {
               ))}
             </select>
             {/* Search */}
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
-              <input aria-label="Search alerts"
-                type="text"
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search alerts..."
-                className="pl-8 pr-3 py-1.5 text-xs bg-slate-900 border border-slate-700 rounded-sm text-slate-200 placeholder-slate-500 w-48"
-              />
-            </div>
+            <SearchInput label="Search alerts" value={searchInput} onChange={setSearchInput} placeholder="Search alerts..." size="sm" immediate className="w-48" />
           </>}
         />
       </div>

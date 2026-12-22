@@ -3,8 +3,8 @@ import { PageHeader } from '../components/primitives/PageHeader';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import {
-  Puzzle, Search, Package, CheckCircle, XCircle, Loader2,
-  ArrowRight, Star, Filter, Shield, Globe, Trash2,
+  Puzzle, Package, CheckCircle, XCircle, Loader2,
+  ArrowRight, Star, Shield, Trash2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { k8sList, k8sDelete, k8sGet } from '../engine/query';
@@ -25,6 +25,7 @@ import { PendingApprovals } from './operators/PendingApprovals';
 import { AskPulsePrompts } from '../components/agent/AskPulseButton';
 import { usePageChatContext } from './detail/AskPulseCard';
 import type { ResourceContext } from '../engine/agentClient';
+import { SearchInput } from '../components/primitives/SearchInput';
 
 /**
  * What the selected operator's page is about, for Pulse AI: its Subscription
@@ -839,11 +840,7 @@ export default function OperatorCatalogView() {
         {/* Search + filters */}
         <Tabs value={catalogFilter} onValueChange={setCatalogFilter} className="space-y-6">
         <div className="flex items-center gap-3 flex-wrap">
-          <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-            <input aria-label="Search operators" type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search operators..."
-              className="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-900 border border-slate-700 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
-          </div>
+          <SearchInput label="Search operators" value={search} onChange={setSearch} placeholder="Search operators..." immediate className="flex-1 max-w-md" />
           <TabsList aria-label="Catalog filter" className="flex border-0">
             <TabsTrigger value="installed" className="font-normal data-[state=active]:bg-green-600">
               Installed ({subscriptionsErr || subscriptionsLoading ? '\u2014' : installedNames.size})

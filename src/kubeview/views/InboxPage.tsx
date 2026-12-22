@@ -33,6 +33,8 @@ export function InboxPage() {
 
   const items = useInboxStore((s) => s.items);
   const groups = useInboxStore((s) => s.groups);
+  const truncated = useInboxStore((s) => s.truncated);
+  const total = useInboxStore((s) => s.total);
   const loading = useInboxStore((s) => s.loading);
   const error = useInboxStore((s) => s.error);
   const selectedItemId = useInboxStore((s) => s.selectedItemId);
@@ -245,6 +247,11 @@ export function InboxPage() {
                     focused={item.id === selectedItemId}
                   />
                 ))}
+                {truncated && (
+                  <p role="status" className="px-1 pt-3 text-xs text-slate-400">
+                    Showing the {items.length + groups.reduce((n, g) => n + g.items.length, 0)} highest-priority items of {total}. Filter to see the rest.
+                  </p>
+                )}
               </div>
             )}
           </div>

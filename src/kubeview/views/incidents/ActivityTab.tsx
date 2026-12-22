@@ -8,7 +8,7 @@ import React, { useState, useMemo, useEffect } from 'react';
  * it built on the same hook. It now links there instead.
  */
 import {
-  Search, Info, Bot, Sparkles, Clock, ArrowRight,
+  Info, Bot, Sparkles, Clock, ArrowRight,
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
@@ -33,6 +33,7 @@ import { HistoryEntryCard } from './shared/HistoryEntryCard';
 import { InvestigationCard } from './shared/InvestigationCard';
 import { PostmortemCard, type Postmortem } from './shared/PostmortemCard';
 import { IncidentLifecycleDrawer } from './IncidentLifecycleDrawer';
+import { SearchInput } from '../../components/primitives/SearchInput';
 
 const FIX_STATUS_LABELS: Record<string, string> = { failed: 'failed', rolled_back: 'rolled back', completed: 'completed' };
 const FIX_VERIFICATION_LABELS: Record<'held' | 'not_held', string> = { held: 'that held', not_held: 'that did not hold' };
@@ -210,17 +211,7 @@ export function ActivityTab() {
     <div className="space-y-6">
       {/* The event timeline is one page: /timeline. */}
       <div className="flex flex-wrap items-center gap-3">
-        <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search agent actions..."
-            aria-label="Search agent actions"
-            className="w-full pl-9 pr-3 py-2 text-sm bg-slate-900 border border-slate-700 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
-          />
-        </div>
+        <SearchInput label="Search agent actions" value={searchQuery} onChange={setSearchQuery} placeholder="Search agent actions..." immediate className="flex-1 max-w-md" />
         <button
           onClick={() => go('/timeline', 'Timeline')}
           className="ml-auto inline-flex items-center gap-1 text-xs text-blue-400 hover:text-blue-300"

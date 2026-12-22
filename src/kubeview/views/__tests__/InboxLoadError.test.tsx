@@ -14,7 +14,7 @@ vi.mock('../inbox/InboxFilterBar', () => ({ InboxFilterBar: () => null }));
 vi.mock('../inbox/ApprovalsQueue', () => ({ ApprovalsQueue: () => null, useApprovalCount: () => 0 }));
 vi.mock('../incidents/ActivityTab', () => ({ ActivityTab: () => null }));
 vi.mock('../../components/primitives/CapabilityBanner', () => ({ CapabilityBanner: () => null }));
-vi.mock('../../store/approvalsStore', () => ({ useApprovalsStore: (sel: (s: unknown) => unknown) => sel({ refresh: vi.fn() }) }));
+vi.mock('../../store/approvalsStore', () => ({ itemAwaitsApproval: () => false, useApprovalsStore: (sel: (s: unknown) => unknown) => sel({ refresh: vi.fn() }) }));
 
 import { InboxPage } from '../InboxPage';
 import { useInboxStore } from '../../store/inboxStore';
@@ -69,5 +69,23 @@ describe('Inbox read failures', () => {
     expect(await screen.findByText(EMPTY)).toBeDefined();
     await waitFor(() => expect(useInboxStore.getState().loading).toBe(false));
     expect(screen.queryByRole('alert')).toBeNull();
+  });
+});
+
+describe('A list longer than one page', () => {
+  const item = { id: 'i1', item_type: 'task', status: 'new', title: 'Disk almost full', summary: '', severity: 'warning', priority_score: 1, resources: [], metadata: {}, pinned_by: [], created_at: 1, updated_at: 1 };
+  const list = (extra: object) => fetchMock.mockImplementation((url: string) => answer(200, url.includes('/stats') ? {} : { items: [item], groups: [], stats: {}, ...extra }));
+
+  it('says how many items there are', async () => {
+    list({ total: 340, truncated: true });
+    renderPage();
+    expect(await screen.findByText('Showing the 1 highest-priority items of 340. Filter to see the rest.')).toBeTruthy();
+  });
+
+  it('says nothing when everything is shown', async () => {
+    list({ total: 1, truncated: false });
+    renderPage();
+    await screen.findByText('Disk almost full');
+    expect(screen.queryByText(/highest-priority items of/)).toBeNull();
   });
 });

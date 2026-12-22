@@ -45,6 +45,7 @@ interface InboxState {
   groups: InboxGroup[];
   stats: Record<string, number>;
   total: number;
+  truncated: boolean;
   collapsedIntoEpisodes: number;
   collapsedIntoEscalations: number;
   filters: InboxFilters;
@@ -82,6 +83,7 @@ export const useInboxStore = create<InboxState>((set, get) => ({
   groups: [],
   stats: {},
   total: 0,
+  truncated: false,
   collapsedIntoEpisodes: 0,
   collapsedIntoEscalations: 0,
   filters: { status: '__needs_attention__' },
@@ -128,6 +130,7 @@ export const useInboxStore = create<InboxState>((set, get) => ({
         groups: data.groups,
         stats: globalStats,
         total: data.total,
+        truncated: data.truncated ?? false,
         collapsedIntoEpisodes: data.collapsedIntoEpisodes ?? 0,
         collapsedIntoEscalations: data.collapsedIntoEscalations ?? 0,
         currentUser: data.current_user ?? null,
