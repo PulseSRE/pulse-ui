@@ -100,9 +100,13 @@ export default defineConfig({
     splitChunks: {
       chunks: 'all',
       cacheGroups: {
+        // Only what the first page needs. One named chunk for every library made
+        // each page download the editor, the charts and the map before drawing;
+        // libraries used by lazy pages now go in those pages' own chunks.
         vendor: {
           test: /[\\/]node_modules[\\/]/,
           name: 'vendors',
+          chunks: 'initial',
           priority: 10,
         },
         react: {

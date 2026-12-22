@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "rspack serve --mode development",
     "build": "rspack build --mode production",
+    "check:first-load": "node scripts/check-first-load.mjs",
     "build:dev": "rspack build --mode development",
     "type-check": "tsc --noEmit",
     "type-check:watch": "tsc --noEmit --watch",
@@ -21,7 +22,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest --run --coverage",
     "test:ui": "vitest --ui",
-    "verify": "pnpm run type-check && pnpm run lint && pnpm run test && pnpm run build",
+    "verify": "pnpm run type-check && pnpm run lint && pnpm run test && pnpm run build && pnpm run check:first-load",
     "clean": "rm -rf dist .rspack_cache node_modules/.cache",
     "e2e": "npx playwright test --config e2e/playwright.config.ts",
     "e2e:headed": "npx playwright test --config e2e/playwright.config.ts --headed",

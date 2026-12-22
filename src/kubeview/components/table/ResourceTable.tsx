@@ -12,7 +12,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { compareValues } from '../../views/TableView';
+import { compareValues } from '../../engine/compareValues';
 import {
   ArrowUp, ArrowDown, ArrowUpDown, Search, Download,
   Settings2, Eye, EyeOff, Filter, Plus, ExternalLink,

@@ -1,13 +1,13 @@
 import { Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { Suspense, lazy } from 'react';
-import TableView from '../views/TableView';
-import DetailView from '../views/DetailView';
 import { LoadingFallback } from '../components/LoadingFallback';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { RESOURCE_ROUTES } from '../engine/routeTable';
 import { useClusterStore } from '../store/clusterStore';
 import { kindFromPlural, topologyFocusPath } from '../engine/topologyLinks';
 
+const TableView = lazy(() => import('../views/TableView'));
+const DetailView = lazy(() => import('../views/DetailView'));
 const YamlEditorView = lazy(() => import('../views/YamlEditorView'));
 const LogsView = lazy(() => import('../views/LogsView'));
 const MetricsView = lazy(() => import('../views/MetricsView'));
@@ -21,13 +21,13 @@ function parseGvr(gvr: string) {
 function ResourceListRoute() {
   const { gvr } = useParams<{ gvr: string }>();
   if (!gvr) return <Navigate to="/pulse" replace />;
-  return <TableView gvrKey={parseGvr(gvr)} />;
+  return <Suspense fallback={<LoadingFallback />}><TableView gvrKey={parseGvr(gvr)} /></Suspense>;
 }
 
 function ResourceDetailRoute() {
   const { gvr, namespace, name } = useParams<{ gvr: string; namespace?: string; name: string }>();
   if (!gvr || !name) return <Navigate to="/pulse" replace />;
-  return <DetailView gvrKey={parseGvr(gvr)} namespace={namespace} name={name} />;
+  return <Suspense fallback={<LoadingFallback />}><DetailView gvrKey={parseGvr(gvr)} namespace={namespace} name={name} /></Suspense>;
 }
 
 function YamlRoute() {
