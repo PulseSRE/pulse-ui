@@ -4,6 +4,11 @@ Release entries are historical records. Counts, timings, security scans, and fea
 
 ## Unreleased
 
+## v2.41.0 (2026-12-23)
+
+Pairs with pulse-agent v2.41.0 and pulse-operator v2.41.0. New pages for backups, stuck deletions, right-sizing, alert routing and new projects; Node, PVC, Route and HPA pages that explain what is wrong; Inbox items worked as incidents; and a first page that loads less than half the JavaScript.
+
+
 - **Dependencies.** All open advisories are cleared: `es-toolkit` (used by the charts) and the build and test tools (Vite, Vitest, undici, cross-spawn, minimatch and others).
 - **The Inbox says when it is not showing everything.** It lists at most 200 items and gave no sign that more existed; it now says how many there are (needs the matching agent).
 - **One search box.** Fourteen pages had their own copy; they now share `SearchInput`, so each has a clear button and a label.
