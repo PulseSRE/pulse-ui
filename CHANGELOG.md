@@ -4,6 +4,8 @@ Release entries are historical records. Counts, timings, security scans, and fea
 
 ## Unreleased
 
+- **Base images and Helm updated for known CVEs.** The UI image moves from `ubi9/nginx-122`, last rebuilt in January 2026, to `ubi9/nginx-126`. The Helm runner moves from Helm 3.15.4 to 3.22.2 on a current `ubi-minimal`.
+
 ## v2.41.0 (2026-12-23)
 
 Pairs with pulse-agent v2.41.0 and pulse-operator v2.41.0. New pages for backups, stuck deletions, right-sizing, alert routing and new projects; Node, PVC, Route and HPA pages that explain what is wrong; Inbox items worked as incidents; and a first page that loads less than half the JavaScript.
