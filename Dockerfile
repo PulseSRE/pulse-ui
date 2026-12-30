@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/nginx-122:latest
+FROM registry.access.redhat.com/ubi9/nginx-126:latest
 
 # Copy built static files (UBI nginx serves from /opt/app-root/src)
 COPY dist/ /opt/app-root/src/

@@ -1,6 +1,6 @@
-FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:ae09ecc3d754bc1726cbda3e2599cc7839e09fe1cc547ce173cf669b645be3cc
+FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:66d1fdeeb28ccb47a769750494fddba2b23ddbca7dc3958f67ede3ff1d501b3d
 
-ARG HELM_VERSION=3.15.4
+ARG HELM_VERSION=3.22.2
 ARG TARGETARCH=amd64
 
 # gawk and sha256sum (coreutils) redact Secret values in preview renders before they reach the pod log.
